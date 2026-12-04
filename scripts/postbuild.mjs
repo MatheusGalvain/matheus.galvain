@@ -36,11 +36,19 @@ for (const file of walk(OUT)) {
     .replace(/<script id="_R_">[\s\S]*?<\/script>/g, '')
     .replace(/<script>[\s\S]*?<\/script>/g, '')
     .replace(/<!--\/?\$-->/g, '');
-  if (hasApp) h = h.replace('</body>', '<script type="module" src="/js/entry.js"></script></body>');
+  if (hasApp && !h.includes('src="/js/entry.js"')) h = h.replace('</body>', '<script type="module" src="/js/entry.js"></script></body>');
   fs.writeFileSync(file, h);
 }
-// client-side chunks of the Next runtime are no longer referenced
-for (const f of fs.readdirSync(path.join(OUT, '_next/static/chunks'))) {
-  if (/\.(js|map)$/.test(f)) fs.rmSync(path.join(OUT, '_next/static/chunks', f));
+// client-side chunks of the Next runtime are no longer referenced; where Next puts them varies between
+// environments (on Vercel there may be no _next/static/chunks at all), so walk whatever _next holds
+const NEXT_DIR = path.join(OUT, '_next');
+const html = walk(OUT).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+if (fs.existsSync(NEXT_DIR)) {
+  for (const file of walk(NEXT_DIR)) {
+    if (!/\.(js|map)$/.test(file)) continue;
+    const url = '/' + path.relative(OUT, file).split(path.sep).join('/');
+    if (html.includes(url.replace(/\.map$/, ''))) { console.warn('postbuild: kept (still referenced) ' + url); continue; }
+    fs.rmSync(file);
+  }
 }
 console.log('postbuild: static pages without client runtime, engine bundled to /js');
