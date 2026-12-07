@@ -312,12 +312,19 @@ function setupInput() {
     if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === 'ArrowRight' && !e.target.closest('.pills'))) { e.preventDefault(); step(1); }
     if (['ArrowUp', 'PageUp'].includes(e.key) || e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   });
-  let ty0 = null;
-  addEventListener('touchstart', e => (ty0 = e.touches[0].clientY), { passive: true });
+  // inside the scrollable project list a swipe changes scene only once the list sits at that edge
+  let ty0 = null, edge = null;
+  addEventListener('touchstart', e => {
+    ty0 = e.touches[0].clientY;
+    const w = e.target.closest && e.target.closest('.pwrap');
+    edge = w ? { top: w.scrollTop <= 1, bottom: w.scrollTop + w.clientHeight >= w.scrollHeight - 1 } : null;
+  }, { passive: true });
   addEventListener('touchend', e => {
-    if (ty0 === null || anyDialogOpen() || (e.target.closest && e.target.closest('.pwrap,.pills,.cform'))) { ty0 = null; return; }
+    if (ty0 === null || anyDialogOpen() || (e.target.closest && e.target.closest('.pills,.cform'))) { ty0 = null; return; }
     const dy = ty0 - e.changedTouches[0].clientY; ty0 = null;
-    if (Math.abs(dy) > 60) step(dy > 0 ? 1 : -1);
+    if (Math.abs(dy) <= 60) return;
+    if (edge && !(dy > 0 ? edge.bottom : edge.top)) return;
+    step(dy > 0 ? 1 : -1);
   }, { passive: true });
   addEventListener('pointermove', e => { U.mx = (e.clientX / innerWidth) * 2 - 1; U.my = -((e.clientY / innerHeight) * 2 - 1); }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { U.mx = 9; U.my = 9; });

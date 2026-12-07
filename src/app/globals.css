@@ -174,7 +174,8 @@ header nav a.on::after{content:"";position:absolute;left:0;right:.16em;bottom:4p
 /* ---------- janelas (diploma, cursos, projeto) ---------- */
 dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:transparent;color:inherit;overflow:auto}
 dialog::backdrop{background:transparent}
-dialog[open]{display:grid;place-items:center}
+dialog[open]{display:grid}
+dialog[open]>*{margin:auto}
 .dlg{background:rgba(4,6,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .45s}
 .dlg.open{opacity:1}
 .dlg figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:26px;transform:translateY(18px) scale(.97);transition:transform .8s var(--ease)}
@@ -215,11 +216,25 @@ dialog[open]{display:grid;place-items:center}
 .sheet .dact{margin-top:18px}
 
 @media (max-width:820px){
+  header{padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
   header nav a:not(.pill){display:none}
   .pill{font-size:12px}
-  .title{font-size:clamp(38px,11.5vw,70px)}
-  .hero{left:36px;right:20px}
-  .rail{left:12px;height:34vh}
+  .title{font-size:clamp(32px,min(10.4vw,6.8svh),70px)}
+  .hero{left:34px;right:34px;top:calc(64px + env(safe-area-inset-top));bottom:calc(58px + env(safe-area-inset-bottom));transform:none;justify-content:center}
+  .cap{margin-top:14px;font-size:11.5px;line-height:1.65;letter-spacing:.12em}
+  .go{flex:none;margin-top:16px;width:46px;height:46px}
+  .cta{margin-top:18px;width:100%;max-width:300px}
+  .cta a{flex:1 1 auto;justify-content:center;height:46px;padding:0 18px;font-size:11.5px}
+  .dipl{margin-top:16px;max-width:100%}
+  .more{margin-top:6px}
+  .pills{gap:6px;margin-top:16px}
+  .contact{gap:12px;margin-top:14px}
+  .cform{gap:8px}
+  .cform label{gap:4px;font-size:10px}
+  .cform input,.cform textarea{padding:8px 11px}
+  .cform button{width:100%;justify-content:center;height:42px}
+  .cact{display:block}
+  .rail{left:12px;height:min(34svh,240px)}
   .rail .now{display:none}
   .rail a b{display:none}
   body.cont .rail,body.proj .rail{display:none}
@@ -230,16 +245,58 @@ dialog[open]{display:grid;place-items:center}
   .socials a{padding:0 13px}
   .cform{padding:12px}
   .cnote{display:none}
-  .pwrap{left:16px;right:16px;top:76px;bottom:64px;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;overflow-y:auto}
+  .pwrap{left:16px;right:16px;top:calc(70px + env(safe-area-inset-top));bottom:calc(58px + env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:12px;align-content:start;align-items:start;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pwrap::-webkit-scrollbar{display:none}
+  .pwrap{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);padding-bottom:22px}
   .pleft{order:1}.pkick,.ptitle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .gcard{order:2;padding:0 0 16px;flex:none}.gcard .row{margin:-22px 18px 0}.gcard small,.gcard .fopen{margin-left:18px}.gcard .thumb{aspect-ratio:1.5}
+  .gcard{order:2;padding:0 0 14px;flex:none;max-height:none}.gcard .row{margin:-22px 16px 0}.gcard small,.gcard .fopen{margin-left:16px}.gcard .thumb{flex:none;aspect-ratio:1.9}
+  .gcard:hover,.gcard:focus-visible{transform:none}
   .gcard .fdesc{display:none}
+  .gcard small{margin-top:8px;font-size:10.5px}
   .gcard .fopen{height:36px;margin-top:10px}
   .pmist{-webkit-mask-image:none;mask-image:none;background:rgba(6,8,14,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-  .pindex button{padding:11px 2px;grid-template-columns:30px 1fr}
-  .ptabs{margin:4px 0 8px}
-  .corner{left:18px;right:18px;justify-content:center;bottom:26px}
-  .paper{aspect-ratio:auto;min-height:330px;max-height:none;padding:34px 26px 64px}.paper .no{left:28px;bottom:28px}.paper .sg{right:28px;bottom:26px}
+  .pindex button{padding:9px 2px;grid-template-columns:30px 1fr}
+  .pindex button:hover,.pindex button.on{padding-left:8px}
+  .pindex .pt{font-size:20px}
+  .ptabs{margin:2px 0 8px;overflow-x:auto;scrollbar-width:none}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptabs button{flex:none;height:34px;padding:0 13px;font-size:11px}
+  /* canto: no celular fica só o som; a dica de rolagem aparece só na abertura */
+  .corner{left:auto;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));gap:14px}
+  .corner span,.corner i{display:none}
+  body.ini .corner{left:18px;right:18px;justify-content:center;bottom:max(18px,env(safe-area-inset-bottom))}
+  body.ini .corner span,body.ini .corner i{display:block}
+  /* janelas */
+  dialog{padding:24px 16px}
+  .dlg figure{gap:18px}
+  .dlg .btn{height:42px;padding:0 16px;font-size:11px;letter-spacing:.14em}
+  .crsnav .btn{padding:0}
+  .frame{max-height:56svh}
+  .dlg figcaption{font-size:10.5px;letter-spacing:.14em;line-height:1.5}
+  .sheet h2{margin:10px 0 8px;font-size:clamp(32px,9vw,44px)}
+  .sheet small,.sheet .mg{font-size:10.5px}
+  .sheet .mrole{font-size:15px}
+  .mimg{max-height:34svh;margin:14px 0 12px}
+  .sheet .mdesc{font-size:14px}
+  .sheet .dact{margin-top:14px;gap:8px}
+  .paper{aspect-ratio:auto;min-height:min(330px,52svh);max-height:none;padding:34px 26px 64px}.paper .no{left:28px;bottom:28px}.paper .sg{right:28px;bottom:26px}
+  .paper h3{font-size:clamp(22px,6.6vw,30px)}
 }
-@media (max-width:520px){header .pill{display:none}.lang a{min-width:40px;height:36px}.dipl{height:54px;gap:11px}.dipl .th{width:48px;height:35px}.dipl .tx b{font-size:14px;white-space:normal}.dipl .ar{width:34px;height:34px}}
+@media (max-width:520px){header .pill{display:none}.lang a{min-width:40px;height:36px}.dipl{height:auto;min-height:54px;padding:7px 8px;gap:11px}.dipl .th{width:48px;height:35px}.dipl .tx b{font-size:14px;line-height:1.15;white-space:normal}.dipl .tx small{font-size:9.5px;letter-spacing:.14em}.dipl .ar{width:34px;height:34px}}
+/* telas baixas (iPhone 8/SE, Safari com barras): compacta o que é mais alto */
+@media (max-width:820px) and (max-height:700px){
+  .hero{top:calc(58px + env(safe-area-inset-top))}
+  .cap{font-size:11px;line-height:1.6;letter-spacing:.1em}
+  .pills button{height:30px;padding:0 10px;font-size:10.5px;letter-spacing:.1em}
+  .socials a{height:40px;padding:0 12px}
+  .cform{padding:12px;border-radius:16px}
+  .crow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cform label{font-size:0;gap:0}
+  .cform textarea{height:58px}
+  .cform button{height:40px}
+  .gcard .thumb{aspect-ratio:2.3}
+  .pindex button{padding:8px 2px}
+  .pindex .pt{font-size:18px}
+  .crsnav .btn{height:40px;width:40px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
