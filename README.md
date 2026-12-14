@@ -1,51 +1,43 @@
-# Matheus Galvain — Portfólio
+# Tela Acesa · portfólio de Matheus Galvain
 
-Portfólio de tela única, bilíngue (PT em `/`, EN em `/en/`), feito em **Next.js 16** com exportação estática.
-A pintura do vale ganha profundidade com WebGL, partículas de pólen, capim e galho em primeiro plano, pétalas ao vento e som ambiente opcional.
+Next.js 15 + React 19 + TypeScript. Sem Tailwind: o visual inteiro está em `src/app/globals.css`.
 
 ## Rodar
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # gera a pasta out/ (site estático pronto para publicar)
-npm start        # serve a pasta out/ em http://localhost:3000
 ```
 
-## Publicar
+Build de produção: `npm run build && npm start`. Para publicar, é só importar a pasta na Vercel.
 
-**GitHub Pages (matheusgalvain.github.io):** suba este projeto no repositório `MatheusGalvain.github.io`, vá em
-*Settings → Pages → Source: GitHub Actions*. O workflow `.github/workflows/deploy.yml` faz o build e publica a cada push na `main`.
+## Onde está cada coisa
 
-**Vercel:** importe o repositório; o Vercel detecta o Next.js. Em *Settings → Build*, deixe o comando `npm run build` e a pasta de saída `out`.
+| Arquivo | O que faz |
+|---|---|
+| `src/app/page.tsx` | Ordem das seções |
+| `src/components/Hero.tsx` | Banner + o mergulho no scroll (seção de 270svh, banner fixo) |
+| `src/lib/marble.ts` | O mármore em meio-tom (canvas 2D): zoom, calor laranja, afinamento |
+| `src/components/HowIWork.tsx` + `src/lib/flow.ts` | "Como eu trabalho": pontos que viram ideia → esboço → código → site pronto (`public/img/site.jpg`) |
+| `src/components/Career.tsx` | Trajetória; a linha de cada cargo se desenha com o scroll |
+| `src/components/Projects.tsx` | Qhiethus, sites da empresa (carrossel), Behance |
+| `src/lib/ticker.ts` | Um único loop de animação com Lenis (scroll suave) |
+| `src/i18n/en.ts` | Textos em inglês, com a frase em português como chave |
+| `public/img/` | Imagens |
 
-Se o domínio mudar, defina `NEXT_PUBLIC_SITE_URL` (ex.: `https://matheusgalvain.com`) para atualizar canonical, sitemap, Open Graph e dados estruturados.
+## Ajustar o scroll
 
-## Onde editar
+- Duração do mergulho: `.dive{height:270svh}` em `globals.css`. Mais alto = mais lento.
+- Etapas do mergulho: os números em `range(dp, a, b)` dentro de `Hero.tsx` (0 = início, 1 = fim).
+- Duração de "Como eu trabalho": `.flow{height:520svh}`; as paradas de cada etapa ficam em `KEY` em `HowIWork.tsx`.
+- Suavidade do scroll: `lerp` em `src/lib/ticker.ts` (menor = mais suave).
 
-| O quê | Arquivo |
-| --- | --- |
-| Textos PT/EN, projetos, cursos, ferramentas, links | `src/lib/content.ts` |
-| Estrutura da página (HTML) | `src/components/Portfolio.tsx` |
-| Visual (CSS) | `src/app/globals.css` |
-| Troca de cenas, projetos, janelas, formulário | `src/engine/core.js` |
-| WebGL, partículas, capim, galho, pétalas | `src/engine/fx.js` |
-| Som ambiente | `src/engine/audio.js` |
-| SEO (título, descrição, Open Graph, hreflang) | `src/lib/meta.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
-| Imagens | `public/img` (cenas em 768/1152/1792 px, mapas de profundidade, camadas e pétalas) |
+## Formulário de contato
 
-## Como ele chega em 100 no Lighthouse
+O formulário em `src/components/Contact.tsx` envia pelo [FormSubmit](https://formsubmit.co), sem servidor e sem conta.
+Na **primeira** mensagem enviada, chega um e-mail "Activate form" em matheusgalvain@gmail.com: clique em **Activate** uma vez e, a partir daí, toda mensagem do site cai na sua caixa de entrada.
+Para receber em outro endereço, crie um `.env.local` com `NEXT_PUBLIC_FORM_TO=outro@email.com`.
 
-- **Todo o conteúdo vem no HTML** (as cinco cenas, projetos, cursos), com CSS e fontes embutidos: o primeiro desenho da tela não depende de JavaScript.
-- **Sem React no navegador em produção.** A página não precisa de hidratação, então `scripts/postbuild.mjs` remove o runtime do Next do HTML exportado e carrega só a camada interativa (`/js/entry.js` e módulos sob demanda: ~26 KB + GSAP), empacotada com esbuild.
-- **Efeitos depois do primeiro desenho:** a pintura aparece como imagem (`<img>` com `fetchpriority="high"`), e o WebGL entra quando o navegador fica ocioso, carregando texturas uma a uma.
-- **Sem GPU, sem WebGL pesado:** em renderização por software (máquinas sem aceleração, e também o servidor do PageSpeed) ou se a animação não acompanhar, o site mostra a pintura estática com transição suave entre as cenas. Para ver os efeitos mesmo assim, abra com `?fx=force`.
-- Acessibilidade: navegação por teclado (setas, Page Up/Down, Esc), janelas com `<dialog>`, foco gerenciado, `prefers-reduced-motion` respeitado, link "pular para o conteúdo".
+## Textos
 
-Resultado medido (Lighthouse 13, mobile e desktop, PT e EN): Desempenho 100 · Acessibilidade 100 · Boas práticas 100 · SEO 100.
-Em execuções repetidas o desempenho mobile fica em 100 na maioria das vezes e às vezes 98–99, por oscilação normal do Lighthouse; o número também pode variar um pouco de acordo com a hospedagem.
-
-## Imagens
-
-`scripts/images.mjs` gera as versões otimizadas a partir das imagens originais (uso único):
-`node scripts/images.mjs caminho/para/as/imagens-originais`.
+Escreva em português direto no componente, dentro de `t("...")`, e coloque a tradução em `src/i18n/en.ts` com a mesma frase como chave.
