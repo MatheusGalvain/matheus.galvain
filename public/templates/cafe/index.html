@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grão Torto</title>
 <meta name="description" content="Assinatura de cafés especiais torrados toda terça e entregues na mesma semana. Template de demonstração.">
 <meta property="og:title" content="Grão Torto · café torrado na terça">
@@ -69,8 +70,8 @@ h1,h2,h3{text-wrap:balance}
 .btn:active{transform:scale(.97)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.skip{position:fixed;left:var(--s200);top:var(--s200);z-index:100;transform:translateY(-200%);background:var(--paper);color:var(--ink);padding:var(--s75) var(--s100);border-radius:8px}
-.skip:focus{transform:none}
+.skip{position:fixed;left:var(--s200);top:var(--s200);z-index:100;transform:translateY(-200%);visibility:hidden;background:var(--paper);color:var(--ink);padding:var(--s75) var(--s100);border-radius:8px}
+.skip:focus{transform:none;visibility:visible}
 
 /* nav: a compact floating bar, sized to its content */
 .nav{position:fixed;left:50%;top:calc(var(--s200) + env(safe-area-inset-top,0px));z-index:50;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s300);padding:var(--s75) var(--s75) var(--s75) var(--s200);border-radius:16px;background:rgb(19 18 9/.62);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);white-space:nowrap}
@@ -267,7 +268,40 @@ dialog form{margin-top:var(--s300)}
   .steps3,.pgrid{grid-template-columns:1fr}
   .fword{font-size:72px}
 }
-@media(max-width:560px){.bgrid{grid-template-columns:1fr}.tagline .heading-1{font-size:30px;line-height:36px}}
+@media(max-width:900px){
+  /* phone: origins become a native swipe row instead of a pinned sideways scroll */
+  .origins{height:auto;display:block;padding:var(--s700) 0}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);transform:none!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:var(--s200);gap:var(--s200)}
+  .track::-webkit-scrollbar{display:none}
+  .o-intro,.farm{scroll-snap-align:start}
+  .o-intro{width:min(82vw,420px)}
+  .o-bar{display:none}
+}
+@media(max-width:900px){
+  /* phone: tighter rhythm, compact cards */
+  .versus,.benefits,.plans,.faq,.final,.tagline{padding-top:var(--s700);padding-bottom:var(--s700)}
+  .versus .head{margin-bottom:var(--s200)}
+  .vs-card ul{margin-top:var(--s200);gap:var(--s75)}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s100);margin-top:var(--s400)}
+  .bcard{padding:var(--s200)}
+  .bcard h3{margin-top:var(--s200);font-size:16px;line-height:24px}
+  .bcard p{font-size:12px;line-height:16px}
+  .steps3{gap:var(--s200);margin-top:var(--s400)}
+  .step h3{margin-top:var(--s50)}
+  .pgrid{gap:var(--s100);margin-top:var(--s500)}
+  .plan{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:var(--s200);row-gap:var(--s50);align-items:center;padding:var(--s100) var(--s500) var(--s100) var(--s100)}
+  .plan figure{grid-row:1/4;width:88px}
+  .plan .lbl{display:none}
+  .plan .row{flex-direction:column;align-items:flex-start;gap:0}
+  .plan .check{top:50%;right:var(--s200);transform:translateY(-50%)}
+  .plan .badge{grid-column:2;justify-self:start}
+  .checkout{padding:var(--s200);margin-top:var(--s300)}
+  .faq{gap:var(--s300)}
+  summary{padding:var(--s200) 0}
+  .final{gap:var(--s400)}
+  footer{padding-top:var(--s600)}
+}
+@media(max-width:560px){.tagline .heading-1{font-size:30px;line-height:36px}}
 @media(prefers-reduced-motion:reduce){
   .cue i{animation:none}
   .js .rv,.js .split .w>span{opacity:1;transform:none;transition:none}
@@ -499,7 +533,7 @@ const cv=$("beans"),g=cv.getContext("2d");let layers=[],LW=0,LH=0;
 // gradient maps (shadow, mid, highlight) for each roast stage
 const MAPS=[[[34,42,24],[118,134,86],[208,214,170]],[[58,48,22],[176,150,86],[240,222,160]],[[44,22,10],[152,90,44],[228,172,112]],[[24,13,7],[96,54,30],[194,134,84]],[[10,6,3],[56,31,17],[168,110,66]]];
 function buildLayers(img){
-  const w=Math.min(1400,img.naturalWidth),h=Math.round(w*img.naturalHeight/img.naturalWidth);LW=w;LH=h;
+  const w=Math.min(innerWidth<900?900:1400,img.naturalWidth),h=Math.round(w*img.naturalHeight/img.naturalWidth);LW=w;LH=h;
   const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
   const src=x.getImageData(0,0,w,h).data,L=new Float32Array(w*h);let lo=1,hi=0;
   for(let i=0;i<L.length;i++){const l=(src[i*4]*.3+src[i*4+1]*.59+src[i*4+2]*.11)/255;L[i]=l;if(l<lo)lo=l;if(l>hi)hi=l}
@@ -547,7 +581,10 @@ if(reduce||!hasGsap){
   document.querySelectorAll(".rv,.split").forEach(el=>el.classList.add("in"));
 }else{
   gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){lenis=new Lenis({autoRaf:false,lerp:.1,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  // phones and tablets keep native touch scrolling (smooth-scroll on touch breaks iOS momentum); the address bar resize must not re-measure every pin
+  const touch=matchMedia("(pointer:coarse)").matches,small=innerWidth<=900;
+  ScrollTrigger.config({ignoreMobileResize:true});
+  if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.1,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   // hero intro: the photo settles, the headline rises word by word, then the copy
   const tl=gsap.timeline({defaults:{ease:"expo.out"}});
   tl.fromTo("#heroImg",{scale:1.14,opacity:0},{scale:1,opacity:1,duration:1.8})
@@ -558,15 +595,17 @@ if(reduce||!hasGsap){
   if(matchMedia("(hover:hover) and (pointer:fine)").matches){const par=$("heroPar"),xT=gsap.quickTo(par,"x",{duration:1.2,ease:"expo.out"}),yT=gsap.quickTo(par,"y",{duration:1.2,ease:"expo.out"});
     document.querySelector(".hero").addEventListener("pointermove",e=>{xT((e.clientX/innerWidth-.5)*-16);yT((e.clientY/innerHeight-.5)*-12)},{passive:true})}
   // the roast: pinned, scrubbed
-  ScrollTrigger.create({trigger:"#torra",start:"top top",end:()=>"+="+innerHeight*2.6,pin:true,scrub:.6,
+  ScrollTrigger.create({trigger:"#torra",start:"top top",end:()=>"+="+innerHeight*(small?1.5:2.6),pin:true,scrub:small?true:.6,anticipatePin:1,
     onUpdate:self=>{const p=clamp((self.progress-.04)/.92);state.p=p;drawRoast(p);roastUI(p);cv.style.transform=`scale(${1+p*.06})`}});
   // tagline: words activate as they cross a line at 62% of the screen
   ScrollTrigger.create({trigger:"#tagline",start:"top 85%",end:"bottom 45%",onUpdate:self=>{const n=Math.round(self.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
   // origins: vertical scroll moves the track sideways
+  if(!small){
   const track=$("track"),dist=()=>Math.max(0,track.scrollWidth-innerWidth);
   gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#origens",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,
     onUpdate:self=>gsap.set("#oBar",{scaleX:self.progress})}});
   gsap.utils.toArray(".farm img").forEach(img=>gsap.fromTo(img,{scale:1.16},{scale:1,ease:"none",scrollTrigger:{trigger:"#origens",start:"top top",end:()=>"+="+dist(),scrub:true}}));
+  }
   addEventListener("load",()=>ScrollTrigger.refresh());
   document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
 }

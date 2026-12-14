@@ -129,7 +129,7 @@ export function Hero() {
         <div className="hfoot" ref={foot}>
           <p>
             <b>{t("Front-end e full stack, formado em Ciência da Computação.")}</b>{" "}
-            {t("Hoje crio templates de sites em React e Next.js, com cuidado em cada detalhe da tela.")}
+            <span className="m-hide">{t("Hoje crio templates de sites em React e Next.js, com cuidado em cada detalhe da tela.")}</span>
           </p>
           <a className="down lab" href="#sobre">{t("Descer")} <i aria-hidden="true" /></a>
         </div>

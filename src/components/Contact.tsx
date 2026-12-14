@@ -99,7 +99,7 @@ export function Contact() {
         <aside className="cside">
           <a className="cway" href="mailto:matheusgalvain@gmail.com"><span className="lab">{t("E-mail")}</span><span className="v">matheusgalvain@gmail.com</span></a>
           <a className="cway" href="https://www.linkedin.com/in/matheusgalvain" target="_blank" rel="noreferrer"><span className="lab">LinkedIn</span><span className="v">/in/matheusgalvain ↗</span></a>
-          <p>{t("Respondo em português ou inglês, normalmente em até dois dias.")}</p>
+          <p className="m-hide">{t("Respondo em português ou inglês, normalmente em até dois dias.")}</p>
         </aside>
       </div>
     </section>

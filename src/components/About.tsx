@@ -39,7 +39,7 @@ export function About() {
           <span className="fv">{t("10 cursos complementares")}</span>
           <span className="fm lab">Alura · <u>{t("ver lista")}</u></span>
         </button>
-        <div className="fact q">
+        <div className="fact q m-hide">
           <span className="lab">Carl Jung</span>
           <span className="fv">{t("“Quem olha para fora sonha, quem olha para dentro desperta.”")}</span>
         </div>

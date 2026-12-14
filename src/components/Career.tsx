@@ -39,7 +39,7 @@ export function Career() {
     <section className="s g" id="trajetoria">
       <div className="ph">
         <div><span className="lab"><b>02</b>{t("Trajetória")}</span><BlurRead text="Por onde eu passei." /></div>
-        <p>{t("Do primeiro endpoint em Node.js ao front-end que faço hoje.")}</p>
+        <p className="m-hide">{t("Do primeiro endpoint em Node.js ao front-end que faço hoje.")}</p>
       </div>
       <div className="steps" ref={wrap}>
         {STEPS.map((s, i) => (
@@ -47,7 +47,7 @@ export function Career() {
             onClick={() => (hold.current = { i, k: 0, until: performance.now() / 1000 + 6 })}>
             <span className="lab"><b>{String(i + 1).padStart(2, "0")}</b><span>{t(s.tag)}</span></span>
             <h3>{t(s.role)}</h3>
-            <p>{t(s.text)}</p>
+            <p className="m-hide">{t(s.text)}</p>
             <div className="stack">{s.stack.map((x) => <span key={x}>{x}</span>)}</div>
           </button>
         ))}
