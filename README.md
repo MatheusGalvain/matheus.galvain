@@ -34,9 +34,13 @@ Build de produção: `npm run build && npm start`. Para publicar, é só importa
 
 ## Formulário de contato
 
-O formulário em `src/components/Contact.tsx` envia pelo [FormSubmit](https://formsubmit.co), sem servidor e sem conta.
-Na **primeira** mensagem enviada, chega um e-mail "Activate form" em matheusgalvain@gmail.com: clique em **Activate** uma vez e, a partir daí, toda mensagem do site cai na sua caixa de entrada.
-Para receber em outro endereço, crie um `.env.local` com `NEXT_PUBLIC_FORM_TO=outro@email.com`.
+O formulário (`src/components/Contact.tsx`) envia pelo [Web3Forms](https://web3forms.com): grátis (250 mensagens/mês), sem servidor.
+
+1. Em https://web3forms.com, digite seu e-mail e clique em **Create Access Key**. A chave chega no seu e-mail.
+2. Crie um arquivo `.env.local` na raiz com `NEXT_PUBLIC_WEB3FORMS_KEY=sua-chave` (para testar local).
+3. Na Vercel: **Settings → Environment Variables**, adicione `NEXT_PUBLIC_WEB3FORMS_KEY` com a mesma chave e faça um novo deploy.
+
+As mensagens chegam no e-mail usado para criar a chave.
 
 ## Textos
 

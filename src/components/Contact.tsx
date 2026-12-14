@@ -4,18 +4,19 @@ import { useLang } from "@/i18n/lang";
 import { BlurRead } from "./BlurRead";
 
 /**
- * Contact form through FormSubmit (formsubmit.co): no backend and no account.
- * The very first message sends an "Activate form" email to the address below;
- * after clicking it once, every message arrives in the inbox.
- * To use another address, change FORM_TO (or set NEXT_PUBLIC_FORM_TO).
+ * Contact form through Web3Forms (web3forms.com): free, no backend, answers in about a second.
+ * 1. Get an access key at https://web3forms.com (type your email, the key arrives by email).
+ * 2. Put it in `.env.local` and in Vercel → Settings → Environment Variables:
+ *      NEXT_PUBLIC_WEB3FORMS_KEY=your-key
+ * The key is public by design: it only lets people send messages to you.
  */
-const FORM_TO = process.env.NEXT_PUBLIC_FORM_TO || "matheusgalvain@gmail.com";
+const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type Status = { msg: string; kind: "" | "ok" | "err" };
 
 export function Contact() {
   const { t } = useLang();
-  const [v, setV] = useState({ name: "", email: "", message: "", _honey: "" });
+  const [v, setV] = useState({ name: "", email: "", message: "", botcheck: "" });
   const [bad, setBad] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<Status>({ msg: "", kind: "" });
   const [sending, setSending] = useState(false);
@@ -30,30 +31,38 @@ export function Contact() {
     const b = { name: !v.name.trim(), email: !EMAIL_RE.test(v.email.trim()), message: !v.message.trim() };
     setBad(b);
     if (b.name || b.email || b.message) return setStatus({ msg: "Preencha nome, um e-mail válido e a mensagem.", kind: "err" });
-    if (v._honey) return; // a bot filled the hidden field
+    if (v.botcheck) return; // a bot filled the hidden field
+    if (!KEY) {
+      console.error("Contact form: set NEXT_PUBLIC_WEB3FORMS_KEY (see src/components/Contact.tsx)");
+      return setStatus({ msg: "Não deu para enviar agora. Escreva direto para matheusgalvain@gmail.com.", kind: "err" });
+    }
     setSending(true);
     setStatus({ msg: "Enviando…", kind: "" });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000); // never leave the visitor stuck on "Enviando…"
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${FORM_TO}`, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: ctrl.signal,
         body: JSON.stringify({
+          access_key: KEY,
+          subject: `Portfólio · nova mensagem de ${v.name.trim()}`,
+          from_name: "Portfólio Tela Acesa",
           name: v.name.trim(),
           email: v.email.trim(),
           message: v.message.trim(),
-          _subject: "Novo contato pelo portfólio",
-          _replyto: v.email.trim(),
-          _template: "table",
-          _captcha: "false",
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
-      setV({ name: "", email: "", message: "", _honey: "" });
+      if (!res.ok || !data.success) throw new Error(data.message || "send failed");
+      setV({ name: "", email: "", message: "", botcheck: "" });
       setStatus({ msg: "Mensagem enviada. Obrigado! Respondo em breve.", kind: "ok" });
-    } catch {
+    } catch (err) {
+      console.error("Contact form:", err);
       setStatus({ msg: "Não deu para enviar agora. Escreva direto para matheusgalvain@gmail.com.", kind: "err" });
     } finally {
+      clearTimeout(timer);
       setSending(false);
     }
   }
@@ -78,7 +87,8 @@ export function Contact() {
             <span className="lab">{t("Mensagem")}</span>
             <textarea id="cf-msg" name="message" rows={4} maxLength={4000} placeholder={t("Conte sobre o projeto, a vaga ou a ideia.")} value={v.message} onChange={set("message")} />
           </label>
-          <input className="hp" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" value={v._honey} onChange={set("_honey")} />
+          <input className="hp" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            checked={!!v.botcheck} onChange={(e) => setV({ ...v, botcheck: e.target.checked ? "1" : "" })} />
           <div className="fsend">
             <button type="submit" className="send" disabled={sending}>
               <span>{t("Enviar mensagem")}</span> <i aria-hidden="true">→</i>
