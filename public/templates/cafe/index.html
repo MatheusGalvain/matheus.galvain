@@ -1,0 +1,574 @@
+<meta charset="utf-8">
+<title>Grão Torto</title>
+<meta name="description" content="Assinatura de cafés especiais torrados toda terça e entregues na mesma semana. Template de demonstração.">
+<meta property="og:title" content="Grão Torto · café torrado na terça">
+<meta property="og:description" content="Assinatura de cafés especiais do Sul de Minas, da Mantiqueira e do Cerrado.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="claude:search" content="Landing page template for a fictional coffee subscription called Grão Torto. A cinematic dark hero with a steaming cup, a pinned roast where a photo of beans changes from green to dark roast as you scroll with a live temperature curve, a word by word tagline, origins that slide sideways, three subscription plans, FAQ and a final call to action. Warm black and sage, one sans typeface, GSAP and smooth scroll.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131209'/%3E%3Cellipse cx='16' cy='16' rx='8' ry='11' transform='rotate(28 16 16)' fill='%23D6A45F'/%3E%3Cpath d='M12.6 7.4c4.6 4 .2 10.4 6.6 17.4' fill='none' stroke='%23131209' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a subscription landing page for a small roaster; quiet, warm, exact
+   IDEA one batch, followed from green bean to the cup: the scroll is the roast
+   PICTURE a real photo of beans re-graded live from green to dark roast while a roast curve draws
+   COLOUR warm black #131209 and #000, sage #E3E5D6 flat, paper #F3F0E8, cherry #B3262F for the one action, crema #D6A45F for readings
+   TYPE Manrope only (400/500/600), Tailwind scale, named text styles
+   LAYOUT hero full-bleed photo with the headline in the dark sky; then roast pinned; tagline; origins sideways; benefits; plans; FAQ; final CTA */
+/* skills: landing-page-design (structure, tokens), emil-design-eng + animate (curves, states), build-awwwards-quality-sites (GSAP + one smooth-scroll engine) */
+:root{
+  color-scheme:dark;
+  --bg:#131209;--black:#000;--sage:#E3E5D6;--sage-2:#D6D9C6;--paper:#F3F0E8;--ink:#131209;
+  --muted:rgb(243 240 232/.64);--faint:rgb(243 240 232/.36);--line:rgb(243 240 232/.14);--line-l:rgb(19 18 9/.14);--muted-l:rgb(19 18 9/.64);
+  --red:#B3262F;--red-2:#C9353E;--crema:#D6A45F;
+  --s25:2px;--s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;--s900:96px;
+  --base:cubic-bezier(0.22,1,0.36,1);--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);
+  --gutter:max(var(--s300),5vw,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.wrap{padding-left:var(--gutter);padding-right:max(var(--s300),5vw,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* named text styles, Tailwind scale only */
+.display-1{font-size:96px;line-height:96px;font-weight:600;letter-spacing:-.045em}
+.heading-1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-.04em}
+.heading-2{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-.035em}
+.heading-3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.03em}
+.heading-5{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em}
+.heading-6{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.title-2{font-size:18px;line-height:28px;font-weight:500}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:600}
+.button-sm{font-size:14px;line-height:20px;font-weight:600}
+.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em}
+.caption-4{font-size:12px;line-height:16px;font-weight:500}
+.muted{color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:var(--s75);color:var(--crema)}
+.kicker::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
+
+/* buttons: 8px / 12px padding, full state set */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s75);min-height:44px;padding:var(--s75) var(--s100);border-radius:8px;border:0;cursor:pointer;font-family:inherit;transition:background-color 300ms var(--base),color 300ms var(--base),transform 160ms var(--ease-out)}
+.btn svg{width:20px;height:20px;transition:transform 300ms var(--base)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+@media(hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--red-2)}.btn-light:hover{background:#fff}.btn-dark:hover{background:#2a281c}
+  .btn:hover svg{transform:translateX(4px)}
+}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.skip{position:fixed;left:var(--s200);top:var(--s200);z-index:100;transform:translateY(-200%);background:var(--paper);color:var(--ink);padding:var(--s75) var(--s100);border-radius:8px}
+.skip:focus{transform:none}
+
+/* nav: a compact floating bar, sized to its content */
+.nav{position:fixed;left:50%;top:calc(var(--s200) + env(safe-area-inset-top,0px));z-index:50;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s300);padding:var(--s75) var(--s75) var(--s75) var(--s200);border-radius:16px;background:rgb(19 18 9/.62);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);white-space:nowrap}
+.logo{display:flex;align-items:center;gap:var(--s75)}
+.logo svg{width:20px;height:20px}
+.links{display:flex;gap:var(--s300)}
+.links a{color:var(--muted);transition:color 300ms var(--base)}
+.links a:hover,.links a[aria-current=true]{color:var(--paper)}
+.nav .btn{min-height:36px;border-radius:8px}
+.menu-btn{display:none;width:40px;height:40px;border:0;background:transparent;cursor:pointer;position:relative;border-radius:8px}
+.menu-btn i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--paper);border-radius:2px;transition:transform 500ms var(--base)}
+.menu-btn i:first-child{transform:translateY(-4px)}.menu-btn i:last-child{transform:translateY(4px)}
+.menu-btn[aria-expanded=true] i:first-child{transform:rotate(45deg)}.menu-btn[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s200);padding:var(--s900) var(--gutter) calc(var(--s600) + env(safe-area-inset-bottom,0px));background:rgb(19 18 9/.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:opacity 300ms var(--base),visibility 0s 300ms}
+.sheet.open{opacity:1;visibility:visible;transition:opacity 300ms var(--base)}
+.sheet a{transform:translateY(24px);opacity:0;transition:transform 500ms var(--base),opacity 500ms var(--base)}
+.sheet.open a{transform:none;opacity:1}
+.sheet .btn{margin-top:var(--s300);align-self:flex-start}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(128px + env(safe-area-inset-top,0px));padding-bottom:var(--s600);overflow:hidden;background:var(--black)}
+.hero-media{position:absolute;inset:0}
+.hero-media{will-change:transform}
+.hm-par{position:absolute;inset:-16px;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% 60%}
+.hero-fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+.cue{position:absolute;left:62%;bottom:var(--s300);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--s75);color:var(--muted);white-space:nowrap}
+.cue i{width:1px;height:32px;background:var(--crema);transform-origin:top;animation:drip 2.2s var(--ease-out) infinite}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hero>*:not(.hero-media){position:relative}
+.grad-text{background:linear-gradient(90deg,#FFFFFF,#9B9B9B) fixed;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{max-width:680px}
+.hero-low{grid-row:3;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s400);flex-wrap:wrap}
+.hero-low p{max-width:520px}
+.hero-cta{display:flex;align-items:center;gap:var(--s200);flex-wrap:wrap;margin-top:var(--s300)}
+.proof{display:flex;align-items:center;gap:var(--s100);color:var(--muted)}
+.proof b{color:var(--paper);font-weight:600}
+.proof svg{width:20px;height:20px;flex:none;color:var(--crema)}
+.hero>.stamp{position:absolute;right:max(var(--s300),5vw);top:calc(128px + env(safe-area-inset-top,0px));padding:var(--s200);border-radius:12px;background:rgb(19 18 9/.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);min-width:200px}
+.stamp strong{display:block;margin-top:var(--s50)}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mask>span{display:inline-block}
+
+/* reveals (only when JS runs and motion is allowed) */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity 700ms var(--base),transform 700ms var(--base)}
+.js .rv.in{opacity:1;transform:none}
+.js .split .w>span{transform:translateY(105%);transition:transform 800ms var(--base);transition-delay:calc(var(--i)*50ms)}
+.js .split.in .w>span{transform:none}
+
+/* problem → solution */
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s300);padding-top:var(--s900);padding-bottom:var(--s900)}
+.vs-card{border-radius:16px;padding:var(--s400);border:1px solid var(--line)}
+.vs-card.good{background:var(--sage);color:var(--ink);border-color:transparent}
+.vs-card ul{list-style:none;margin:var(--s300) 0 0;padding:0;display:grid;gap:var(--s100)}
+.vs-card li{display:flex;gap:var(--s100);align-items:flex-start}
+.vs-card li svg{width:20px;height:20px;flex:none;margin-top:2px}
+.vs-card.bad li{color:var(--muted)}
+.vs-card.good .caption-3{color:var(--red)}
+.versus .head{grid-column:1/-1;max-width:680px;margin-bottom:var(--s400)}
+
+/* roast: pinned */
+.roast{position:relative;height:100svh;overflow:hidden;background:var(--black)}
+.roast-in{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s600);align-items:center;padding-top:var(--s900);padding-bottom:var(--s600)}
+.stages{list-style:none;margin:var(--s400) 0 0;padding:0}
+.stages li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:var(--s50) var(--s200);padding:var(--s100) 0;border-top:1px solid var(--line);color:var(--faint);transition:color 500ms var(--base)}
+.stages li:last-child{border-bottom:1px solid var(--line)}
+.stages b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stages small{grid-column:2;color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity 500ms var(--base),transform 500ms var(--base);display:block;height:0;overflow:hidden}
+.stages li.on{color:var(--paper)}.stages li.on b{color:var(--crema)}
+.stages li.on small{opacity:1;transform:none;height:auto}
+.stages li.done{color:var(--muted)}
+.beans{position:relative;height:min(76svh,720px);border-radius:16px;overflow:hidden;background:#0b0805}
+.beans canvas{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.gauge{position:absolute;left:var(--s200);right:var(--s200);bottom:var(--s200);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--s300);padding:var(--s200);border-radius:8px;background:rgb(0 0 0/.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.temp{font-variant-numeric:tabular-nums;white-space:nowrap}
+.temp span{color:var(--crema)}
+.curve{height:64px}
+.curve svg{width:100%;height:100%;overflow:visible}
+.beans-note{position:absolute;top:var(--s200);left:var(--s200);padding:var(--s50) var(--s75);border-radius:4px;background:rgb(0 0 0/.55);color:var(--muted)}
+
+/* tagline reveal */
+.tagline{padding-top:var(--s900);padding-bottom:var(--s900);background:var(--bg)}
+.tagline p{max-width:880px}
+.tagline .tw{color:rgb(243 240 232/.3);transition:color 500ms var(--base)}
+.tagline .tw.on{color:var(--paper)}
+
+/* origins: sideways */
+.origins{position:relative;height:100svh;overflow:hidden;background:var(--sage);color:var(--ink);display:flex;align-items:center}
+.track{display:flex;gap:var(--s400);padding-left:var(--gutter);padding-right:var(--gutter);will-change:transform}
+.o-intro{flex:none;width:min(400px,78vw);align-self:center}
+.o-intro .muted{color:var(--muted-l)}
+.farm{flex:none;width:min(800px,82vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s400);align-items:end}
+.farm figure{margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--sage-2)}
+.farm figure img{width:100%;height:100%;object-fit:cover}
+.farm dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s75) var(--s300);margin:var(--s300) 0 0;padding-top:var(--s200);border-top:1px solid var(--line-l)}
+.farm dt{color:var(--muted-l)}.farm dd{margin:0}
+.notes{display:flex;flex-wrap:wrap;gap:var(--s75);margin-top:var(--s300)}
+.notes span{padding:var(--s50) var(--s100);border-radius:999px;border:1px solid var(--line-l)}
+.o-bar{position:absolute;left:var(--gutter);right:var(--gutter);bottom:var(--s400);height:2px;background:var(--line-l);border-radius:2px;overflow:hidden}
+.o-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+
+/* benefits */
+.benefits{padding-top:var(--s900);padding-bottom:var(--s900);background:var(--sage);color:var(--ink);border-top:1px solid var(--line-l)}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s300);margin-top:var(--s600)}
+.bcard{padding:var(--s300);border-radius:16px;background:var(--sage-2)}
+.bcard svg{width:24px;height:24px;color:var(--red)}
+.bcard h3{margin-top:var(--s600)}
+.bcard p{margin-top:var(--s75);color:var(--muted-l)}
+
+/* plans */
+.plans{padding-top:var(--s900);padding-bottom:var(--s900)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s300);margin-top:var(--s600);counter-reset:s}
+.step{padding-top:var(--s200);border-top:1px solid var(--line)}
+.step .caption-3{color:var(--crema)}
+.step h3{margin-top:var(--s100)}
+.step p{margin-top:var(--s75)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s300);margin-top:var(--s800)}
+.plan{position:relative;display:flex;flex-direction:column;gap:var(--s200);padding:var(--s300);border-radius:16px;border:1px solid var(--line);background:rgb(243 240 232/.03);cursor:pointer;transition:border-color 300ms var(--base),background-color 300ms var(--base),transform 160ms var(--ease-out)}
+.plan:active{transform:scale(.99)}
+@media(hover:hover) and (pointer:fine){.plan:hover{border-color:rgb(243 240 232/.32)}}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan:has(input:checked){border-color:var(--crema);background:rgb(214 164 95/.08)}
+.plan:has(input:focus-visible){outline:2px solid var(--crema);outline-offset:3px}
+.plan figure{position:relative;margin:0;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--sage-2)}
+.lbl{position:absolute;left:36.9%;top:36.1%;width:26.3%;height:37.1%;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2a211a;mix-blend-mode:multiply}
+.lbl i{width:18cqw;height:2px;background:var(--red);margin-bottom:8cqw}
+.lbl small{font-size:7cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.lbl strong{margin:5cqw 0 4cqw;font-size:26cqw;line-height:1;font-weight:600;letter-spacing:-.04em}
+.lbl em{font-style:normal;font-size:7.5cqw;font-weight:500}
+.plan figure img{width:100%;height:100%;object-fit:cover}
+.plan .row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s200)}
+.plan .price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .check{position:absolute;top:var(--s300);right:var(--s300);width:24px;height:24px;border-radius:999px;border:1.5px solid var(--line);display:grid;place-items:center;background:var(--bg);transition:background-color 300ms var(--base),border-color 300ms var(--base)}
+.plan .check svg{width:14px;height:14px;opacity:0;transform:scale(.9);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.plan:has(input:checked) .check{background:var(--crema);border-color:var(--crema);color:var(--ink)}
+.plan:has(input:checked) .check svg{opacity:1;transform:none}
+.badge{align-self:flex-start;padding:var(--s25) var(--s75);border-radius:4px;background:var(--red);color:#fff}
+.checkout{display:flex;align-items:center;justify-content:space-between;gap:var(--s300);flex-wrap:wrap;margin-top:var(--s400);padding:var(--s300);border-radius:16px;background:var(--paper);color:var(--ink)}
+.checkout .muted{color:var(--muted-l)}
+.status{margin-top:var(--s100);min-height:20px;color:var(--crema)}
+
+/* faq */
+.faq{padding-top:var(--s900);padding-bottom:var(--s900);background:var(--sage);color:var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s600)}
+.faq .muted{color:var(--muted-l)}
+details{border-top:1px solid var(--line-l)}
+details:last-child{border-bottom:1px solid var(--line-l)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s300);padding:var(--s300) 0;cursor:pointer;border-radius:4px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:24px;height:24px;flex:none;transition:transform 300ms var(--base)}
+details[open] summary svg{transform:rotate(45deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows 500ms var(--base)}
+details[open] .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden}
+.ans p{padding-bottom:var(--s300);max-width:640px;color:var(--muted-l)}
+
+/* final cta */
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s600);align-items:center;padding-top:var(--s900);padding-bottom:var(--s900)}
+.final figure{margin:0;aspect-ratio:7/4;border-radius:16px;overflow:hidden}
+.final figure img{width:100%;height:100%;object-fit:cover}
+.final p{max-width:520px}
+
+footer{padding-top:var(--s800);padding-bottom:calc(var(--s400) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--black)}
+.fword{font-size:128px;line-height:1;font-weight:600;letter-spacing:-.05em;white-space:nowrap;color:var(--paper)}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s200) var(--s400);margin-top:var(--s600);color:var(--muted)}
+.frow nav{display:flex;flex-wrap:wrap;gap:var(--s300)}
+.frow a,.frow button{color:var(--muted);background:none;border:0;font:inherit;cursor:pointer;padding:0;transition:color 300ms var(--base)}
+.frow a:hover,.frow button:hover{color:var(--paper)}
+dialog{max-width:min(560px,92vw);border:1px solid var(--line);border-radius:16px;padding:var(--s400);background:var(--bg);color:var(--paper)}
+dialog::backdrop{background:rgb(0 0 0/.7)}
+dialog p{margin-top:var(--s100)}
+dialog form{margin-top:var(--s300)}
+
+@media(max-width:1100px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.display-1{font-size:72px;line-height:72px}}
+@media(max-width:1100px){.cue{display:none}}
+@media(max-width:900px){
+  .links,.nav>.btn{display:none}.menu-btn{display:block}
+  .nav{left:var(--s200);right:var(--s200);transform:none;justify-content:space-between}
+  .hero{padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:var(--s400)}
+  .hero-media::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.58)}
+  .display-1{font-size:48px;line-height:48px}
+  .heading-1{font-size:36px;line-height:40px}
+  .heading-2{font-size:36px;line-height:40px}
+  .heading-3{font-size:30px;line-height:36px}
+  .hero>.stamp{display:none}
+  .hero-media img{object-position:82% 60%}
+  .versus,.faq,.final{grid-template-columns:1fr}
+  .vs-card{padding:var(--s300)}
+  .roast-in{grid-template-columns:1fr;align-content:start;gap:var(--s200);padding-top:var(--s800);padding-bottom:var(--s300)}
+  .roast-in .lead{display:none}
+  .stages{margin-top:var(--s200)}.stages li{padding:var(--s75) 0;grid-template-columns:72px minmax(0,1fr)}.stages small{display:none}
+  .beans{height:44svh}
+  .gauge{gap:var(--s200);padding:var(--s100)}.curve{height:48px}
+  .farm{grid-template-columns:1fr;gap:var(--s200);width:78vw}.farm figure{aspect-ratio:4/3}
+  .steps3,.pgrid{grid-template-columns:1fr}
+  .fword{font-size:72px}
+}
+@media(max-width:560px){.bgrid{grid-template-columns:1fr}.tagline .heading-1{font-size:30px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){
+  .cue i{animation:none}
+  .js .rv,.js .split .w>span{opacity:1;transform:none;transition:none}
+  .sheet a{transform:none}
+  .tagline .tw{color:var(--paper)}
+}
+</style>
+
+<a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="nav">
+  <a class="logo title-3" href="#inicio" aria-label="Grão Torto, início"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="6.4" ry="8.6" transform="rotate(28 10 10)" fill="#D6A45F"/><path d="M7.6 3.6c3.4 3 .2 7.6 4.8 12.8" fill="none" stroke="#131209" stroke-width="1.4" stroke-linecap="round"/></svg>Grão Torto</a>
+  <nav class="links title-4" aria-label="Seções"><a href="#torra">A torra</a><a href="#origens">Origens</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn btn-primary button-sm" href="#planos">Assinar</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a class="heading-3" href="#torra">A torra</a><a class="heading-3" href="#origens">Origens</a><a class="heading-3" href="#planos">Planos</a><a class="heading-3" href="#duvidas">Dúvidas</a>
+  <a class="btn btn-primary button-md" href="#planos">Assinar a fornada <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+</div>
+
+<main id="inicio">
+  <section class="hero wrap" aria-label="Apresentação">
+    <div class="hero-media" id="heroMedia"><div class="hm-par" id="heroPar"><img id="heroImg" src="img/hero.jpg" alt="Xícara de café fumegante sobre pires numa mesa escura, com luz lateral" width="2400" height="1345" fetchpriority="high"></div></div>
+    <h1 class="display-1 grad-text split" id="heroTitle">Café torrado na terça,<br>na sua xícara na sexta.</h1>
+    <div class="hero-low">
+      <div class="hero-copy">
+        <p class="title-2 muted">Assinatura de cafés especiais do Sul de Minas, da Mantiqueira e do Cerrado para quem prepara em casa. Sempre da fornada mais recente, com a data da torra no pacote.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary button-md" href="#planos">Assinar a fornada <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+          <span class="proof body-6"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg><span><b>Cancele quando quiser.</b> Sem multa, sem fidelidade.</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="stamp" aria-label="Fornada desta semana">
+      <span class="caption-3 kicker">Fornada desta semana</span>
+      <strong class="heading-5">Nº 148</strong>
+      <span class="body-6 muted">Torrada terça, 15 de dezembro</span>
+    </div>
+  </section>
+
+  <div id="conteudo"></div>
+  <section class="versus wrap" aria-labelledby="vsTitle">
+    <div class="head">
+      <span class="caption-3 kicker rv">Por que assinar</span>
+      <h2 class="heading-2 split" id="vsTitle" style="margin-top:var(--s200)">O aroma do café vai embora nas semanas depois da torra.</h2>
+    </div>
+    <article class="vs-card bad rv">
+      <span class="caption-3 muted">Café de prateleira</span>
+      <h3 class="heading-5" style="margin-top:var(--s100)">Você não sabe quando foi torrado</h3>
+      <ul class="body-3">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5"/></g></svg>Pacote sem data de torra, só a validade</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5"/></g></svg>Mistura de origens que muda sem aviso</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5"/></g></svg>Moagem única, pensada para cafeteira elétrica</li>
+      </ul>
+    </article>
+    <article class="vs-card good rv">
+      <span class="caption-3">Grão Torto</span>
+      <h3 class="heading-5" style="margin-top:var(--s100)">Torrado na terça, enviado no mesmo dia</h3>
+      <ul class="body-3">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg>Data da torra impressa em cada pacote</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg>Uma fazenda por pacote, com altitude e processo</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg>Em grão ou moído para o seu método</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="roast" id="torra" aria-labelledby="roastTitle">
+    <div class="roast-in wrap">
+      <div>
+        <span class="caption-3 kicker">A torra</span>
+        <h2 class="heading-1" id="roastTitle" style="margin-top:var(--s200)">Doze minutos decidem o sabor.</h2>
+        <p class="body-3 muted lead" style="margin-top:var(--s200);max-width:420px">Role a página para torrar com a gente. Paramos na torra média, onde a doçura da fruta ainda aparece na xícara.</p>
+        <ol class="stages body-3" id="stages">
+          <li><b>25 °C</b><span>Grão verde</span><small class="body-6">Cru, firme e com cheiro de feno.</small></li>
+          <li><b>160 °C</b><span>Secagem</span><small class="body-6">A água sai e o grão amarela, com cheiro de pão.</small></li>
+          <li><b>196 °C</b><span>Primeiro crack</span><small class="body-6">O grão estala e abre. Nascem acidez e aroma.</small></li>
+          <li><b>212 °C</b><span>Ponto</span><small class="body-6">Açúcar caramelizado, corpo e um fim de cacau.</small></li>
+        </ol>
+      </div>
+      <div class="beans" id="beansBox">
+        <canvas id="beans" role="img" aria-label="Foto de grãos de café que mudam de verde para torrado conforme a rolagem"></canvas>
+        <div class="gauge" aria-hidden="true">
+          <div><div class="temp heading-1" id="temp">25<span>°C</span></div><div class="caption-4 muted" id="clock">00:00 de 12:00</div></div>
+          <div class="curve"><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M0 79H300" stroke="rgb(243 240 232/.16)" fill="none" vector-effect="non-scaling-stroke"/><path id="curveBg" fill="none" stroke="rgb(243 240 232/.2)" stroke-width="1.5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><path id="curve" fill="none" stroke="#D6A45F" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tagline wrap" aria-label="Nossa promessa">
+    <p class="heading-1" id="tagline">Café bom não tem segredo. Tem fazenda certa, torra no ponto e entrega na mesma semana em que saiu do torrador.</p>
+  </section>
+
+  <section class="origins" id="origens" aria-labelledby="oTitle">
+    <div class="track" id="track">
+      <div class="o-intro">
+        <span class="caption-3 kicker" style="color:var(--red)">Origens</span>
+        <h2 class="heading-2" id="oTitle" style="margin-top:var(--s200)">Três fazendas, nenhum intermediário.</h2>
+        <p class="body-3 muted" style="margin-top:var(--s200)">Compramos direto de quem planta e visitamos cada fazenda na colheita. Cada pacote traz uma origem só.</p>
+      </div>
+      <article class="farm"><figure><img src="img/origem-1.jpg" alt="Fileiras de café com frutos maduros e neblina no vale ao amanhecer" loading="lazy" width="1152" height="896"></figure><div><span class="caption-3" style="color:var(--muted-l)">01 · Sul de Minas</span><h3 class="heading-3" style="margin-top:var(--s75)">Sítio Boa Vista</h3><dl class="body-6"><dt>Altitude</dt><dd>1.150 m</dd><dt>Variedade</dt><dd>Bourbon Amarelo</dd><dt>Processo</dt><dd>Natural</dd><dt>Pontuação</dt><dd>86,5 pontos</dd></dl><div class="notes caption-4"><span>Mel</span><span>Laranja</span><span>Cacau</span></div></div></article>
+      <article class="farm"><figure><img src="img/origem-2.jpg" alt="Cafezal em terraços na serra, com árvores altas e neblina" loading="lazy" width="1152" height="896" style="object-position:62% 50%"></figure><div><span class="caption-3" style="color:var(--muted-l)">02 · Mantiqueira</span><h3 class="heading-3" style="margin-top:var(--s75)">Serra Fria</h3><dl class="body-6"><dt>Altitude</dt><dd>1.380 m</dd><dt>Variedade</dt><dd>Catuaí Vermelho</dd><dt>Processo</dt><dd>Lavado</dd><dt>Pontuação</dt><dd>87,25 pontos</dd></dl><div class="notes caption-4"><span>Floral</span><span>Maçã verde</span><span>Mascavo</span></div></div></article>
+      <article class="farm"><figure><img src="img/origem-3.jpg" alt="Fileiras de café na terra vermelha do Cerrado sob um céu de fim de tarde" loading="lazy" width="1152" height="896"></figure><div><span class="caption-3" style="color:var(--muted-l)">03 · Cerrado Mineiro</span><h3 class="heading-3" style="margin-top:var(--s75)">Chapada Alta</h3><dl class="body-6"><dt>Altitude</dt><dd>1.020 m</dd><dt>Variedade</dt><dd>Topázio</dd><dt>Processo</dt><dd>Fermentado</dd><dt>Pontuação</dt><dd>88 pontos</dd></dl><div class="notes caption-4"><span>Frutas vermelhas</span><span>Vinho</span><span>Rapadura</span></div></div></article>
+    </div>
+    <div class="o-bar" aria-hidden="true"><i id="oBar"></i></div>
+  </section>
+
+  <section class="benefits wrap" aria-labelledby="bTitle">
+    <span class="caption-3 kicker rv" style="color:var(--red)">O que muda na sua xícara</span>
+    <h2 class="heading-2 split" id="bTitle" style="margin-top:var(--s200);max-width:680px">Frescor que você confere no pacote.</h2>
+    <div class="bgrid">
+      <article class="bcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 21.75H14C17.7712 21.75 19.6569 21.75 20.8284 20.5784C22 19.4069 22 17.5212 22 13.75V11.75C22 7.97876 22 6.09315 20.8284 4.92157C19.6569 3.75 17.7712 3.75 14 3.75H10C6.22876 3.75 4.34315 3.75 3.17157 4.92157C2 6.09315 2 7.97876 2 11.75V13.75C2 17.5212 2 19.4069 3.17157 20.5784C4.34315 21.75 6.22876 21.75 10 21.75Z"/><path d="M2.03516 8.75H21.965"/><path stroke-linejoin="round" d="M17 12.75H17.0001"/><path stroke-linejoin="round" d="M12 12.75H12.0001"/><path stroke-linejoin="round" d="M7 12.75H7.0001"/><path stroke-linejoin="round" d="M17 16.7734H17.0001"/><path stroke-linejoin="round" d="M12 16.7734H12.0001"/><path stroke-linejoin="round" d="M7 16.7734H7.0001"/><path d="M7 3.78496V2.25"/><path d="M17 3.78496V2.25"/></g></svg><h3 class="heading-6">Data de torra impressa</h3><p class="body-6">Você sabe exatamente há quantos dias o café saiu do torrador.</p></article>
+      <article class="bcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 9.00005L16.4317 4.56839M12 14.5L18.6143 7.88579M12 19.5L19.811 11.689"/><path d="M12 22C16.4183 22 20 18.3541 20 13.8567C20 9.39453 17.4467 4.18759 13.4629 2.32555C12.9986 2.10852 12.4993 2 12 2M12 22C7.58172 22 4 18.3541 4 13.8567C4 9.39453 6.55332 4.18759 10.5371 2.32555C11.0014 2.10852 11.5007 2 12 2M12 22V2"/></g></svg><h3 class="heading-6">Uma origem por pacote</h3><p class="body-6">Fazenda, altitude, variedade e processo no rótulo. Sem mistura.</p></article>
+      <article class="bcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10.9333 22C13.9556 22 20 20.2222 20 13.1111C20 8.58427 17.1653 5.35127 14.6023 3.49767C13.4438 2.65985 12 3.58 12 5.00971V5.33334C12 6.7752 11.3938 9.40705 9.70932 10.5017C8.84932 11.0606 7.92052 10.2241 7.816 9.20382L7.73017 8.36598C7.6304 7.39197 6.63841 6.80069 5.85996 7.39454C4.46147 8.46138 3 10.3295 3 13.1111C3 20.2222 8.28889 22 10.9333 22Z"/><path d="M11.7333 22C10.4889 22 8 21.2889 8 18.4445C8 16.6814 9.10649 15.4091 10.1389 14.6589C10.6539 14.2847 11.2941 14.6968 11.2941 15.3333C11.2941 15.7956 11.2941 16.5638 11.5944 17.0759C11.9228 17.6359 12.5675 17.2437 12.7459 16.6195C12.8828 16.1408 13.4424 15.872 13.8404 16.1713C14.4107 16.6002 15 17.3434 15 18.4445C15 21.2889 12.8222 22 11.7333 22Z"/></g></svg><h3 class="heading-6">Moagem do seu jeito</h3><p class="body-6">Em grão, ou moído para coador, prensa, moka ou espresso.</p></article>
+      <article class="bcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M14.9484 13.3188L16.8683 12.8199C18.6784 12.3495 19.5834 12.1143 19.995 11.4227C20.4067 10.7312 20.1642 9.85343 19.6792 8.09786L19.1647 6.2358C18.6797 4.48023 18.4372 3.60244 17.7242 3.20319C17.0113 2.80394 16.1062 3.03915 14.2962 3.50955L12.3763 4.00849C10.5662 4.47889 9.66119 4.71409 9.24954 5.40562C8.8379 6.09714 9.0804 6.97492 9.56541 8.73049L10.0798 10.5926C10.5648 12.3481 10.8073 13.2259 11.5203 13.6252C12.2333 14.0244 13.1384 13.7892 14.9484 13.3188Z"/><path d="M8.23 15.0602L6.08 7.27014C5.89453 6.61732 5.38563 6.12036 4.7 5.92L3 5.4502"/><circle cx="8.05" cy="18.1" r="2.9"/><path d="M10.9199 17.36L19.9999 15"/></g></svg><h3 class="heading-6">Frete grátis</h3><p class="body-6">Envio na terça da torra, chegando em até 3 dias úteis nas capitais.</p></article>
+    </div>
+  </section>
+
+  <section class="plans wrap" id="planos" aria-labelledby="pTitle">
+    <span class="caption-3 kicker rv">Como funciona</span>
+    <h2 class="heading-2 split" id="pTitle" style="margin-top:var(--s200);max-width:680px">Escolha o tamanho da sua fornada.</h2>
+    <div class="steps3">
+      <div class="step rv"><span class="caption-3">01</span><h3 class="heading-6">Escolha o plano</h3><p class="body-6 muted">Um, dois ou três pacotes de 250 g por mês.</p></div>
+      <div class="step rv"><span class="caption-3">02</span><h3 class="heading-6">Torramos na terça</h3><p class="body-6 muted">Seu café sai do torrador e é embalado no mesmo dia.</p></div>
+      <div class="step rv"><span class="caption-3">03</span><h3 class="heading-6">Chega na sua casa</h3><p class="body-6 muted">Em até 3 dias úteis, com a próxima origem no mês seguinte.</p></div>
+    </div>
+    <form id="planForm" novalidate>
+      <fieldset style="border:0;margin:0;padding:0">
+        <legend class="sr">Escolha um plano</legend>
+        <div class="pgrid">
+          <label class="plan rv"><input type="radio" name="plan" value="1"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure><img src="img/pacote.jpg" alt="" loading="lazy" width="1024" height="1024"><span class="lbl" aria-hidden="true"><i></i><small>Grão Torto</small><strong>1×</strong><em>250 g por mês</em></span></figure><span class="row"><span class="heading-6">Um pacote</span><span class="price title-3">R$ 54,90/mês</span></span><span class="body-6 muted">250 g · cerca de 16 xícaras</span></label>
+          <label class="plan rv"><input type="radio" name="plan" value="2" checked><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure><img src="img/pacote.jpg" alt="" loading="lazy" width="1024" height="1024"><span class="lbl" aria-hidden="true"><i></i><small>Grão Torto</small><strong>2×</strong><em>500 g por mês</em></span></figure><span class="badge caption-3">Mais escolhido</span><span class="row"><span class="heading-6">Dois pacotes</span><span class="price title-3">R$ 99,90/mês</span></span><span class="body-6 muted">500 g · cerca de 33 xícaras</span></label>
+          <label class="plan rv"><input type="radio" name="plan" value="3"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><figure><img src="img/pacote.jpg" alt="" loading="lazy" width="1024" height="1024"><span class="lbl" aria-hidden="true"><i></i><small>Grão Torto</small><strong>3×</strong><em>750 g por mês</em></span></figure><span class="row"><span class="heading-6">Três pacotes</span><span class="price title-3">R$ 139,90/mês</span></span><span class="body-6 muted">750 g · cerca de 50 xícaras</span></label>
+        </div>
+      </fieldset>
+      <div class="checkout rv">
+        <div><p class="title-3">Primeira fornada sem risco</p><p class="body-6 muted">Se não gostar, enviamos outra origem sem custo. Cancele quando quiser, sem multa.</p></div>
+        <div><button class="btn btn-primary button-md" type="submit" id="buy">Assinar a fornada <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></button><p class="status caption-4" id="status" role="status"></p></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="faq wrap" id="duvidas" aria-labelledby="fTitle">
+    <div><span class="caption-3 kicker" style="color:var(--red)">Dúvidas</span><h2 class="heading-2" id="fTitle" style="margin-top:var(--s200)">Perguntas frequentes</h2><p class="body-3 muted" style="margin-top:var(--s200)">Não achou sua resposta? Escreva para ola@graotorto.com.br.</p></div>
+    <div id="faqList"></div>
+  </section>
+
+  <section class="final wrap" aria-labelledby="cTitle">
+    <div>
+      <span class="caption-3 kicker">Próxima fornada: terça, 22 de dezembro</span>
+      <h2 class="heading-1 split" id="cTitle" style="margin-top:var(--s200)">Seu café, torrado esta semana.</h2>
+      <p class="title-2 muted" style="margin-top:var(--s300)">Assine até segunda às 18h e seu pacote entra na próxima fornada.</p>
+      <div class="hero-cta"><a class="btn btn-primary button-md" href="#planos">Assinar a fornada <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a><span class="proof body-6"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg><span><b>Cancele quando quiser.</b></span></span></div>
+    </div>
+    <figure class="rv"><img src="img/espaco.jpg" alt="Balcão de madeira e máquina de espresso numa cafeteria iluminada pelo sol da manhã" loading="lazy" width="1344" height="768"></figure>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="fword" aria-hidden="true">Grão Torto</p>
+  <div class="frow body-6">
+    <span>Template de demonstração. Marca, fazendas, preços e prazos são fictícios.</span>
+    <nav aria-label="Rodapé"><button type="button" data-d="priv">Privacidade</button><button type="button" data-d="terms">Termos</button><a href="#inicio">Voltar ao topo</a><a href="/">Design e código por Matheus Galvain</a></nav>
+  </div>
+</footer>
+<dialog id="priv"><h2 class="heading-5">Privacidade</h2><p class="body-6 muted">Este é um template de demonstração. Nenhum dado digitado aqui é enviado ou guardado.</p><form method="dialog"><button class="btn btn-light button-sm">Fechar</button></form></dialog>
+<dialog id="terms"><h2 class="heading-5">Termos</h2><p class="body-6 muted">Página de exemplo. Numa loja real, aqui ficam as regras de assinatura, entrega, troca e cancelamento.</p><form method="dialog"><button class="btn btn-light button-sm">Fechar</button></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3);
+document.documentElement.classList.add("js");
+
+/* ---------- FAQ ---------- */
+const FAQ=[
+ ["Quando o café é torrado e enviado?","Toda terça. Os pedidos fechados até segunda às 18h entram na fornada da semana e saem no mesmo dia."],
+ ["Posso escolher a moagem?","Sim. Em grão, ou moído para coador, prensa francesa, moka ou espresso. Dá para trocar a cada mês."],
+ ["As origens mudam todo mês?","Sim. Cada mês vem uma fazenda diferente, e você pode fixar a sua preferida no painel da assinatura."],
+ ["Como funciona o cancelamento?","Pelo painel, a qualquer momento, sem multa. Se cancelar antes de segunda às 18h, a fornada da semana não é cobrada."],
+ ["Quanto tempo o café dura depois de aberto?","O melhor sabor fica entre 7 e 30 dias depois da torra. Guarde no pacote fechado, longe da luz e do calor."],
+ ["Vocês entregam em todo o Brasil?","Sim. Nas capitais chega em até 3 dias úteis; no interior, em até 7 dias úteis."],
+ ["E se eu não gostar da primeira fornada?","Escreva para a gente em até 15 dias e enviamos outra origem sem custo."],
+ ["Posso dar a assinatura de presente?","Sim. Escolha o plano, o número de meses e o endereço de quem vai receber."]];
+$("faqList").innerHTML=FAQ.map(([q,a])=>`<details><summary class="title-2">${q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary><div class="ans"><div><p class="body-3">${a}</p></div></div></details>`).join("");
+
+/* ---------- headings that rise word by word (accessible name stays whole) ---------- */
+document.querySelectorAll(".split").forEach(h=>{
+  h.setAttribute("aria-label",h.textContent.replace(/\s+/g," ").trim());let i=0;
+  const wrapWords=node=>{[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(" ");return}const m=document.createElement("span");m.className="mask w";m.setAttribute("aria-hidden","true");m.style.setProperty("--i",i++);const s=document.createElement("span");s.textContent=t;m.append(s);f.append(m)});n.replaceWith(f)}
+    else if(n.nodeType===1&&n.tagName!=="BR")wrapWords(n)})};
+  wrapWords(h);
+  if(h.classList.contains("grad-text")){h.querySelectorAll(".w>span").forEach(s=>s.classList.add("grad-text"));h.classList.remove("grad-text")}
+});
+
+/* ---------- reveals: once, on entering ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+document.querySelectorAll(".rv,.split").forEach(el=>{if(el.id==="heroTitle")return;io.observe(el)});
+
+/* ---------- mobile menu ---------- */
+const sheet=$("sheet"),mb=$("menuBtn");
+const setMenu=open=>{mb.setAttribute("aria-expanded",String(open));mb.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");sheet.classList.toggle("open",open);sheet.setAttribute("aria-hidden",String(!open));
+  [...sheet.children].forEach((a,i)=>a.style.transitionDelay=open?Math.min(i*60,400)+"ms":"0ms");lenis&&(open?lenis.stop():lenis.start())};
+mb.onclick=()=>setMenu(mb.getAttribute("aria-expanded")!=="true");
+sheet.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("open"))setMenu(false)});
+
+/* ---------- current section in the nav ---------- */
+const navLinks=[...document.querySelectorAll(".links a")];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+e.target.id)))}),{rootMargin:"-45% 0px -50% 0px"});
+["torra","origens","planos","duvidas"].forEach(id=>secIO.observe($(id)));
+
+/* ---------- plans: a demo checkout with calm, specific messages ---------- */
+const PL={1:["Um pacote","R$ 54,90"],2:["Dois pacotes","R$ 99,90"],3:["Três pacotes","R$ 139,90"]};
+$("planForm").addEventListener("submit",e=>{e.preventDefault();const v=new FormData(e.target).get("plan");const st=$("status"),b=$("buy");
+  if(!v){st.textContent="Escolha um plano para continuar.";return}
+  b.disabled=true;st.textContent="Reservando sua vaga na fornada…";
+  setTimeout(()=>{b.disabled=false;st.textContent=`${PL[v][0]} por ${PL[v][1]}/mês reservado na fornada Nº 149. Checkout de demonstração.`},700)});
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=$(b.dataset.d);try{d.showModal()}catch(e){d.setAttribute("open","")}});
+
+/* ---------- the roast: one bean photo, re-graded live from green to dark ---------- */
+const cv=$("beans"),g=cv.getContext("2d");let layers=[],LW=0,LH=0;
+// gradient maps (shadow, mid, highlight) for each roast stage
+const MAPS=[[[34,42,24],[118,134,86],[208,214,170]],[[58,48,22],[176,150,86],[240,222,160]],[[44,22,10],[152,90,44],[228,172,112]],[[24,13,7],[96,54,30],[194,134,84]],[[10,6,3],[56,31,17],[168,110,66]]];
+function buildLayers(img){
+  const w=Math.min(1400,img.naturalWidth),h=Math.round(w*img.naturalHeight/img.naturalWidth);LW=w;LH=h;
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+  const src=x.getImageData(0,0,w,h).data,L=new Float32Array(w*h);let lo=1,hi=0;
+  for(let i=0;i<L.length;i++){const l=(src[i*4]*.3+src[i*4+1]*.59+src[i*4+2]*.11)/255;L[i]=l;if(l<lo)lo=l;if(l>hi)hi=l}
+  layers=MAPS.map(m=>{const lut=new Uint8ClampedArray(256*3);for(let k=0;k<256;k++){const t=k/255,a=t<.5?m[0]:m[1],b=t<.5?m[1]:m[2],u=t<.5?t*2:(t-.5)*2;for(let j=0;j<3;j++)lut[k*3+j]=lerp(a[j],b[j],u)}
+    const out=x.createImageData(w,h),d=out.data;for(let i=0;i<L.length;i++){const k=Math.round(clamp((L[i]-lo)/(hi-lo||1))*255)*3;d[i*4]=lut[k];d[i*4+1]=lut[k+1];d[i*4+2]=lut[k+2];d[i*4+3]=255}
+    const lc=document.createElement("canvas");lc.width=w;lc.height=h;lc.getContext("2d").putImageData(out,0,0);return lc});
+  sizeCanvas();drawRoast(state.p,true);
+}
+function sizeCanvas(){const k=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,cv.clientWidth*k|0);cv.height=Math.max(1,cv.clientHeight*k|0)}
+function drawRoast(p,force){
+  if(!layers.length)return;const W=cv.width,H=cv.height,s=Math.max(W/LW,H/LH),dw=LW*s,dh=LH*s,dx=(W-dw)/2,dy=(H-dh)/2;
+  const f=p*(layers.length-1),k=Math.min(layers.length-2,Math.floor(f)),u=f-k;
+  g.globalAlpha=1;g.drawImage(layers[k],dx,dy,dw,dh);if(u>0){g.globalAlpha=u;g.drawImage(layers[k+1],dx,dy,dw,dh);g.globalAlpha=1}
+}
+const beanImg=new Image();beanImg.onload=()=>buildLayers(beanImg);beanImg.src="img/graos.jpg";
+new ResizeObserver(()=>{sizeCanvas();drawRoast(state.p,true)}).observe(cv);
+
+// roast curve: charge, turning point, steady rise to 212 °C
+const tempAt=p=>p<.12?lerp(205,92,ease(p/.12)):lerp(92,212,1-Math.pow(1-(p-.12)/.88,1.6));
+const pts=[...Array(61)].map((_,i)=>{const p=i/60;return[p*300,80-(tempAt(p)-20)/200*78]});
+const path=a=>a.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+$("curveBg").setAttribute("d",path(pts));
+const stages=[...$("stages").children],ST=[0,.3,.62,.9],state={p:0};let si=-1;
+function roastUI(p){
+  const T=p<.03?lerp(25,205,p/.03):tempAt(p),secs=Math.round(p*720);
+  $("temp").firstChild.nodeValue=Math.round(p===0?25:T);
+  $("clock").textContent=`${String(secs/60|0).padStart(2,"0")}:${String(secs%60).padStart(2,"0")} de 12:00`;
+  $("curve").setAttribute("d",path(pts.slice(0,Math.round(p*60)+1)));
+  let n=0;ST.forEach((s,i)=>{if(p>=s-.001)n=i});
+  if(n!==si){si=n;stages.forEach((li,i)=>{li.classList.toggle("on",i===n);li.classList.toggle("done",i<n)})}
+}
+roastUI(0);
+
+/* ---------- tagline: words light one at a time ---------- */
+const tg=$("tagline");tg.setAttribute("aria-label",tg.textContent.trim());
+tg.innerHTML=tg.textContent.trim().split(/\s+/).map(w=>`<span class="tw" aria-hidden="true">${w}</span>`).join(" ");
+const tws=[...tg.children];
+
+/* ---------- motion system: GSAP + ScrollTrigger, Lenis as the only smooth-scroll engine ---------- */
+let lenis=null;
+const hasGsap=window.gsap&&window.ScrollTrigger;
+if(reduce||!hasGsap){
+  // final states, no scrubbing
+  $("heroTitle").classList.add("in");roastUI(1);state.p=1;drawRoast(1);tws.forEach(w=>w.classList.add("on"));
+  document.querySelectorAll(".rv,.split").forEach(el=>el.classList.add("in"));
+}else{
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){lenis=new Lenis({autoRaf:false,lerp:.1,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  // hero intro: the photo settles, the headline rises word by word, then the copy
+  const tl=gsap.timeline({defaults:{ease:"expo.out"}});
+  tl.fromTo("#heroImg",{scale:1.14,opacity:0},{scale:1,opacity:1,duration:1.8})
+    .add(()=>$("heroTitle").classList.add("in"),.25)
+    .fromTo(".hero-copy, .stamp",{y:24,opacity:0},{y:0,opacity:1,duration:1,stagger:.12},.7)
+    .fromTo("#nav",{y:-16,opacity:0},{y:0,opacity:1,duration:.8},.5);
+  // a little depth under the cursor (fine pointers only)
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){const par=$("heroPar"),xT=gsap.quickTo(par,"x",{duration:1.2,ease:"expo.out"}),yT=gsap.quickTo(par,"y",{duration:1.2,ease:"expo.out"});
+    document.querySelector(".hero").addEventListener("pointermove",e=>{xT((e.clientX/innerWidth-.5)*-16);yT((e.clientY/innerHeight-.5)*-12)},{passive:true})}
+  // the roast: pinned, scrubbed
+  ScrollTrigger.create({trigger:"#torra",start:"top top",end:()=>"+="+innerHeight*2.6,pin:true,scrub:.6,
+    onUpdate:self=>{const p=clamp((self.progress-.04)/.92);state.p=p;drawRoast(p);roastUI(p);cv.style.transform=`scale(${1+p*.06})`}});
+  // tagline: words activate as they cross a line at 62% of the screen
+  ScrollTrigger.create({trigger:"#tagline",start:"top 85%",end:"bottom 45%",onUpdate:self=>{const n=Math.round(self.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
+  // origins: vertical scroll moves the track sideways
+  const track=$("track"),dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+  gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#origens",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,
+    onUpdate:self=>gsap.set("#oBar",{scaleX:self.progress})}});
+  gsap.utils.toArray(".farm img").forEach(img=>gsap.fromTo(img,{scale:1.16},{scale:1,ease:"none",scrollTrigger:{trigger:"#origens",start:"top top",end:()=>"+="+dist(),scrub:true}}));
+  addEventListener("load",()=>ScrollTrigger.refresh());
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+}
+</script>

@@ -1,5 +1,11 @@
 /** English copy, keyed by the Portuguese text that appears in the components. */
 export const EN: Record<string, string> = {
+ "Templates e layouts": "Templates and layouts",
+ "Templates de sites que desenho e programo, cada um com um momento de scroll próprio. Novos nichos a caminho.": "Website templates I design and build, each with its own scroll moment. More niches on the way.",
+ "Template Grão Torto: xícara de café em fundo escuro com o título Café torrado na terça": "Grão Torto template: a coffee cup on a dark background with the headline Café torrado na terça",
+ "Template 01 · Cafeteria · landing de assinatura": "Template 01 · Coffee roaster · subscription landing page",
+ "Landing de assinatura em que os grãos torram do verde ao ponto conforme você rola e as fazendas passam de lado. GSAP, Lenis e imagens geradas com IA.": "A subscription landing page where the beans roast from green to brown as you scroll and the farms slide sideways. GSAP, Lenis and AI generated images.",
+ "Ver ao vivo": "View live",
  "Nome": "Name",
  "Mensagem": "Message",
  "Conte sobre o projeto, a vaga ou a ideia.": "Tell me about the project, the role or the idea.",

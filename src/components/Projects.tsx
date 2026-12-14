@@ -52,15 +52,15 @@ export function Projects() {
       </div>
 
       <div className="reelh">
-        <div><span className="lab">Behance</span><h3>{t("Design e layouts")}</h3><p>{t("Interfaces e layouts de sites que desenho. Novos trabalhos a caminho.")}</p></div>
+        <div><span className="lab">{t("Templates e layouts")}</span><h3>{t("Design e layouts")}</h3><p>{t("Templates de sites que desenho e programo, cada um com um momento de scroll próprio. Novos nichos a caminho.")}</p></div>
       </div>
-      <a className="solo" href="https://www.behance.net/matheusgalvain" target="_blank" rel="noreferrer">
-        <div className="shot"><img src="/img/old.jpg" alt="Old Painting" loading="lazy" width={1118} height={890} /></div>
+      <a className="solo tpl" href="/templates/cafe/index.html" target="_blank" rel="noreferrer">
+        <div className="shot"><img src="/img/tpl-cafe.jpg" alt={t("Template Grão Torto: xícara de café em fundo escuro com o título Café torrado na terça")} loading="lazy" width={1200} height={750} /></div>
         <div>
-          <span className="lab">{t("Carrossel para redes sociais")}</span>
-          <h4>Old Painting</h4>
-          <p>{t("Uma série de posts sobre pintura antiga: paleta terrosa, texturas e a sensação de olhar por uma janela para o passado.")}</p>
-          <span className="more">{t("Ver no Behance")} <span>→</span></span>
+          <span className="lab">{t("Template 01 · Cafeteria · landing de assinatura")}</span>
+          <h4>Grão Torto</h4>
+          <p>{t("Landing de assinatura em que os grãos torram do verde ao ponto conforme você rola e as fazendas passam de lado. GSAP, Lenis e imagens geradas com IA.")}</p>
+          <span className="more">{t("Ver ao vivo")} <span>↗</span></span>
         </div>
       </a>
       <div className="list list2">

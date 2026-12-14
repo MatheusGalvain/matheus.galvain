@@ -159,6 +159,9 @@ a:hover .shot img,a:focus-visible .shot img{filter:none;transform:scale(1.035)}
 .reel.big .shot img{object-position:center}
 .solo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 4vw;align-items:center}
 .solo .shot{aspect-ratio:1118/890}
+.solo.tpl{margin-bottom:clamp(40px,5vw,72px)}
+.solo.tpl .shot{aspect-ratio:16/10}
+.solo.tpl .shot img{object-position:center}
 .solo h4{margin:12px 0 12px;font-size:clamp(30px,3vw,48px);font-weight:500;letter-spacing:-.045em;line-height:1;transition:color .25s}
 .solo:hover h4{color:var(--red)}
 .solo p{margin:0;color:var(--body);max-width:40ch}

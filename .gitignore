@@ -4,3 +4,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# third-party Claude skills (221 MB): kept locally, not deployed
+.claude/skills/
