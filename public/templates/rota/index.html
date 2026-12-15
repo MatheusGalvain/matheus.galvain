@@ -1,0 +1,511 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rota Nordeste Inteiro</title>
+<meta name="description" content="Roteiro de quinze dias pela Chapada Diamantina, Olinda e Fernando de Noronha. Template de demonstração de agência de viagens.">
+<meta property="og:title" content="Rota · três Brasis em quinze dias">
+<meta property="og:image" content="img/lagoa.jpg">
+<meta name="claude:search" content="Website template for a fictional travel agency called Rota selling a fifteen day trip through Chapada Diamantina, Olinda and Fernando de Noronha. A paper and deep teal page with a boarding pass hero; scrolling pins an old map where the route draws itself, a plane follows the line and a postcard of each stop pops up, then a word by word line, what is included, a departure picker with travellers and room type, and questions on postcards that flip over. Manrope type, sun yellow route line.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313302E'/%3E%3Cpath d='M8 23 Q14 8 24 10' fill='none' stroke='%23F2B33D' stroke-width='2.4' stroke-dasharray='3 3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10' r='3' fill='%23F2B33D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a trip you plan with friends, warm and exact about days and money
+   IDEA the travel kit on the table: a boarding pass, an old map with a pen line, postcards from each stop
+   PICTURE the pinned map: a sun yellow route draws itself stop to stop, a small plane rides the tip, a postcard lands at each stop
+   COLOUR paper #F5EFE3, ink teal #13302E, sea #0F8C80 for actions, sun #F2B33D for the route
+   TYPE Manrope 600/700 display, Manrope 400/500 text
+   LAYOUT hero: big title over a wide photo with the boarding pass overlapping it; on a phone title, photo, pass stacked */
+/* skills: landing-page-design, emil-design-eng + animate, scrolltide (path that draws itself), build-awwwards-quality-sites */
+:root{
+  color-scheme:light;
+  --paper:#F5EFE3;--paper-2:#EBE3D3;--card:#FAF5EB;--ink:#13302E;--ink-2:#1C3F3C;--grey:#5C6B66;--grey-2:#8A9590;--line:rgb(19 48 46/.14);--line-2:rgb(19 48 46/.28);
+  --sea:#0F8C80;--sea-2:#0B7369;--sun:#F2B33D;--coral:#E0674A;
+  --s25:2px;--s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;--s900:96px;
+  --base:cubic-bezier(0.22,1,0.36,1);--ease-out:cubic-bezier(0.23,1,0.32,1);
+  --gl:max(var(--s300),5vw,env(safe-area-inset-left,0px));--gr:max(var(--s300),5vw,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+button{font-family:inherit}
+.wrap{padding-left:var(--gl);padding-right:var(--gr)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.display-1{font-size:96px;line-height:1;font-weight:700;letter-spacing:-.045em}
+.heading-2{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.035em}
+.heading-3{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-.03em}
+.heading-5{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.heading-6{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.01em}
+.title-2{font-size:18px;line-height:28px;font-weight:500}
+.title-3{font-size:16px;line-height:24px;font-weight:600}
+.title-4{font-size:14px;line-height:20px;font-weight:600}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:700}
+.button-sm{font-size:14px;line-height:20px;font-weight:700}
+.caption-3{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+.grey{color:var(--grey)}
+.grad-text{background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s75);min-height:44px;padding:var(--s75) var(--s100);border:0;border-radius:14px;cursor:pointer;transition:background-color 300ms var(--base),color 300ms var(--base),transform 160ms var(--ease-out)}
+.btn{white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform 400ms var(--base)}
+.btn-sea{background:var(--sea);color:#fff;padding-left:var(--s200);padding-right:var(--s200)}
+.btn-ink{background:var(--ink);color:var(--paper);padding-left:var(--s200);padding-right:var(--s200)}
+@media(hover:hover) and (pointer:fine){.btn-sea:hover{background:var(--sea-2)}.btn-ink:hover{background:var(--ink-2)}.btn:hover svg{transform:translateX(3px)}}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.skip{position:fixed;left:var(--s200);top:var(--s200);z-index:100;transform:translateY(-200%);visibility:hidden;background:var(--ink);color:#fff;padding:var(--s75) var(--s100);border-radius:12px}
+.skip:focus{transform:none;visibility:visible}
+
+/* header: a ruled line like the top of a travel journal */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:var(--s300);padding:calc(var(--s200) + env(safe-area-inset-top,0px)) var(--gr) var(--s200) var(--gl);transition:background-color 400ms var(--base),box-shadow 400ms var(--base),color 400ms var(--base)}
+.nav.solid{background:rgb(245 239 227/.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 -1px 0 var(--line)}
+.nav.onmap{background:rgb(19 48 46/.82);color:var(--paper);box-shadow:inset 0 -1px 0 rgb(245 239 227/.12)}
+.logo{display:flex;align-items:center;gap:var(--s75);font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.04em}
+.logo svg{width:34px;height:20px;overflow:visible}
+.logo path{stroke-dasharray:3 4;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-14}}
+.links{display:flex;gap:var(--s400);align-items:center}
+.links a{position:relative;padding:var(--s75) 0;opacity:.72;transition:opacity 300ms var(--base)}
+.links a:hover,.links a[aria-current=true]{opacity:1}
+.links a[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2px;border-radius:999px;background:var(--sun)}
+.nav-cta{display:flex;align-items:center;gap:var(--s200)}
+
+/* hero */
+.hero{padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:var(--s700)}
+.hero-top{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s400);align-items:end}
+.hero h1{max-width:900px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln>span{display:inline-block}
+.hero-top p{max-width:360px;padding-bottom:var(--s75)}
+.hero-pic{position:relative;margin-top:var(--s500)}
+.hero-pic .ph{border-radius:28px;overflow:hidden;height:min(58svh,600px);min-height:320px}
+.hero-pic .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero-pic .lbl{position:absolute;left:var(--s300);top:var(--s300);display:flex;gap:var(--s75);align-items:center;padding:var(--s50) var(--s100);border-radius:999px;background:rgb(255 252 246/.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero-pic .lbl svg{width:16px;height:16px}
+
+/* boarding pass */
+.pass{position:absolute;right:var(--s400);bottom:calc(-1*var(--s500));width:min(560px,calc(100% - 64px));display:grid;grid-template-columns:minmax(0,1fr) 200px;background:var(--card);border-radius:20px;box-shadow:0 24px 60px rgb(19 48 46/.18);--hole:var(--paper)}
+.pass-a{padding:var(--s300)}
+.pass-b{position:relative;padding:var(--s300);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s200);border-left:2px dashed var(--line-2)}
+.pass-b::before,.pass-b::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:999px;background:var(--hole)}
+.pass-b::before{top:-12px}.pass-b::after{bottom:-12px}
+.legs{display:flex;align-items:center;gap:var(--s75);margin-top:var(--s200)}
+.legs b{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.02em}
+.legs i{flex:1;height:0;border-top:2px dotted var(--line-2);position:relative}
+.legs i svg{position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;color:var(--sea);background:var(--card)}
+.legs-n{display:flex;justify-content:space-between;gap:var(--s75);color:var(--grey)}
+.pass-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s100);margin-top:var(--s300);padding-top:var(--s200);border-top:1px solid var(--line)}
+.pass-meta b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.pass-b .from b{display:block;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.bars{height:28px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px);opacity:.85}
+
+/* tagline */
+.tagline{padding-top:calc(var(--s900) + var(--s500));padding-bottom:var(--s900);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s400)}
+.tagline p{max-width:900px}
+.tw{color:rgb(19 48 46/.22);transition:color 500ms var(--base)}
+.tw.on{color:var(--ink)}
+
+/* the map: pinned, the route draws itself */
+.route{position:relative;height:100svh;overflow:hidden;background:var(--ink);color:var(--paper)}
+.route .tex{position:absolute;inset:0;background:url(img/mapa.jpg) 62% 40%/cover;opacity:.16;mix-blend-mode:luminosity}
+.route-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s400);padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:var(--s500)}
+.route-text{align-self:center;max-width:360px}
+.route-text h2{margin-top:var(--s200)}
+.daybox{display:flex;align-items:baseline;gap:var(--s100);margin-top:var(--s500);padding-top:var(--s300);border-top:1px solid rgb(245 239 227/.16)}
+.daybox b{font-size:72px;line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--sun)}
+.stopname{margin-top:var(--s200);min-height:56px}
+.stopname span{display:block;color:rgb(245 239 227/.66)}
+.map{position:relative}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ghost{fill:none;stroke:rgb(245 239 227/.28);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.drawn{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round}
+.pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:999px;background:var(--ink);box-shadow:inset 0 0 0 2px rgb(245 239 227/.4);transition:background-color 400ms var(--base),box-shadow 400ms var(--base),transform 400ms var(--base)}
+.pin.on{background:var(--sun);box-shadow:0 0 0 6px rgb(242 179 61/.22);transform:scale(1.1)}
+.pin-l{position:absolute;white-space:nowrap;transform:translate(-50%,16px);color:rgb(245 239 227/.7)}
+.plane{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;display:grid;place-items:center;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 6px 20px rgb(0 0 0/.3);z-index:3}
+.plane svg{width:18px;height:18px;position:static}
+.post{position:absolute;width:228px;padding:var(--s75) var(--s75) var(--s100);background:var(--card);color:var(--ink);border-radius:6px;box-shadow:0 18px 40px rgb(0 0 0/.35);opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(.86) translateY(24px);transition:opacity 500ms var(--ease-out),transform 700ms var(--base);z-index:2;pointer-events:none}
+.post.on{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}
+.post img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.post b{display:block;margin-top:var(--s75);font-size:16px;line-height:24px;font-weight:700}
+.post span{display:block;color:var(--grey)}
+
+/* included */
+.inc{padding-top:var(--s900);padding-bottom:var(--s900)}
+.inc-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s400);align-items:end}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s200);margin-top:var(--s600)}
+.inc-grid article{padding:var(--s300);border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform 500ms var(--base)}
+.inc-grid svg{width:28px;height:28px;color:var(--sea)}
+.inc-grid h3{margin-top:var(--s300)}
+.inc-grid p{margin-top:var(--s75)}
+@media(hover:hover) and (pointer:fine){.inc-grid article:hover{transform:translateY(-4px)}}
+.stops3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s200);margin-top:var(--s200)}
+.stop{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;color:#fff}
+.stop img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--base)}
+.stop div{position:absolute;left:var(--s200);right:var(--s200);bottom:var(--s200);padding:var(--s200);border-radius:14px;background:rgb(19 48 46/.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stop div span{display:block;color:rgb(245 239 227/.72)}
+@media(hover:hover) and (pointer:fine){.stop:hover img{transform:scale(1.04)}}
+
+/* departures */
+.dep{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s700);padding-top:var(--s900);padding-bottom:var(--s900);background:var(--paper-2)}
+.dep-text p{margin-top:var(--s200);max-width:400px}
+.dep-text ul{list-style:none;margin:var(--s400) 0 0;padding:0;display:grid;gap:var(--s100)}
+.dep-text li{display:flex;gap:var(--s100);align-items:center}
+.dep-text li svg{width:20px;height:20px;color:var(--sea);flex:none}
+.planner{padding:var(--s400);border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.planner h3+*{margin-top:var(--s100)}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s75)}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:var(--s25);padding:var(--s200);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow 300ms var(--base),background-color 300ms var(--base),transform 160ms var(--ease-out)}
+.opt b{font-size:16px;line-height:24px;font-weight:700}
+.opt .s{display:flex;align-items:center;gap:var(--s50)}
+.opt .s::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--sea)}
+.opt .s.low::before{background:var(--coral)}
+.opt[aria-pressed=true]{background:rgb(15 140 128/.08);box-shadow:inset 0 0 0 2px var(--sea)}
+.opt[disabled]{cursor:not-allowed;opacity:.5}
+.opt:not([disabled]):active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.opt:not([disabled]):not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px var(--line-2)}}
+.opt:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:var(--s200);margin-top:var(--s300);padding-top:var(--s300);border-top:1px solid var(--line)}
+.seg{display:flex;padding:var(--s50);border-radius:14px;background:var(--paper)}
+.seg button{all:unset;cursor:pointer;padding:var(--s75) var(--s200);border-radius:10px;font-size:14px;line-height:20px;font-weight:600;color:var(--grey);transition:background-color 300ms var(--base),color 300ms var(--base)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(19 48 46/.12)}
+.seg button:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.step{display:flex;align-items:center;gap:var(--s100)}
+.step button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line-2);transition:transform 160ms var(--ease-out)}
+.step button svg{width:18px;height:18px}
+.step button:active{transform:scale(.94)}
+.step button[disabled]{opacity:.35;cursor:not-allowed}
+.step output{min-width:24px;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.sum{margin-top:var(--s300);padding:var(--s200);border-radius:16px;background:var(--paper)}
+.sum div{display:flex;justify-content:space-between;gap:var(--s200)}
+.sum div+div{margin-top:var(--s75)}
+.sum .tot{margin-top:var(--s100);padding-top:var(--s100);border-top:1px dashed var(--line-2);align-items:baseline}
+.sum .tot b{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.go{display:flex;gap:var(--s100);align-items:center;flex-wrap:wrap;margin-top:var(--s300)}
+.go .btn{flex:1;min-height:52px}
+.status{min-height:20px;margin-top:var(--s100)}
+
+/* questions on postcards that flip */
+.faq{padding-top:var(--s900);padding-bottom:var(--s900);background:#0E2624;color:var(--paper)}
+.faq .grey{color:rgb(245 239 227/.62)}
+.faq-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s300);flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s300);margin-top:var(--s600);perspective:1400px}
+.pc{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;height:248px;transform-style:preserve-3d;transition:transform 800ms var(--base);rotate:var(--tilt)}
+.pc[aria-pressed=true]{transform:rotateY(180deg)}
+.pc:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:12px}
+.face{position:absolute;inset:0;padding:var(--s300);border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.front{background:#173A37;color:var(--paper);box-shadow:0 14px 34px rgb(0 0 0/.35),inset 0 0 0 1px rgb(245 239 227/.1)}
+.front .stamp{position:absolute;right:var(--s200);top:var(--s200);width:56px;height:64px;padding:var(--s50);background:#1F4844;box-shadow:0 0 0 1px rgb(245 239 227/.18);outline:2px dashed rgb(245 239 227/.22);outline-offset:-6px}
+.front .stamp img{filter:saturate(.8) brightness(.9)}
+.front .stamp img{width:100%;height:100%;object-fit:cover}
+.front h3{margin-top:auto;max-width:78%}
+.front .turn{display:flex;align-items:center;gap:var(--s50);margin-top:var(--s200);color:var(--sun)}
+.front .turn svg{width:16px;height:16px}
+.back{transform:rotateY(180deg);background:#0F5F57;color:var(--paper);box-shadow:0 14px 34px rgb(0 0 0/.35);justify-content:space-between;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgb(245 239 227/.07) 31px 32px)}
+.back p{color:rgb(245 239 227/.86)}
+.back .sig{display:flex;justify-content:space-between;align-items:center;color:var(--sun)}
+@media(hover:hover) and (pointer:fine){.pc:not([aria-pressed=true]):hover{transform:translateY(-6px) rotate(-1deg)}}
+
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s300);align-items:end;padding-top:var(--s700);padding-bottom:calc(var(--s400) + env(safe-area-inset-bottom,0px));background:var(--ink);color:rgb(245 239 227/.7)}
+footer .big{grid-column:1/-1;color:var(--paper);margin-bottom:var(--s500)}
+footer nav{display:flex;gap:var(--s300);flex-wrap:wrap}
+footer a,footer button{background:none;border:0;padding:0;font:inherit;color:rgb(245 239 227/.7);cursor:pointer;transition:color 300ms var(--base)}
+footer a:hover,footer button:hover{color:var(--paper)}
+dialog{max-width:min(520px,92vw);border:0;border-radius:24px;padding:var(--s400);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(19 48 46/.5)}
+dialog p{margin-top:var(--s100)}
+dialog form{margin-top:var(--s300)}
+
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity 800ms var(--base),transform 800ms var(--base)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero h1 .ln>span{transform:translateY(105%);transition:transform 1100ms var(--base)}
+.js .hero.in h1 .ln>span{transform:none}
+.js .hero.in h1 .ln:nth-child(2)>span{transition-delay:100ms}
+.js .pass{opacity:0;transform:translateY(40px) rotate(2deg);transition:opacity 900ms var(--base) 500ms,transform 900ms var(--base) 500ms}
+.js .hero.in .pass{opacity:1;transform:none}
+
+@media(max-width:1100px){.links{display:none}.display-1{font-size:72px}}
+@media(max-width:900px){
+  .display-1{font-size:48px}.heading-2{font-size:36px}.heading-3{font-size:30px;line-height:36px}
+  .hero{padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:var(--s500)}
+  .hero-top{grid-template-columns:1fr;gap:var(--s200)}
+  .hero-pic{margin-top:var(--s300)}
+  .hero-pic .ph{height:44svh;min-height:240px;border-radius:20px}
+  .pass{position:relative;right:auto;bottom:auto;width:auto;margin:calc(-1*var(--s700)) var(--s200) 0;grid-template-columns:1fr;--hole:var(--paper)}
+  .pass-b{border-left:0;border-top:2px dashed var(--line-2);flex-direction:row;align-items:center}
+  .pass-b::before,.pass-b::after{top:-13px;left:auto;bottom:auto}
+  .pass-b::before{left:-12px}.pass-b::after{right:-12px}
+  .bars{display:none}
+  .legs{gap:var(--s50)}.legs b{font-size:18px;line-height:28px}.legs i svg{width:14px;height:14px;top:-8px;margin-left:-7px}
+  .tagline{grid-template-columns:1fr;gap:var(--s200);padding-top:var(--s700);padding-bottom:var(--s700)}
+  .route-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:var(--s100);padding-top:calc(80px + env(safe-area-inset-top,0px));padding-bottom:var(--s300)}
+  .route-text{align-self:start;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s200);align-items:end}
+  .route-text>.caption-3,.route-text h2{grid-column:1/-1}
+  .route-text h2{font-size:30px;line-height:36px;margin-top:var(--s75)}
+  .daybox{margin-top:var(--s200);padding-top:var(--s100);border-top:0}
+  .daybox b{font-size:48px}
+  .stopname{margin-top:0;min-height:48px}
+  .post{width:148px;padding:var(--s50) var(--s50) var(--s75)}
+  .post b{font-size:14px;line-height:20px;margin-top:var(--s50)}
+  .post span{font-size:12px;line-height:16px}
+  .inc,.dep,.faq{padding-top:var(--s700);padding-bottom:var(--s700)}
+  .inc-head,.dep{grid-template-columns:1fr;gap:var(--s300)}
+  .inc-grid{grid-template-columns:1fr;margin-top:var(--s400)}
+  .stops3{grid-template-columns:repeat(3,minmax(70vw,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--gl));margin-right:calc(-1*var(--gr));padding:0 var(--gr) var(--s75) var(--gl);scroll-padding-inline:var(--gl);scrollbar-width:none}
+  .stops3::-webkit-scrollbar{display:none}
+  .stop{scroll-snap-align:start}
+  .planner{padding:var(--s300) var(--s200)}
+  .cards{grid-template-columns:1fr;gap:var(--s200);margin-top:var(--s400)}
+  .pc{height:220px}
+  footer{grid-template-columns:1fr}
+}
+@media(max-width:480px){.months{grid-template-columns:1fr 1fr}.opt{padding:var(--s100)}.prow{flex-wrap:wrap}.nav-cta .btn{padding-left:var(--s100);padding-right:var(--s100)}}
+@media(prefers-reduced-motion:reduce){
+  .js .rv,.js .pass,.js .hero h1 .ln>span,.js .x{opacity:1;transform:none;transition:none}
+  .tw{color:var(--ink)}
+  .logo path{animation:none}
+  .pc{transition:none}
+  .post{transition:opacity 200ms linear}
+}
+</style>
+
+<a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Rota, início"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 17 Q12 2 28 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="6" r="3.5" fill="#F2B33D"/></svg>rota</a>
+  <nav class="links body-6" aria-label="Seções"><a href="#mapa">O roteiro</a><a href="#incluso">O que inclui</a><a href="#saidas">Saídas</a><a href="#duvidas">Dúvidas</a></nav>
+  <div class="nav-cta"><a class="btn btn-sea button-sm" href="#saidas">Montar viagem</a></div>
+</header>
+
+<main id="inicio">
+  <section class="hero wrap" id="hero" aria-label="Apresentação">
+    <div class="hero-top">
+      <h1 class="display-1" aria-label="Três Brasis em quinze dias."><span class="ln" aria-hidden="true"><span class="grad-text">Três Brasis</span></span><span class="ln" aria-hidden="true"><span class="grad-text">em quinze dias.</span></span></h1>
+      <p class="title-2 grey rv">Cânion na Chapada, ladeira em Olinda e mar em Noronha. Um roteiro só, com guia local em cada parada.</p>
+    </div>
+    <div class="hero-pic">
+      <div class="ph"><img src="img/lagoa.jpg" alt="Vista aérea de dunas brancas cortadas por uma lagoa verde azulada" width="1344" height="768" fetchpriority="high"></div>
+      <span class="lbl caption-5"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="13" r="3"/><path d="M14.2222 21H9.77778C6.65675 21 5.09624 21 3.97524 20.2646C3.48995 19.9462 3.07328 19.5371 2.74902 19.0607C2 17.9601 2 16.4279 2 13.3636C2 10.2994 2 8.76721 2.74902 7.6666C3.07328 7.19014 3.48995 6.78104 3.97524 6.46268C4.69555 5.99013 5.59733 5.82123 6.978 5.76086C7.63685 5.76086 8.20412 5.27068 8.33333 4.63636C8.52715 3.68489 9.37805 3 10.3663 3H13.6337C14.6219 3 15.4728 3.68489 15.6667 4.63636C15.7959 5.27068 16.3631 5.76086 17.022 5.76086C18.4027 5.82123 19.3044 5.99013 20.0248 6.46268C20.51 6.78104 20.9267 7.19014 21.251 7.6666C22 8.76721 22 10.2994 22 13.3636C22 16.4279 22 17.9601 21.251 19.0607C20.9267 19.5371 20.51 19.9462 20.0248 20.2646C18.9038 21 17.3433 21 14.2222 21Z"/><path d="M19 10H18"/></g></svg>Lagoa nas dunas, visto do voo panorâmico do dia 14</span>
+      <div class="pass" role="group" aria-label="Resumo do roteiro">
+        <div class="pass-a">
+          <span class="caption-3 grey">Roteiro Nordeste Inteiro</span>
+          <div class="legs" aria-label="São Paulo, Lençóis, Recife, Noronha"><b>GRU</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="m18.636 15.67l1.716-5.15c1.5-4.498 2.25-6.747 1.062-7.934s-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.584.194.875.291 1.119.454c.236.158.439.361.597.597c.163.244.26.535.454 1.118c1.21 3.63 1.816 5.446 2.703 5.962a2.72 2.72 0 0 0 2.731 0c.887-.516 1.492-2.331 2.703-5.962Z"/><path fill="currentColor" d="M16.212 8.848a.75.75 0 0 0-1.055-1.066zm-5.55 5.488l5.55-5.488l-1.055-1.066l-5.55 5.488z"/></g></svg></i><b>LEC</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="m18.636 15.67l1.716-5.15c1.5-4.498 2.25-6.747 1.062-7.934s-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.584.194.875.291 1.119.454c.236.158.439.361.597.597c.163.244.26.535.454 1.118c1.21 3.63 1.816 5.446 2.703 5.962a2.72 2.72 0 0 0 2.731 0c.887-.516 1.492-2.331 2.703-5.962Z"/><path fill="currentColor" d="M16.212 8.848a.75.75 0 0 0-1.055-1.066zm-5.55 5.488l5.55-5.488l-1.055-1.066l-5.55 5.488z"/></g></svg></i><b>REC</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="m18.636 15.67l1.716-5.15c1.5-4.498 2.25-6.747 1.062-7.934s-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.584.194.875.291 1.119.454c.236.158.439.361.597.597c.163.244.26.535.454 1.118c1.21 3.63 1.816 5.446 2.703 5.962a2.72 2.72 0 0 0 2.731 0c.887-.516 1.492-2.331 2.703-5.962Z"/><path fill="currentColor" d="M16.212 8.848a.75.75 0 0 0-1.055-1.066zm-5.55 5.488l5.55-5.488l-1.055-1.066l-5.55 5.488z"/></g></svg></i><b>FEN</b></div>
+          <div class="legs-n caption-5" aria-hidden="true"><span>São Paulo</span><span>Lençóis</span><span>Recife</span><span>Noronha</span></div>
+          <div class="pass-meta caption-5 grey"><span>Duração<b style="color:var(--ink)">15 dias</b></span><span>Grupo<b style="color:var(--ink)">até 12</b></span><span>Próxima<b style="color:var(--ink)" id="nextDep">11 abr</b></span></div>
+        </div>
+        <div class="pass-b">
+          <span class="from caption-5 grey">a partir de<b style="color:var(--ink)">R$ 8.940</b>por pessoa</span>
+          <a class="btn btn-sea button-sm" href="#saidas">Ver saídas <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a>
+          <div class="bars" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="conteudo"></div>
+  <section class="tagline wrap" aria-label="A ideia do roteiro">
+    <span class="caption-3 grey rv">Por que este roteiro</span>
+    <p class="heading-3" id="tagline">A gente desenhou a viagem que queria fazer: sem correria de aeroporto, com tempo para o pôr do sol e alguém da terra mostrando o caminho.</p>
+  </section>
+
+  <section class="route" id="mapa" aria-labelledby="rTitle">
+    <div class="tex" aria-hidden="true"></div>
+    <div class="route-in wrap">
+      <div class="route-text">
+        <span class="caption-3" style="color:var(--sun)">O roteiro</span>
+        <h2 class="heading-2" id="rTitle">Role e acompanhe a viagem no mapa.</h2>
+        <div class="daybox"><b id="dayN">01</b><span class="title-3">de 15 dias</span></div>
+        <p class="stopname title-2" id="stopName" aria-live="polite">Saída de São Paulo<span class="body-6">Voo cedo até Lençóis, na Bahia.</span></p>
+      </div>
+      <div class="map" id="map" aria-hidden="true">
+        <svg><path class="ghost" id="ghost"/><path class="drawn" id="drawn"/></svg>
+        <div class="plane" id="plane"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="m18.636 15.67l1.716-5.15c1.5-4.498 2.25-6.747 1.062-7.934s-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.584.194.875.291 1.119.454c.236.158.439.361.597.597c.163.244.26.535.454 1.118c1.21 3.63 1.816 5.446 2.703 5.962a2.72 2.72 0 0 0 2.731 0c.887-.516 1.492-2.331 2.703-5.962Z"/><path fill="currentColor" d="M16.212 8.848a.75.75 0 0 0-1.055-1.066zm-5.55 5.488l5.55-5.488l-1.055-1.066l-5.55 5.488z"/></g></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inc wrap" id="incluso" aria-labelledby="iTitle">
+    <div class="inc-head">
+      <h2 class="heading-2" id="iTitle">Você só leva a mala.</h2>
+      <p class="title-2 grey">Voos internos, hotéis escolhidos um a um, guias locais e os traslados entre tudo isso já estão no preço.</p>
+    </div>
+    <div class="inc-grid">
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none"><path stroke="currentColor" stroke-width="1.5" d="m18.636 15.67l1.716-5.15c1.5-4.498 2.25-6.747 1.062-7.934s-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.584.194.875.291 1.119.454c.236.158.439.361.597.597c.163.244.26.535.454 1.118c1.21 3.63 1.816 5.446 2.703 5.962a2.72 2.72 0 0 0 2.731 0c.887-.516 1.492-2.331 2.703-5.962Z"/><path fill="currentColor" d="M16.212 8.848a.75.75 0 0 0-1.055-1.066zm-5.55 5.488l5.55-5.488l-1.055-1.066l-5.55 5.488z"/></g></svg><h3 class="heading-6">Três voos internos</h3><p class="body-6 grey">São Paulo, Lençóis, Recife e Noronha, com bagagem de 23 kg despachada.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"/><path d="M12 15L12 18"/></g></svg><h3 class="heading-6">14 noites em pousadas</h3><p class="body-6 grey">Pousadas pequenas, com café da manhã, escolhidas por quem já dormiu nelas.</p></article>
+      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M13.024 14.5601C13.5166 14.363 13.763 14.2645 13.9562 14.095C14.0055 14.0518 14.0518 14.0055 14.095 13.9562C14.2645 13.763 14.363 13.5166 14.5601 13.024C15.484 10.7142 15.946 9.5593 15.4977 8.89964C15.3914 8.74324 15.2565 8.60834 15.1001 8.50206C14.4405 8.0538 13.2856 8.51575 10.9758 9.43966C10.4831 9.63673 10.2368 9.73527 10.0435 9.90474C9.99429 9.94792 9.94792 9.99429 9.90474 10.0435C9.73527 10.2368 9.63673 10.4831 9.43967 10.9758C8.51575 13.2856 8.0538 14.4405 8.50206 15.1001C8.60834 15.2565 8.74324 15.3914 8.89964 15.4977C9.5593 15.946 10.7142 15.484 13.024 14.5601Z"/></g></svg><h3 class="heading-6">Guia local em cada parada</h3><p class="body-6 grey">Gente que nasceu ali e sabe a hora certa de cada trilha, praia e ladeira.</p></article>
+    </div>
+    <div class="stops3">
+      <figure class="stop rv" style="margin:0"><img src="img/chapada.jpg" alt="Cânion da Chapada Diamantina ao pôr do sol, com um rio lá embaixo" width="1344" height="768" loading="lazy"><div><b class="title-3">Chapada Diamantina</b><span class="caption-5">Dias 1 a 5 · trilhas e cachoeiras</span></div></figure>
+      <figure class="stop rv" style="margin:0"><img src="img/olinda.jpg" alt="Rua de casarões coloridos em Olinda, com uma igreja no alto do morro" width="1344" height="768" loading="lazy"><div><b class="title-3">Olinda e Recife</b><span class="caption-5">Dias 6 a 9 · ladeiras e mercado</span></div></figure>
+      <figure class="stop rv" style="margin:0"><img src="img/noronha.jpg" alt="Morros de Fernando de Noronha cercados de mar, vistos do alto" width="1344" height="768" loading="lazy"><div><b class="title-3">Fernando de Noronha</b><span class="caption-5">Dias 10 a 15 · mar e mirantes</span></div></figure>
+    </div>
+  </section>
+
+  <section class="dep wrap" id="saidas" aria-labelledby="dTitle">
+    <div class="dep-text">
+      <span class="caption-3 grey">Saídas 2027</span>
+      <h2 class="heading-2" id="dTitle" style="margin-top:var(--s200)">Escolha a sua saída.</h2>
+      <p class="body-3 grey">Grupos de até 12 pessoas. Você garante a vaga com um sinal e paga o resto em até 10 vezes antes de embarcar.</p>
+      <ul class="body-6">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g></svg>Seguro viagem incluso para todo o roteiro</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.67981 13L3.67981 11.3333C3.67981 6.73096 7.4402 3 12.0789 3C15.1178 3 17.7799 4.60136 19.2545 7M2 11.3333L3.67981 13L5.35962 11.3333"/><path d="M20.3139 11V12.6667C20.3139 17.269 16.5391 21 11.8827 21C8.83213 21 6.15995 19.3986 4.67969 17M22.0001 12.6667L20.3139 11L18.6277 12.6667"/></g></svg>Cancelamento com reembolso até 45 dias antes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 22H14C17.7712 22 19.6569 22 20.8284 20.8284C22 19.6569 22 17.7712 22 14C22 10.2288 22 8.34315 20.8284 7.17157C19.6569 6 17.7712 6 14 6H10C6.22876 6 4.34315 6 3.17157 7.17157C2 8.34315 2 10.2288 2 14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22Z"/><path d="M16 6C16 4.11438 16 3.17157 15.4142 2.58579C14.8284 2 13.8856 2 12 2C10.1144 2 9.17157 2 8.58579 2.58579C8 3.17157 8 4.11438 8 6"/><path stroke-linejoin="round" d="M8 9H8.0001"/><path stroke-linejoin="round" d="M16 9H16.0001"/></g></svg>Lista do que levar enviada 30 dias antes</li>
+      </ul>
+    </div>
+    <div class="planner" role="group" aria-labelledby="pTitle">
+      <h3 class="title-3" id="pTitle">Data de saída</h3>
+      <div class="months" id="months"></div>
+      <div class="prow"><span class="title-3">Quarto</span><div class="seg" id="room" role="group" aria-label="Tipo de quarto"><button type="button" data-r="0" aria-pressed="true">Duplo</button><button type="button" data-r="1" aria-pressed="false">Individual</button></div></div>
+      <div class="prow"><div><span class="title-3">Viajantes</span><span class="caption-5 grey" style="display:block" id="seatsNote"></span></div><div class="step"><button type="button" id="tMinus" aria-label="Menos um viajante"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12"/></svg></button><output id="tN" aria-live="polite">2</output><button type="button" id="tPlus" aria-label="Mais um viajante"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></svg></button></div></div>
+      <div class="sum body-6">
+        <div><span class="grey" id="sLine1"></span><span id="sVal1"></span></div>
+        <div><span class="grey">Sinal para garantir</span><span id="sDep"></span></div>
+        <div class="tot"><span class="title-3">Total</span><b id="sTot"></b></div>
+      </div>
+      <div class="go"><button class="btn btn-sea button-md" id="goBtn" type="button">Garantir vagas <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></button></div>
+      <p class="status body-6" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="duvidas" aria-labelledby="fTitle">
+    <div class="faq-head"><h2 class="heading-2" id="fTitle">Dúvidas, em cartão postal.</h2><p class="body-3 grey">Toque num cartão para ler a resposta no verso.</p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="heading-2 big">Boa viagem.</p>
+  <span class="body-6">Rota · agência de demonstração, com roteiro, datas e preços fictícios</span>
+  <nav class="body-6" aria-label="Rodapé"><button type="button" data-d="priv">Privacidade</button><button type="button" data-d="terms">Termos</button><a href="#inicio">Topo</a><a href="/">Design e código por Matheus Galvain</a></nav>
+</footer>
+<dialog id="priv"><h2 class="heading-6">Privacidade</h2><p class="body-6 grey">Template de demonstração. Nada do que você escolhe aqui é enviado ou guardado.</p><form method="dialog"><button class="btn btn-ink button-sm">Fechar</button></form></dialog>
+<dialog id="terms"><h2 class="heading-6">Termos</h2><p class="body-6 grey">Roteiro, datas, vagas e preços são exemplos de um template.</p><form method="dialog"><button class="btn btn-ink button-sm">Fechar</button></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,touch=matchMedia("(pointer:coarse)").matches;
+const $=id=>document.getElementById(id);
+document.documentElement.classList.add("js");
+let lenis=null;
+const brl=n=>"R$ "+n.toLocaleString("pt-BR");
+
+/* the map: stops as fractions of the map box, one layout for wide screens and one for phones */
+const STOPS=[
+ {name:"Saída de São Paulo",sub:"Voo cedo até Lençóis, na Bahia.",day:1,label:"São Paulo"},
+ {name:"Chapada Diamantina",sub:"Dias 1 a 5: Morro do Pai Inácio, Poço Azul e a Cachoeira da Fumaça.",day:5,img:"img/chapada.jpg",cap:"Dias 1 a 5"},
+ {name:"Olinda e Recife",sub:"Dias 6 a 9: ladeiras, ateliês, Mercado da Ribeira e Recife Antigo.",day:9,img:"img/olinda.jpg",cap:"Dias 6 a 9"},
+ {name:"Fernando de Noronha",sub:"Dias 10 a 15: Baía do Sancho, mergulho e o voo panorâmico.",day:15,img:"img/noronha.jpg",cap:"Dias 10 a 15"}];
+const WIDE=[[.05,.86],[.3,.52],[.58,.8],[.92,.24]],WIDE_P=[null,{tx:"-50%",ty:"calc(-100% - 28px)",r:"-4deg"},{tx:"-50%",ty:"calc(-100% - 28px)",r:"3deg"},{tx:"calc(-100% - 28px)",ty:"-24%",r:"-2deg"}];
+const TALL=[[.18,.96],[.76,.7],[.24,.42],[.76,.12]],TALL_P=[null,{tx:"calc(-100% - 20px)",ty:"-60%",r:"-4deg"},{tx:"20px",ty:"-50%",r:"3deg"},{tx:"calc(-100% - 20px)",ty:"-20%",r:"-3deg"}];
+const map=$("map"),ghost=$("ghost"),drawn=$("drawn"),plane=$("plane");
+const pins=STOPS.map((s,i)=>{const p=document.createElement("i");p.className="pin"+(i===0?" on":"");map.append(p);
+  const l=document.createElement("span");l.className="pin-l caption-5";l.textContent=s.label||s.name.split(" e ")[0];map.append(l);return [p,l]});
+const posts=STOPS.map((s,i)=>{if(!s.img)return null;const d=document.createElement("figure");d.className="post";d.style.margin="0";
+  d.innerHTML=`<img src="${s.img}" alt="" width="1344" height="768" loading="lazy"><b>${s.name}</b><span class="caption-5">${s.cap}</span>`;map.append(d);return d});
+let L=0,stopAt=[0,0,0,0],lastP=0,tallMap=false;
+function layout(){
+  const W=map.clientWidth,H=map.clientHeight,tall=W<700;tallMap=tall;const pts=(tall?TALL:WIDE).map(([x,y])=>[x*W,y*H]),pl=tall?TALL_P:WIDE_P;
+  // smooth curve through the stops (Catmull-Rom to cubic Bézier)
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}
+  ghost.setAttribute("d",d);drawn.setAttribute("d",d);L=drawn.getTotalLength();
+  drawn.style.strokeDasharray=L;
+  // length along the path at each stop
+  stopAt=pts.map((pt,i)=>{if(i===0)return 0;let best=0,bd=1e9;for(let s=0;s<=L;s+=L/400){const q=drawn.getPointAtLength(s),dd=(q.x-pt[0])**2+(q.y-pt[1])**2;if(dd<bd){bd=dd;best=s}}return best});
+  pts.forEach((pt,i)=>{pins[i][0].style.left=pt[0]+"px";pins[i][0].style.top=pt[1]+"px";pins[i][1].style.left=pt[0]+"px";pins[i][1].style.top=pt[1]+"px";
+    if(posts[i]){const c=posts[i];c.style.left=pt[0]+"px";c.style.top=pt[1]+"px";c.style.setProperty("--tx",pl[i].tx);c.style.setProperty("--ty",pl[i].ty);c.style.setProperty("--r",pl[i].r)}});
+  pins.forEach(([,l],i)=>l.hidden=!!posts[i]);
+  drive(lastP);
+}
+let curStop=0;
+function drive(p){
+  lastP=p;const len=Math.max(.001,p*L);
+  drawn.style.strokeDashoffset=String(L-len);
+  const a=drawn.getPointAtLength(len),b=drawn.getPointAtLength(Math.min(L,len+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  plane.style.transform=`translate(${a.x}px,${a.y}px) rotate(${ang+45}deg)`;
+  let k=0;stopAt.forEach((s,i)=>{if(len>=s-L*.03)k=i});
+  pins.forEach(([pn],i)=>pn.classList.toggle("on",i<=k));posts.forEach((c,i)=>c&&c.classList.toggle("on",tallMap?i===k:i<=k));
+  // day counter follows the line between stops
+  const seg=Math.min(stopAt.length-2,k),s0=stopAt[seg],s1=stopAt[seg+1],d0=seg===0?1:STOPS[seg].day,d1=STOPS[seg+1].day;
+  const day=k===STOPS.length-1?15:Math.max(1,Math.round(d0+(d1-d0)*Math.max(0,Math.min(1,(len-s0)/(s1-s0)))));
+  $("dayN").textContent=String(day).padStart(2,"0");
+  if(k!==curStop){curStop=k;$("stopName").innerHTML=`${STOPS[k].name}<span class="body-6">${STOPS[k].sub}</span>`}
+}
+new ResizeObserver(layout).observe(map);
+
+/* departures */
+const DEPS=[{d:"11 a 25 abr",left:4},{d:"9 a 23 mai",left:9},{d:"13 a 27 jun",left:2},{d:"8 a 22 ago",left:0}];
+const BASE=8940,SINGLE=2180,SIGNAL=900;let dep=0,room=0,trav=2;
+function renderDep(){
+  $("months").innerHTML=DEPS.map((x,i)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="${i===dep}" ${x.left===0?"disabled":""}><b>${x.d}</b><span class="caption-5 s ${x.left<=3?"low":""}">${x.left===0?"Esgotada":x.left===1?"Última vaga":x.left+" vagas"}</span></button>`).join("");
+  const left=DEPS[dep].left;if(trav>left)trav=left;
+  $("tMinus").disabled=trav<=1;$("tPlus").disabled=trav>=Math.min(6,left);$("tN").textContent=trav;
+  $("seatsNote").textContent=trav>=left?`Só ${left===1?"resta 1 vaga":"restam "+left+" vagas"} nessa saída`:"Até 6 por reserva";
+  document.querySelectorAll("#room button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.r===room)));
+  const per=BASE+(room?SINGLE:0);
+  $("sLine1").textContent=`${trav} ${trav>1?"viajantes":"viajante"} × ${brl(per)}`;$("sVal1").textContent=brl(per*trav);
+  $("sDep").textContent=brl(SIGNAL*trav);$("sTot").textContent=brl(per*trav);
+}
+$("months").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;dep=+b.dataset.i;$("status").textContent="";renderDep()});
+$("room").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;room=+b.dataset.r;renderDep()});
+$("tMinus").onclick=()=>{trav=Math.max(1,trav-1);renderDep()};$("tPlus").onclick=()=>{trav=Math.min(6,DEPS[dep].left,trav+1);renderDep()};
+$("goBtn").onclick=()=>{const b=$("goBtn");b.disabled=true;$("status").textContent="Separando as vagas…";
+  setTimeout(()=>{b.disabled=false;$("status").textContent=`${trav} ${trav>1?"vagas separadas":"vaga separada"} na saída de ${DEPS[dep].d}, quarto ${room?"individual":"duplo"}. Template de demonstração: nada foi reservado.`},700)};
+renderDep();
+
+/* questions on postcards */
+const FAQ=[
+ ["Preciso estar em forma para as trilhas?","Basta caminhar duas horas sem pressa. A trilha mais longa, da Fumaça, tem 6 km e pode ser trocada por um passeio leve.","img/chapada.jpg","-1.5deg"],
+ ["A taxa de Noronha está inclusa?","Sim. A taxa de preservação e o ingresso do parque já estão no preço, para os seis dias na ilha.","img/noronha.jpg","1deg"],
+ ["Posso ir sozinho?","Pode, e muita gente vai. Escolha o quarto individual ou peça para dividir com outra pessoa do grupo.","img/olinda.jpg","-.5deg"],
+ ["E se chover?","Cada parada tem um plano B pronto com o guia local: museu, mercado, cozinha ou um mirante coberto.","img/lagoa.jpg","1.5deg"],
+ ["Sai de outra cidade além de São Paulo?","Sim. Montamos o primeiro voo a partir da sua capital, com a diferença de tarifa somada ao total.","img/chapada.jpg","-1deg"],
+ ["Como pago o restante?","Depois do sinal, em até 10 vezes sem juros no cartão ou à vista no Pix com 5% de desconto.","img/olinda.jpg",".5deg"]];
+$("cards").innerHTML=FAQ.map(([q,a,img,t],i)=>`<button class="pc" type="button" aria-pressed="false" style="--tilt:${t}">
+  <span class="face front"><span class="stamp" aria-hidden="true"><img src="${img}" alt="" width="1344" height="768" loading="lazy"></span><span class="caption-3 grey">Cartão ${String(i+1).padStart(2,"0")}</span><h3 class="heading-6">${q}</h3><span class="turn caption-5"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.67981 13L3.67981 11.3333C3.67981 6.73096 7.4402 3 12.0789 3C15.1178 3 17.7799 4.60136 19.2545 7M2 11.3333L3.67981 13L5.35962 11.3333"/><path d="M20.3139 11V12.6667C20.3139 17.269 16.5391 21 11.8827 21C8.83213 21 6.15995 19.3986 4.67969 17M22.0001 12.6667L20.3139 11L18.6277 12.6667"/></g></svg>Virar cartão</span></span>
+  <span class="face back"><p class="title-3">${a}</p><span class="sig caption-3"><span>Equipe Rota</span><span>Voltar</span></span></span></button>`).join("");
+$("cards").addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"))});
+
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=$(b.dataset.d);try{d.showModal()}catch(e){d.setAttribute("open","")}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const navLinks=[...document.querySelectorAll(".links a")];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+e.target.id)))}),{rootMargin:"-45% 0px -50% 0px"});
+["mapa","incluso","saidas","duvidas"].forEach(id=>secIO.observe($(id)));
+
+/* tagline */
+const tg=$("tagline");tg.setAttribute("aria-label",tg.textContent.trim());
+tg.innerHTML=tg.textContent.trim().split(/\s+/).map(w=>`<span class="tw" aria-hidden="true">${w}</span>`).join(" ");
+const tws=[...tg.children];
+
+const hasGsap=window.gsap&&window.ScrollTrigger,nav=$("nav");
+setTimeout(()=>$("hero").classList.add("in"),80);
+if(reduce||!hasGsap){
+  tws.forEach(w=>w.classList.add("on"));document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));drive(1);
+  addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+}else{
+  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.09,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  const small=innerWidth<=900;
+  ScrollTrigger.create({trigger:"#mapa",start:"top top",end:()=>"+="+innerHeight*(small?2.4:3),pin:true,scrub:true,anticipatePin:1,onUpdate:s=>drive(s.progress),onToggle:s=>nav.classList.toggle("onmap",s.isActive)});
+  ScrollTrigger.create({start:40,end:"max",onToggle:s=>nav.classList.toggle("solid",s.isActive)});
+  ScrollTrigger.create({trigger:"#tagline",start:"top 80%",end:"bottom 45%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
+  gsap.fromTo(".hero .ph img",{scale:1.12},{scale:1,duration:1.8,ease:"expo.out",delay:.1});
+  gsap.to(".hero .ph img",{yPercent:8,ease:"none",scrollTrigger:{trigger:".hero-pic",start:"top 40%",end:"bottom top",scrub:true}});
+  addEventListener("load",()=>ScrollTrigger.refresh());
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+}
+</script>

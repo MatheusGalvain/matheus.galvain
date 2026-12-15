@@ -7,3 +7,6 @@ next-env.d.ts
 
 # third-party Claude skills (221 MB): kept locally, not deployed
 .claude/skills/
+
+# original AI images for the templates (compressed copies go to public/templates)
+_imagens-templates/

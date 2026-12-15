@@ -5,7 +5,7 @@ import { LangProvider } from "@/i18n/lang";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Matheus Galvain · Tela Acesa",
+  title: "Matheus Galvain · Portfólio",
   description: "Portfólio de Matheus Galvain, desenvolvedor front-end. React, Next.js e interfaces que parecem vivas.",
 };
 

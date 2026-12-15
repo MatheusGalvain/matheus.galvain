@@ -12,7 +12,7 @@ export type Marble = {
   destroy(): void;
 };
 
-type Opts = { fade?: [number, number]; cols?: number; dpr?: number; minCell?: number; base?: string; accent?: string };
+type Opts = { fade?: [number, number]; cols?: number; dpr?: number; minCell?: number; base?: string; accent?: string; bg?: string; level?: boolean };
 
 export function createMarble(canvas: HTMLCanvasElement, img: HTMLImageElement, o: Opts = {}): Marble {
   const g = canvas.getContext("2d", { alpha: false })!;
@@ -54,7 +54,7 @@ export function createMarble(canvas: HTMLCanvasElement, img: HTMLImageElement, o
     draw(time, mx, my, z = 1, heat = 0, thin = 0, open = 0) {
       const R2 = (Math.min(W, 1400) * 0.17) ** 2, A = new Path2D(), O = new Path2D();
       const C = cell * z, cl = Math.ceil(W / C) + 1, rw = Math.ceil(H / C) + 1, fx = W * 0.62, fy = H * 0.46, ox = (fx - fx / z) % C;
-      g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+      g.fillStyle = o.bg || "#000"; g.fillRect(0, 0, W, H);
       for (let j = 0; j < rw; j++) for (let i = 0; i < cl; i++) {
         const x = i * C - ox, y = j * C;
         const ff = o.fade && W > 700 ? Math.min(1, Math.max(0, (x / W - o.fade[0]) / o.fade[1])) : 1, f = ff + (1 - ff) * open;
@@ -62,9 +62,10 @@ export function createMarble(canvas: HTMLCanvasElement, img: HTMLImageElement, o
         const dx = x - mx, dy = y - my, p = Math.exp(-(dx * dx + dy * dy) / R2), a = p * 1.6, cs = Math.cos(a), sn = Math.sin(a);
         const rx = fx + (mx + dx * cs - dy * sn - fx) / z, ry = fy + (my + dx * sn + dy * cs - fy) / z;
         const l = samp(rx / W * gw * 0.8 + Math.sin(ry / H * 3 + time * 0.35) * 2.2 + time * 0.9, ry / H * gh * 0.55 + Math.cos(rx / W * 2.4 + time * 0.3) * 1.8);
-        const band = Math.max(0, 1 - Math.abs(l - 0.42) / (0.2 + 0.14 * heat));
+        // level: squares grow with brightness, like a printed halftone; otherwise only a band of mid tones shows, as veins
+        const band = o.level ? Math.min(1, Math.max(0, (l - 0.08) / 0.6)) ** 0.7 : Math.max(0, 1 - Math.abs(l - 0.42) / (0.2 + 0.14 * heat));
         if (band <= 0) continue;
-        const r = C * 0.5 * band * (0.35 + 0.75 * Math.max(p, heat * 0.6)) * f * (1 - thin);
+        const r = C * 0.5 * band * (o.level ? 0.8 + 0.4 * p : 0.35 + 0.75 * Math.max(p, heat * 0.6)) * f * (1 - thin);
         if (r < 0.4) continue;
         const hot = heat > 0 && 0.5 + 0.5 * Math.sin(rx * 0.011 + time * 0.5) * Math.sin(ry * 0.014 - time * 0.35) < heat;
         (p > 0.3 || hot ? O : A).rect(x - r, y - r, r * 2, r * 2);

@@ -1,0 +1,456 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lado B discos e bar</title>
+<meta name="description" content="Loja de vinil de dia e bar de vinil à noite. Template de demonstração.">
+<meta property="og:title" content="Lado B · discos para levar, discos para ouvir aqui">
+<meta property="og:image" content="img/capa-1.jpg">
+<meta name="claude:search" content="Website template for a fictional record shop by day and vinyl bar by night called Lado B. The hero record slides out of its sleeve and plays with a crackle when tapped; scrolling flips through a crate of five albums one by one, then a word by word line, the shop and the bar menu, a gig calendar with table booking, and questions laid out as a tracklist that plays each answer. Warm near black, cream, mustard and burnt orange, bold Poppins, 1970s record feel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317110C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E3A12F'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%2317110C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a record shop that turns into a bar at night; warm, a little cheeky, exact about prices and hours
+   IDEA the crate: you dig through records one by one, and the one you like goes on the turntable
+   PICTURE the crate dig: five covers stand in a wooden bin, each scroll step flips the front one toward you and the next one rises
+   COLOUR warm near black #17110C, cream #F1E4CC, mustard #E3A12F as the action, burnt orange #D0532A, record teal #3E8A86
+   TYPE Poppins 600/700 tight for display, Poppins 400/500 for text
+   LAYOUT hero: words left, sleeve and record right; on a phone record first, then words */
+/* skills: landing-page-design, emil-design-eng + animate, scrolltide, build-awwwards-quality-sites */
+:root{
+  color-scheme:dark;
+  --bg:#17110C;--bg-2:#211812;--bg-3:#2B2018;--cream:#F1E4CC;--cream-2:rgb(241 228 204/.66);--cream-3:rgb(241 228 204/.4);--line:rgb(241 228 204/.12);--line-2:rgb(241 228 204/.24);
+  --mustard:#E3A12F;--mustard-2:#EDB34C;--orange:#D0532A;--teal:#3E8A86;--wood:#6B4126;--wood-2:#4E2E1A;
+  --s25:2px;--s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;--s900:96px;
+  --base:cubic-bezier(0.22,1,0.36,1);--ease-out:cubic-bezier(0.23,1,0.32,1);
+  --gl:max(var(--s300),5vw,env(safe-area-inset-left,0px));--gr:max(var(--s300),5vw,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"Poppins",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+button{font-family:inherit}
+.wrap{padding-left:var(--gl);padding-right:var(--gr)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.display-1{font-size:128px;line-height:1;font-weight:700;letter-spacing:-.06em}
+.heading-1{font-size:60px;line-height:1;font-weight:700;letter-spacing:-.045em}
+.heading-2{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.04em}
+.heading-4{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.025em}
+.heading-6{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.title-2{font-size:18px;line-height:28px;font-weight:500}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:600}
+.button-sm{font-size:14px;line-height:20px;font-weight:600}
+.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+.dim{color:var(--cream-2)}
+.grad-text{background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s75);min-height:44px;padding:var(--s75) var(--s200);border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color 300ms var(--base),color 300ms var(--base),box-shadow 300ms var(--base),transform 160ms var(--ease-out)}
+.btn svg{width:18px;height:18px;transition:transform 400ms var(--base)}
+.btn-m{background:var(--mustard);color:var(--bg)}
+.btn-o{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+@media(hover:hover) and (pointer:fine){.btn-m:hover{background:var(--mustard-2)}.btn-o:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}.btn:hover svg{transform:translateX(3px)}}
+.btn:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
+.skip{position:fixed;left:var(--s200);top:var(--s200);z-index:100;transform:translateY(-200%);visibility:hidden;background:var(--cream);color:var(--bg);padding:var(--s75) var(--s100);border-radius:999px}
+.skip:focus{transform:none;visibility:visible}
+
+/* header: a label strip, like the sticker on a sleeve */
+.nav{position:fixed;left:var(--gl);right:var(--gr);top:calc(var(--s200) + env(safe-area-inset-top,0px));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:var(--s200);padding:var(--s75) var(--s75) var(--s75) var(--s200);border-radius:999px;background:rgb(23 17 12/.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line);transition:transform 600ms var(--base)}
+.nav.hide{transform:translateY(calc(-100% - 24px))}
+.logo{display:flex;align-items:center;gap:var(--s75);font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.04em}
+.logo .mini{position:relative;width:26px;height:26px;border-radius:999px;background:repeating-radial-gradient(circle,#0c0907 0 1px,#1c1511 1px 2.5px);box-shadow:inset 0 0 0 1px var(--line-2);animation:spin 4s linear infinite}
+.logo .mini::after{content:"";position:absolute;inset:8px;border-radius:999px;background:var(--mustard);box-shadow:inset 0 0 0 3px var(--mustard),inset 0 0 0 4px #0c0907}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:var(--s300)}
+.links a{color:var(--cream-2);transition:color 300ms var(--base)}
+.links a:hover,.links a[aria-current=true]{color:var(--cream)}
+.nav-r{display:flex;align-items:center;gap:var(--s200)}
+.open{display:flex;align-items:center;gap:var(--s75);color:var(--cream-2);white-space:nowrap}
+.open i{width:8px;height:8px;border-radius:999px;background:var(--teal);box-shadow:0 0 0 3px rgb(62 138 134/.25)}
+.open.off i{background:var(--cream-3);box-shadow:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s400);align-items:center;padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:var(--s700);overflow:hidden}
+.hero h1{margin-top:var(--s300);font-size:160px;letter-spacing:-.065em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.hero h1 .ln>span{display:inline-block;padding:0 .1em .06em 0}
+.hero .sub{max-width:460px;margin-top:var(--s300)}
+.hero-cta{display:flex;gap:var(--s100);flex-wrap:wrap;margin-top:var(--s500)}
+.where{display:flex;gap:var(--s300);flex-wrap:wrap;margin-top:var(--s600);padding-top:var(--s300);border-top:1px solid var(--line)}
+.where b{display:block;font-size:16px;line-height:24px;font-weight:600;color:var(--cream)}
+.deck{position:relative;width:min(100%,700px);aspect-ratio:1.5;justify-self:center}
+.sleeve{position:absolute;left:0;top:0;width:66.6%;aspect-ratio:1;z-index:2;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px rgb(0 0 0/.55),inset 0 0 0 1px rgb(255 255 255/.06)}
+.sleeve img{width:100%;height:100%;object-fit:cover}
+.sleeve::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgb(0 0 0/.25)}
+.recwrap{position:absolute;left:0;top:2%;width:62%;aspect-ratio:1;z-index:1}
+.rec{position:relative;width:100%;height:100%;border-radius:999px;background:repeating-radial-gradient(circle,#0b0908 0 1.2px,#181310 1.2px 3px);box-shadow:0 20px 50px rgb(0 0 0/.5),inset 0 0 0 2px #0b0908}
+.rec .lbl{position:absolute;inset:33%;border-radius:999px;overflow:hidden;box-shadow:0 0 0 6px #0b0908}
+.rec .lbl img{width:100%;height:100%;object-fit:cover}
+.rec .lbl::after{content:"";position:absolute;left:50%;top:50%;width:8%;height:8%;margin:-4% 0 0 -4%;border-radius:999px;background:var(--bg)}
+.sheen{position:absolute;inset:0;border-radius:999px;background:conic-gradient(from 210deg,transparent 0 8%,rgb(255 255 255/.09) 14%,transparent 22% 58%,rgb(255 255 255/.07) 64%,transparent 72%);pointer-events:none;mix-blend-mode:screen}
+.arm{position:absolute;right:-2%;top:-4%;width:40%;z-index:3;transform-origin:82% 10%;transform:rotate(-26deg);transition:transform 1200ms var(--base);pointer-events:none}
+.deck.playing .arm{transform:rotate(0deg)}
+.play{position:absolute;right:4%;bottom:0;z-index:4}
+.play svg{width:16px;height:16px}
+
+/* tagline */
+.tagline{padding-top:var(--s900);padding-bottom:var(--s900);background:var(--cream);color:var(--bg)}
+.tagline p{max-width:1100px}
+.tw{color:rgb(23 17 12/.18);transition:color 500ms var(--base)}
+.tw.on{color:var(--bg)}.tw.hi.on{color:var(--orange)}
+
+/* the crate */
+.crate{position:relative;height:100svh;overflow:hidden;background:var(--bg-2);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--s500);padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:var(--s400)}
+.info{position:relative;max-width:440px}
+.info .n{display:flex;align-items:baseline;gap:var(--s100)}
+.info .n b{font-size:60px;line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--mustard);font-variant-numeric:tabular-nums}
+.info h3{margin-top:var(--s300)}
+.info .art{margin-top:var(--s75)}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s75);margin-top:var(--s300)}
+.tag{display:inline-flex;align-items:center;min-height:28px;padding:var(--s25) var(--s100);border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--cream-2)}
+.tag.rare{background:var(--orange);color:var(--cream);box-shadow:none}
+.buyrow{display:flex;align-items:center;gap:var(--s300);margin-top:var(--s400);padding-top:var(--s300);border-top:1px solid var(--line)}
+.buyrow .price{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sw{transition:opacity 260ms var(--base),transform 400ms var(--base)}
+.sw.out{opacity:0;transform:translateY(10px)}
+.bin{position:relative;justify-self:center;width:min(100%,560px,60svh);aspect-ratio:1/1.08;perspective:1200px;perspective-origin:50% 20%}
+.lp{position:absolute;left:6%;right:6%;bottom:14%;aspect-ratio:1;border-radius:3px;overflow:hidden;transform-origin:50% 100%;box-shadow:0 -2px 0 rgb(255 255 255/.06),0 20px 40px rgb(0 0 0/.5);will-change:transform}
+.lp img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lp{background:#C9B48F}
+.lp::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);transition:opacity 300ms linear}
+.lip{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:20;border-radius:6px 6px 10px 10px;background:repeating-linear-gradient(90deg,var(--wood) 0 22px,#734730 22px 26px,var(--wood) 26px 60px,#5f3a22 60px 63px);box-shadow:inset 0 3px 0 rgb(255 255 255/.12),inset 0 -12px 24px rgb(0 0 0/.35),0 30px 40px rgb(0 0 0/.4)}
+.lip span{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:var(--s50) var(--s100);border-radius:4px;background:var(--cream);color:var(--wood-2);white-space:nowrap}
+.dots{position:absolute;left:50%;bottom:var(--s300);translate:-50% 0;display:flex;gap:var(--s75);z-index:3}
+.dots i{width:28px;height:3px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.dots i::after{content:"";display:block;height:100%;background:var(--mustard);transform:scaleX(var(--p,0));transform-origin:left}
+
+/* shop and bar */
+.daynight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s300);padding-top:var(--s900);padding-bottom:var(--s900)}
+.dn{position:relative;border-radius:28px;overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+.dn figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.dn figure img{width:100%;height:110%;object-fit:cover}
+.dn .txt{padding:var(--s400)}
+.dn .txt p{margin-top:var(--s100)}
+.dn .hrs{position:absolute;left:var(--s300);top:var(--s300);display:flex;align-items:center;gap:var(--s75);padding:var(--s50) var(--s100);border-radius:999px;background:rgb(23 17 12/.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dn .hrs svg{width:16px;height:16px}
+.menu{list-style:none;margin:var(--s300) 0 0;padding:0;display:grid;gap:var(--s100)}
+.menu li{display:flex;align-items:baseline;gap:var(--s100)}
+.menu li::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--line-2);translate:0 -4px}
+.menu li b{order:3;font-weight:500;font-variant-numeric:tabular-nums}
+.menu li span{order:1}
+
+/* gigs */
+.gigs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s600);padding-top:var(--s800);padding-bottom:var(--s900);border-top:1px solid var(--line)}
+.gigs-head figure{margin:var(--s400) 0 0;border-radius:20px;overflow:hidden;aspect-ratio:1}
+.gigs-head figure img{width:100%;height:100%;object-fit:cover}
+.gig{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:var(--s300);align-items:center;padding:var(--s300) 0;border-bottom:1px solid var(--line)}
+.gig:first-child{border-top:1px solid var(--line)}
+.gig .date b{display:block;font-size:48px;line-height:1;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.gig .date span{color:var(--mustard)}
+.gig h3{transition:color 300ms var(--base)}
+.gig .d{margin-top:var(--s50)}
+.gig .btn[aria-pressed=true]{background:var(--teal);color:var(--cream)}
+@media(hover:hover) and (pointer:fine){.gig:hover h3{color:var(--mustard)}}
+
+/* questions as a tracklist */
+.tracks{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s600);padding-top:var(--s900);padding-bottom:var(--s900);background:var(--bg-2)}
+.side{display:flex;align-items:center;gap:var(--s200);margin-top:var(--s400)}
+.side .rec{width:120px;height:120px;flex:none}
+.side .rec .lbl{inset:30%}
+.side .rec.spin{animation:spin 1.8s linear infinite}
+.tl{list-style:none;margin:0;padding:0}
+.tr{border-bottom:1px solid var(--line)}
+.tr:first-child{border-top:1px solid var(--line)}
+.tr button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto 24px;gap:var(--s200);align-items:center;padding:var(--s300) 0}
+.tr button:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.tr .no{color:var(--cream-3);font-variant-numeric:tabular-nums}
+.tr .q{transition:color 300ms var(--base)}
+.tr .t{color:var(--cream-3);font-variant-numeric:tabular-nums}
+.tr .eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.tr .eq i{width:3px;height:30%;background:var(--mustard);border-radius:1px;opacity:0;transition:opacity 300ms}
+.tr.on .eq i{opacity:1;animation:eq .8s ease-in-out infinite}
+.tr.on .eq i:nth-child(2){animation-delay:.2s}.tr.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:100%}}
+.tr.on .q,.tr.on .no{color:var(--mustard)}
+@media(hover:hover) and (pointer:fine){.tr button:hover .q{color:var(--mustard)}}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows 600ms var(--base)}
+.tr.on .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden}
+.ans p{padding:0 0 var(--s200) 64px;max-width:640px}
+.bar{margin:0 0 var(--s300) 64px;height:2px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mustard);transform:scaleX(0);transform-origin:left}
+.tr.on .bar i{transform:scaleX(1);transition:transform var(--dur,3s) linear}
+
+footer{padding-top:var(--s800);padding-bottom:calc(var(--s400) + env(safe-area-inset-bottom,0px));background:var(--mustard);color:var(--bg)}
+footer .big{font-size:96px;line-height:1;font-weight:700;letter-spacing:-.06em}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s300);flex-wrap:wrap;margin-top:var(--s600);padding-top:var(--s300);border-top:1.5px solid var(--bg)}
+.frow nav{display:flex;gap:var(--s300);flex-wrap:wrap}
+.frow a,.frow button{background:none;border:0;padding:0;font:inherit;color:var(--bg);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color 300ms var(--base)}
+.frow a:hover,.frow button:hover{text-decoration-color:currentColor}
+dialog{max-width:min(520px,92vw);border:0;border-radius:24px;padding:var(--s400);background:var(--bg-3);color:var(--cream)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+dialog p{margin-top:var(--s100)}
+dialog form{margin-top:var(--s300)}
+
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity 800ms var(--base),transform 800ms var(--base)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1100px){.links{display:none}.display-1,.hero h1{font-size:112px}}
+@media(max-width:900px){
+  .display-1,.hero h1{font-size:88px}.heading-1{font-size:48px}.heading-2{font-size:36px}
+  .hero{grid-template-columns:1fr;padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:var(--s500);gap:var(--s300)}
+  .deck{order:-1;width:min(100%,440px)}
+  .where{margin-top:var(--s400)}
+  .crate{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:var(--s200);padding-top:calc(80px + env(safe-area-inset-top,0px));padding-bottom:var(--s600)}
+  .bin{width:min(78vw,40svh);order:-1}
+  .info{max-width:none}
+  .info .n b{font-size:36px}
+  .info h3{margin-top:var(--s100);font-size:24px;line-height:32px}
+  .meta{margin-top:var(--s100)}
+  .buyrow{margin-top:var(--s200);padding-top:var(--s200)}
+  .buyrow .price{font-size:24px;line-height:32px}
+  .daynight,.gigs,.tracks{grid-template-columns:1fr;gap:var(--s400);padding-top:var(--s700);padding-bottom:var(--s700)}
+  .tagline{padding-top:var(--s700);padding-bottom:var(--s700)}
+  .dn .txt{padding:var(--s300)}
+  .gigs-head figure{aspect-ratio:16/9}
+  .gig{grid-template-columns:64px minmax(0,1fr);row-gap:var(--s200)}
+  .gig .date b{font-size:36px}
+  .gig .btn{grid-column:2;justify-self:start}
+  .tr button{grid-template-columns:36px minmax(0,1fr) 24px}
+  .tr .t{display:none}
+  .ans p,.bar{margin-left:0;padding-left:52px}
+  .bar{margin-left:52px;padding-left:0}
+  footer .big{font-size:60px}
+}
+@media(max-width:480px){.display-1,.hero h1{font-size:72px}.open span{display:none}.hero-cta .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .tw{color:var(--bg)}.tw.hi{color:var(--orange)}
+  .logo .mini,.side .rec.spin,.tr.on .eq i{animation:none}
+  .arm,.sw{transition:none}
+}
+</style>
+
+<a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="Lado B, início"><span class="mini" aria-hidden="true"></span>Lado B</a>
+  <nav class="links body-6" aria-label="Seções"><a href="#caixote">Garimpo</a><a href="#casa">Loja e bar</a><a href="#agenda">Agenda</a><a href="#faixas">Dúvidas</a></nav>
+  <div class="nav-r"><span class="open caption-5" id="open"><i aria-hidden="true"></i><span id="openTxt">Consultando o relógio</span></span><a class="btn btn-m button-sm" href="#agenda">Reservar mesa</a></div>
+</header>
+
+<main id="inicio">
+  <section class="hero wrap" aria-label="Apresentação">
+    <div>
+      <span class="caption-3 dim rv">Discos e bar · Vila Madalena</span>
+      <h1 class="display-1" aria-label="Lado B"><span class="ln" aria-hidden="true"><span class="grad-text" id="t1">Lado B</span></span></h1>
+      <p class="title-2 dim sub rv">De dia, uma loja de vinil para garimpar sem pressa. De noite, o mesmo balcão vira bar, e o disco toca inteiro.</p>
+      <div class="hero-cta rv"><a class="btn btn-m button-md" href="#caixote">Garimpar discos <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4L12 20M6 14L12 20L18 14"/></svg></a><a class="btn btn-o button-md" href="#agenda">Ver a agenda</a></div>
+      <div class="where caption-5 dim rv"><span>Loja<b>terça a domingo, 11h às 19h</b></span><span>Bar<b>terça a sábado, 19h à 1h</b></span></div>
+    </div>
+    <div class="deck" id="deck">
+      <div class="recwrap" id="recwrap"><div class="rec" id="heroRec"><div class="lbl"><img src="img/capa-1.jpg" alt="" width="800" height="800"></div></div><div class="sheen" aria-hidden="true"></div></div>
+      <div class="sleeve" id="sleeve"><img src="img/capa-1.jpg" alt="Capa do disco Maré Alta: um sol em laranja e mostarda nascendo sobre faixas de mar" width="800" height="800" fetchpriority="high"></div>
+      <svg class="arm" viewBox="0 0 200 260" aria-hidden="true"><circle cx="164" cy="26" r="22" fill="#2B2018" stroke="#3a2c22" stroke-width="2"/><circle cx="164" cy="26" r="9" fill="#E3A12F"/><path d="M164 26 L150 180 Q148 205 128 222" fill="none" stroke="#D8CBB3" stroke-width="7" stroke-linecap="round"/><rect x="104" y="214" width="34" height="22" rx="4" transform="rotate(-38 121 225)" fill="#2B2018" stroke="#D8CBB3" stroke-width="2"/></svg>
+      <button class="btn btn-o button-sm play" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z"/></svg><span>Pôr pra tocar</span></button>
+    </div>
+  </section>
+
+  <div id="conteudo"></div>
+  <section class="tagline wrap" aria-label="Como a casa funciona">
+    <p class="heading-1" id="tagline">Aqui ninguém pula faixa. O disco toca inteiro, do primeiro chiado até o fim do lado B.</p>
+  </section>
+
+  <section class="crate wrap" id="caixote" aria-labelledby="cTitle">
+    <h2 class="sr" id="cTitle">Garimpo: cinco discos do caixote da semana</h2>
+    <div class="info" aria-live="polite">
+      <div class="n"><b id="cn">01</b><span class="title-3 dim">de 05 no caixote da semana</span></div>
+      <div class="sw" id="sw">
+        <h3 class="heading-2" id="cTitleAlbum"></h3>
+        <p class="title-2 dim art" id="cArt"></p>
+        <div class="meta caption-5" id="cMeta"></div>
+        <div class="buyrow"><span class="price" id="cPrice"></span><button class="btn btn-m button-sm" id="hold" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.0975V16.0909C21 19.1875 21 20.7358 20.2659 21.4123C19.9158 21.735 19.4739 21.9377 19.0031 21.9915C18.016 22.1045 16.8633 21.0849 14.5578 19.0458C13.5388 18.1445 13.0292 17.6938 12.4397 17.5751C12.1494 17.5166 11.8506 17.5166 11.5603 17.5751C10.9708 17.6938 10.4612 18.1445 9.44216 19.0458C7.13673 21.0849 5.98402 22.1045 4.99692 21.9915C4.52615 21.9377 4.08421 21.735 3.73411 21.4123C3 20.7358 3 19.1875 3 16.0909V11.0975C3 6.80891 3 4.6646 4.31802 3.3323C5.63604 2 7.75736 2 12 2C16.2426 2 18.364 2 19.682 3.3323C21 4.6646 21 6.80891 21 11.0975Z"/><path d="M15 6H9"/></g></svg><span id="holdTxt">Separar disco</span></button></div>
+      </div>
+    </div>
+    <div class="bin" id="bin" aria-hidden="true"><div class="lip"><span class="caption-3">Caixote da semana</span></div></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </section>
+
+  <section class="daynight wrap" id="casa" aria-label="A loja e o bar">
+    <article class="dn rv">
+      <figure><img src="img/parede.jpg" alt="Caixotes de discos e prateleiras de madeira dentro da loja, com luz quente de fim de tarde" width="1024" height="1024" loading="lazy"></figure>
+      <span class="hrs caption-5"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></svg>Loja · 11h às 19h</span>
+      <div class="txt"><h3 class="heading-4">De dia, a loja.</h3><p class="body-3 dim">Uns 4 mil discos usados e novos, limpos e conferidos faixa por faixa. Tem toca-discos no fundo para você ouvir antes de levar.</p>
+        <ul class="menu body-6"><li><span>Disco usado, em bom estado</span><b>a partir de R$ 59</b></li><li><span>Primeira prensagem nacional</span><b>a partir de R$ 180</b></li><li><span>Limpeza do seu disco</span><b>R$ 15</b></li></ul></div>
+    </article>
+    <article class="dn rv">
+      <figure><img src="img/balcao.jpg" alt="Balcão do bar à noite, com toca-discos, caixas de som e prateleiras de discos ao fundo" width="1024" height="1024" loading="lazy"></figure>
+      <span class="hrs caption-5"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></svg>Bar · 19h à 1h</span>
+      <div class="txt"><h3 class="heading-4">De noite, o bar.</h3><p class="body-3 dim">O mesmo balcão, com drinques e um disco escolhido pela casa a cada hora. Quer ouvir um da loja? É só pedir.</p>
+        <ul class="menu body-6"><li><span>Negroni da casa</span><b>R$ 38</b></li><li><span>Caipirinha de caju</span><b>R$ 32</b></li><li><span>Chope pilsen, 300 ml</span><b>R$ 16</b></li><li><span>Tônica de laranja, sem álcool</span><b>R$ 22</b></li></ul></div>
+    </article>
+  </section>
+
+  <section class="gigs wrap" id="agenda" aria-labelledby="gTitle">
+    <div class="gigs-head">
+      <span class="caption-3 dim">Agenda</span>
+      <h2 class="heading-2" id="gTitle" style="margin-top:var(--s200)">Música ao vivo, de pertinho.</h2>
+      <figure class="rv"><img src="img/show.jpg" alt="Banda tocando no palco baixo do bar, com o público de costas e luz vermelha" width="1024" height="1024" loading="lazy"></figure>
+    </div>
+    <div id="gigList" role="list"></div>
+  </section>
+
+  <section class="tracks wrap" id="faixas" aria-labelledby="fTitle">
+    <div>
+      <span class="caption-3 dim">Lado B · dúvidas</span>
+      <h2 class="heading-2" id="fTitle" style="margin-top:var(--s200)">Toque uma faixa.</h2>
+      <p class="body-3 dim" style="margin-top:var(--s200)">Cada pergunta é uma faixa. A resposta toca do começo ao fim.</p>
+      <div class="side" aria-hidden="true"><div class="rec" id="sideRec"><div class="lbl"><img src="img/capa-5.jpg" alt="" width="800" height="800" loading="lazy"></div></div><span class="caption-5 dim" id="nowPlaying">Nada tocando</span></div>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="big">Vire o disco.</p>
+  <div class="frow body-6"><span>Rua Fradique Coutinho, 1402 · Vila Madalena, São Paulo<br>Lado B · template de demonstração, com casa, discos, artistas e preços fictícios</span><nav aria-label="Rodapé"><button type="button" data-d="priv">Privacidade</button><a href="#inicio">Topo</a><a href="/">Design e código por Matheus Galvain</a></nav></div>
+</footer>
+<dialog id="priv"><h2 class="heading-6">Privacidade</h2><p class="body-6 dim">Template de demonstração. Nada do que você escolhe aqui é enviado ou guardado.</p><form method="dialog"><button class="btn btn-m button-sm">Fechar</button></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,touch=matchMedia("(pointer:coarse)").matches;
+const $=id=>document.getElementById(id);
+document.documentElement.classList.add("js");
+let lenis=null;
+
+/* open now: shop 11h to 19h Tue to Sun, bar 19h to 1h Tue to Sat */
+{const d=new Date(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60,yw=(w+6)%7;let t,on=true;
+ if(h<1&&yw>=2&&yw<=6)t="Bar aberto até 1h";
+ else if(w!==1&&h>=11&&h<19)t="Loja aberta até 19h";
+ else if(w>=2&&w<=6&&h>=19)t="Bar aberto até 1h";
+ else{on=false;t=w===1?"Fechado hoje, abre terça às 11h":"Fechado, abre às 11h"}
+ $("openTxt").textContent=t;$("open").classList.toggle("off",!on)}
+
+/* the hero record: spins by itself, faster when playing, with a crackle you can hear */
+const deck=$("deck"),heroRec=$("heroRec");let ang=0,spd=reduce?0:.02,target=reduce?0:.02,playing=false,actx=null,noise=null;
+function crackle(on){
+  try{
+    if(on){actx=actx||new (window.AudioContext||window.webkitAudioContext)();const sr=actx.sampleRate,buf=actx.createBuffer(1,sr*2,sr),d=buf.getChannelData(0);
+      for(let i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*.012;if(Math.random()<.0009)d[i]+=(Math.random()*2-1)*.5}
+      noise=actx.createBufferSource();noise.buffer=buf;noise.loop=true;const f=actx.createBiquadFilter();f.type="lowpass";f.frequency.value=3200;const g=actx.createGain();g.gain.value=0;
+      noise.connect(f).connect(g).connect(actx.destination);noise.start();g.gain.linearRampToValueAtTime(.9,actx.currentTime+.8);noise._g=g;actx.resume()}
+    else if(noise){const n=noise;n._g.gain.linearRampToValueAtTime(0,actx.currentTime+.4);setTimeout(()=>n.stop(),450);noise=null}
+  }catch(e){}
+}
+$("play").onclick=()=>{playing=!playing;deck.classList.toggle("playing",playing);target=reduce?0:playing?.2:.02;
+  $("play").setAttribute("aria-pressed",String(playing));$("play").innerHTML=playing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 6C2 4.11438 2 3.17157 2.58579 2.58579C3.17157 2 4.11438 2 6 2C7.88562 2 8.82843 2 9.41421 2.58579C10 3.17157 10 4.11438 10 6V18C10 19.8856 10 20.8284 9.41421 21.4142C8.82843 22 7.88562 22 6 22C4.11438 22 3.17157 22 2.58579 21.4142C2 20.8284 2 19.8856 2 18V6Z"/><path fill="currentColor" d="M14 6C14 4.11438 14 3.17157 14.5858 2.58579C15.1716 2 16.1144 2 18 2C19.8856 2 20.8284 2 21.4142 2.58579C22 3.17157 22 4.11438 22 6V18C22 19.8856 22 20.8284 21.4142 21.4142C20.8284 22 19.8856 22 18 22C16.1144 22 15.1716 22 14.5858 21.4142C14 20.8284 14 19.8856 14 18V6Z"/></svg><span>Pausar</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z"/></svg><span>Pôr pra tocar</span>';crackle(playing)};
+let last=performance.now();
+(function loop(now){const dt=Math.min(64,now-last);last=now;spd+=(target-spd)*Math.min(1,dt/500);ang=(ang+spd*dt)%360;heroRec.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(loop)})(last);
+
+/* the crate */
+const LPS=[
+ {img:"img/capa-1.jpg",t:"Maré Alta",a:"Conjunto Sol Poente",y:"1976",g:"MPB e soul",p:189,c:"Muito bom estado",rare:false},
+ {img:"img/capa-2.jpg",t:"Voz de Madrugada",a:"Dalva Moreno",y:"1972",g:"Samba-canção",p:240,c:"Primeira prensagem",rare:false},
+ {img:"img/capa-3.jpg",t:"Olho do Tempo",a:"Banda Vidraça",y:"1974",g:"Rock psicodélico",p:320,c:"Raro",rare:true},
+ {img:"img/capa-4.jpg",t:"Folhagem",a:"Trio Ipê",y:"1978",g:"Bossa e jazz",p:159,c:"Bom estado",rare:false},
+ {img:"img/capa-5.jpg",t:"Redemoinho",a:"Os Espirais",y:"1971",g:"Psicodelia",p:275,c:"Capa com desgaste",rare:false}];
+const bin=$("bin"),held=new Set();
+const lps=LPS.map((l,i)=>{const d=document.createElement("div");d.className="lp";d.style.zIndex=String(10-i);d.innerHTML=`<img src="${l.img}" alt="" width="800" height="800" ${i>1?'loading="lazy"':""}>`;bin.prepend(d);return d});
+$("dots").innerHTML=LPS.map(()=>"<i></i>").join("");const dots=[...$("dots").children];
+let cur=-1;
+function showLp(i){if(i===cur)return;const first=cur<0;cur=i;const l=LPS[i],sw=$("sw");
+  const fill=()=>{$("cn").textContent="0"+(i+1);$("cTitleAlbum").textContent=l.t;$("cArt").textContent=`${l.a} · ${l.y}`;
+    $("cMeta").innerHTML=`<span class="tag">${l.g}</span><span class="tag${l.rare?" rare":""}">${l.c}</span><span class="tag">Discos e artistas fictícios</span>`;
+    $("cPrice").textContent="R$ "+l.p;renderHold();sw.classList.remove("out")};
+  if(first||reduce)fill();else{sw.classList.add("out");setTimeout(fill,220)}}
+function renderHold(){const on=held.has(cur);$("hold").setAttribute("aria-pressed",String(on));$("holdTxt").textContent=on?"Separado para você":"Separar disco"}
+$("hold").onclick=()=>{held.has(cur)?held.delete(cur):held.add(cur);renderHold()};
+// f runs 0..4: record i flips forward as f passes i, the ones behind rise into place
+function dig(f){
+  lps.forEach((el,i)=>{const t=Math.max(0,Math.min(1,f-i)),depth=Math.max(0,i-f);
+    const rx=t*-108+0,y=-depth*7+t*14,z=-depth*46,s=1-depth*.02;
+    el.style.transform=`translate3d(0,${y}%,${z}px) scale(${s}) rotateX(${rx}deg)`;
+    el.style.setProperty("--shade",String(Math.min(.55,depth*.16+t*.3)));
+    el.style.opacity=String(1-Math.max(0,Math.min(1,(t-.45)/.35)))});
+  showLp(Math.min(LPS.length-1,Math.floor(f+.35)));
+  dots.forEach((d,i)=>d.style.setProperty("--p",String(Math.max(0,Math.min(1,f-i+1)))));
+}
+dig(0);
+
+/* gigs: the next four nights, built from today */
+const WD=["dom","seg","ter","qua","qui","sex","sáb"],MON=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const PLAN={4:["Quinta do samba-canção","Discotecagem só de 78 rotações e LPs dos anos 50","20h","Entrada livre"],5:["Sexta psicodélica","Banda Vidraça ao vivo, dois sets","22h","R$ 40"],6:["Sábado de soul","Discotecagem com os discos da semana","21h","Entrada livre"],3:["Quarta do lado B","Traga um disco seu e a casa toca o lado B","20h","Entrada livre"]};
+const gigs=[];for(let k=0;gigs.length<4&&k<14;k++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+k);const w=d.getDay();if(PLAN[w])gigs.push({d,p:PLAN[w]})}
+$("gigList").innerHTML=gigs.map((g,i)=>`<div class="gig rv" role="listitem"><div class="date"><b>${String(g.d.getDate()).padStart(2,"0")}</b><span class="caption-3">${WD[g.d.getDay()]} · ${MON[g.d.getMonth()]}</span></div>
+  <div><h3 class="heading-6">${g.p[0]}</h3><p class="body-6 dim d">${g.p[1]} · ${g.p[2]} · ${g.p[3]}</p></div>
+  <button class="btn btn-o button-sm" type="button" data-g="${i}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M14 11C14 10.4477 14.4477 10 15 10C15.5523 10 16 10.4477 16 11V13C16 13.5523 15.5523 14 15 14C14.4477 14 14 13.5523 14 13V11Z"/><path stroke-linejoin="round" d="M14.0137 17L14.0079 19.0029C14.0065 19.4731 14.0058 19.7081 13.8595 19.8541C13.7131 20 13.478 20 13.0079 20H9.99502C6.21438 20 4.32407 20 3.14958 18.8284C2.34091 18.0218 2.08903 16.8766 2.01058 15.0105C1.99502 14.6405 1.98724 14.4554 2.05634 14.332C2.12545 14.2085 2.40133 14.0545 2.95308 13.7463C3.56586 13.4041 3.98007 12.7503 3.98007 12C3.98007 11.2497 3.56586 10.5959 2.95308 10.2537C2.40133 9.94554 2.12545 9.79147 2.05634 9.66802C1.98724 9.54458 1.99502 9.35954 2.01058 8.98947C2.08903 7.12339 2.34091 5.97823 3.14958 5.17157C4.32407 4 6.21439 4 9.99502 4H13.5052C13.7814 4 14.0056 4.22298 14.0064 4.49855L14.0137 7C14.0137 7.55228 14.4625 8 15.0162 8C15.5698 8 16.0187 7.55228 16.0187 7V4.51618C16.0187 4.23718 16.2482 4.01169 16.5278 4.0189C18.6952 4.0748 19.9727 4.29604 20.8504 5.17157C21.6591 5.97823 21.911 7.12339 21.9894 8.98947C22.005 9.35954 22.0128 9.54458 21.9437 9.66803C21.8745 9.79147 21.5987 9.94554 21.0469 10.2537C20.4341 10.5959 20.0199 11.2497 20.0199 12C20.0199 12.7503 20.4341 13.4041 21.0469 13.7463C21.5987 14.0545 21.8745 14.2085 21.9437 14.332C22.0128 14.4554 22.005 14.6405 21.9894 15.0105C21.911 16.8766 21.6591 18.0218 20.8504 18.8284C20.0433 19.6336 18.8981 19.8854 17.0336 19.9642C16.5623 19.9841 16.3267 19.994 16.1727 19.8464C16.0187 19.6988 16.0187 19.458 16.0187 18.9765V17C16.0187 16.4477 15.5698 16 15.0162 16C14.4625 16 14.0137 16.4477 14.0137 17Z"/></g></svg><span>Reservar mesa</span></button></div>`).join("");
+$("gigList").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));
+  b.querySelector("span").textContent=on?"Mesa separada · demo":"Reservar mesa"});
+
+/* questions as a tracklist */
+const FAQ=[
+ ["Posso ouvir o disco antes de comprar?","Pode e deve. Tem dois toca-discos com fone no fundo da loja, é só pedir no balcão."],
+ ["Vocês compram discos?","Compramos e trocamos. Traga até 30 discos de terça a sexta, avaliamos na hora e pagamos no Pix ou em crédito na loja."],
+ ["Preciso reservar mesa no bar?","Só nas noites com banda. Nas outras, o balcão é por ordem de chegada e a casa guarda 10 lugares em pé."],
+ ["Posso levar meu disco para tocar?","Na quarta do lado B, sim. Nos outros dias, o disco da noite é escolhido pela casa, mas aceitamos sugestão."],
+ ["Tem opção sem álcool?","Tem três drinques sem álcool, chá gelado da casa e água com gás à vontade para quem pedir."],
+ ["Vocês enviam discos pelo correio?","Enviamos para todo o Brasil em caixa rígida, com o disco fora da capa para não marcar."]];
+const tl=$("tl");
+tl.innerHTML=FAQ.map(([q,a],i)=>{const sec=96+a.length;return `<li class="tr" style="--dur:${Math.max(2.6,a.length/60)}s"><button type="button" aria-expanded="false" aria-controls="a${i}"><span class="no title-3">B${i+1}</span><span class="q title-2">${q}</span><span class="t body-6">${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="ans" id="a${i}"><div><p class="body-3 dim">${a}</p><div class="bar"><i></i></div></div></div></li>`}).join("");
+tl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const li=b.parentElement,on=!li.classList.contains("on");
+  tl.querySelectorAll(".tr").forEach(x=>{x.classList.remove("on");x.querySelector("button").setAttribute("aria-expanded","false")});
+  if(on){void li.offsetWidth;li.classList.add("on");b.setAttribute("aria-expanded","true")}
+  $("sideRec").classList.toggle("spin",on);$("nowPlaying").textContent=on?"Tocando "+li.querySelector(".no").textContent:"Nada tocando"});
+
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=$(b.dataset.d);try{d.showModal()}catch(e){d.setAttribute("open","")}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const navLinks=[...document.querySelectorAll(".links a")];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+e.target.id)))}),{rootMargin:"-45% 0px -50% 0px"});
+["caixote","casa","agenda","faixas"].forEach(id=>secIO.observe($(id)));
+
+/* tagline */
+const tg=$("tagline");tg.setAttribute("aria-label",tg.textContent.trim());
+tg.innerHTML=tg.textContent.trim().split(/\s+/).map(w=>`<span class="tw${/chiado|lado|B\./.test(w)?" hi":""}" aria-hidden="true">${w}</span>`).join(" ");
+const tws=[...tg.children];
+
+const hasGsap=window.gsap&&window.ScrollTrigger;
+if(reduce||!hasGsap){
+  tws.forEach(w=>w.classList.add("on"));document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+  $("recwrap").style.transform="translateX(48%)";
+  if(!reduce&&!hasGsap){/* plain scroll fallback for the crate */addEventListener("scroll",()=>{const r=$("caixote").getBoundingClientRect();dig(Math.max(0,Math.min(4,-r.top/innerHeight*4)))},{passive:true})}
+}else{
+  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.09,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  const small=innerWidth<=900;
+  // hero: the sleeve drops in, then the record slides out of it, then the title rises
+  const tl1=gsap.timeline({delay:.15});
+  tl1.from("#sleeve",{yPercent:12,rotate:-6,opacity:0,duration:1.1,ease:"expo.out"})
+     .fromTo("#recwrap",{xPercent:0},{xPercent:48,duration:1.4,ease:"expo.out"},"-=.5")
+     .from("#t1",{yPercent:110,duration:1.1,ease:"expo.out"},.25)
+     .from(".arm",{opacity:0,duration:.6},"-=.8");
+  document.querySelectorAll(".hero .rv").forEach((el,i)=>setTimeout(()=>el.classList.add("in"),500+i*120));
+  if(!touch){const dx=gsap.quickTo("#deck","rotationY",{duration:1,ease:"power3"}),dy=gsap.quickTo("#deck","rotationX",{duration:1,ease:"power3"});gsap.set("#deck",{transformPerspective:1200});
+    document.querySelector(".hero").addEventListener("pointermove",e=>{dx((e.clientX/innerWidth-.5)*10);dy((e.clientY/innerHeight-.5)*-8)})}
+  gsap.to("#deck",{yPercent:-10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  // the crate: scroll flips through the records
+  ScrollTrigger.create({trigger:"#caixote",start:"top top",end:()=>"+="+innerHeight*(small?2.6:3.4),pin:true,scrub:.6,anticipatePin:1,onUpdate:s=>dig(s.progress*(LPS.length-1))});
+  ScrollTrigger.create({trigger:"#tagline",start:"top 80%",end:"bottom 50%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
+  document.querySelectorAll(".dn figure img").forEach(im=>gsap.fromTo(im,{yPercent:-8},{yPercent:0,ease:"none",scrollTrigger:{trigger:im.parentElement,start:"top bottom",end:"bottom top",scrub:true}}));
+  const nav=$("nav");ScrollTrigger.create({start:0,end:"max",onUpdate:s=>nav.classList.toggle("hide",s.direction===1&&s.scroll()>innerHeight)});
+  addEventListener("load",()=>ScrollTrigger.refresh());
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+}
+</script>
