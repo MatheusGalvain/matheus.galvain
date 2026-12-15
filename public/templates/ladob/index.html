@@ -1,4 +1,18 @@
 <meta charset="utf-8">
+<!-- debug-panel --><script>
+if(/[?&]debug/.test(location.search)){(function(){var log=[],box;
+function show(){if(!document.body)return;if(!box){box=document.createElement("pre");box.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;max-height:48vh;overflow:auto;margin:0;padding:8px;font:11px/1.35 monospace;background:rgba(0,0,0,.9);color:#7CFC9A;border-radius:8px;white-space:pre-wrap;pointer-events:none";document.body.appendChild(box)}
+var st=window.ScrollTrigger,tr=st&&st.getAll?st.getAll():[],sup=function(p,v){try{return CSS.supports(p,v)}catch(e){return "?"}};
+box.textContent=["UA "+navigator.userAgent,
+"innerH "+innerHeight+" | svh "+sup("height","1svh")+" | clip "+sup("overflow","clip")+" | sticky "+sup("position","sticky"),
+"gsap "+!!window.gsap+" | ScrollTrigger "+!!st+" | Lenis "+!!window.Lenis+" | triggers "+tr.length+" | stk "+document.querySelectorAll(".stk").length+" | rv.in "+document.querySelectorAll(".rv.in").length+"/"+document.querySelectorAll(".rv").length,
+"scrollY "+Math.round(window.scrollY||window.pageYOffset)+" / "+(document.documentElement.scrollHeight-innerHeight)].concat(
+tr.slice(0,6).map(function(t,i){return "T"+i+" "+Math.round(t.start)+"->"+Math.round(t.end)+" p="+t.progress.toFixed(2)})).concat(log).join("\n")}
+window.addEventListener("error",function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){log.push("LOAD FAIL "+(t.src||t.href))}else{log.push("ERR "+e.message+" line "+e.lineno+":"+e.colno)}show()},true);
+window.addEventListener("unhandledrejection",function(e){log.push("REJ "+(e.reason&&e.reason.message||e.reason));show()});
+window.addEventListener("load",function(){show();setInterval(show,700)});window.addEventListener("scroll",function(){if(box)show()},{passive:true})})()}
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lado B discos e bar</title>
 <meta name="description" content="Loja de vinil de dia e bar de vinil à noite. Template de demonstração.">
