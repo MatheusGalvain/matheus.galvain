@@ -152,7 +152,7 @@ export function Projects() {
         <div><span className="lab">{t("Templates e layouts")}</span><h3>{t("Design e layouts")}</h3><p className="m-hide">{t("Templates de sites que desenho e programo, cada um de um nicho e com um momento de scroll próprio.")}</p></div>
       </div>
       <TplShowcase items={HOME_TEMPLATES} total={TEMPLATES.length} />
-      <div className="list list2">
+yarn      <div className="list list2">
         <a className="row" href="https://drive.google.com/drive/folders/1Xl3_9R2OpqWQ7ZB7smbVKPn7WbiIILPA?usp=sharing" target="_blank" rel="noreferrer">
           <span className="n">↳</span><h4>{t("Interfaces mobile")}</h4><span className="c">{t("Mobile design")}</span><span className="y">{t("Ver ↗")}</span>
         </a>

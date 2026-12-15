@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<!-- debug-panel --><script>
+if(/[?&]debug/.test(location.search)){(function(){var log=[],box;
+function show(){if(!document.body)return;if(!box){box=document.createElement("pre");box.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;max-height:48vh;overflow:auto;margin:0;padding:8px;font:11px/1.35 monospace;background:rgba(0,0,0,.9);color:#7CFC9A;border-radius:8px;white-space:pre-wrap;pointer-events:none";document.body.appendChild(box)}
+var st=window.ScrollTrigger,tr=st&&st.getAll?st.getAll():[],sup=function(p,v){try{return CSS.supports(p,v)}catch(e){return "?"}};
+box.textContent=["UA "+navigator.userAgent,
+"innerH "+innerHeight+" | svh "+sup("height","1svh")+" | clip "+sup("overflow","clip")+" | sticky "+sup("position","sticky"),
+"gsap "+!!window.gsap+" | ScrollTrigger "+!!st+" | Lenis "+!!window.Lenis+" | triggers "+tr.length+" | stk "+document.querySelectorAll(".stk").length+" | rv.in "+document.querySelectorAll(".rv.in").length+"/"+document.querySelectorAll(".rv").length,
+"scrollY "+Math.round(window.scrollY||window.pageYOffset)+" / "+(document.documentElement.scrollHeight-innerHeight)].concat(
+tr.slice(0,6).map(function(t,i){return "T"+i+" "+Math.round(t.start)+"->"+Math.round(t.end)+" p="+t.progress.toFixed(2)})).concat(log).join("\n")}
+window.addEventListener("error",function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){log.push("LOAD FAIL "+(t.src||t.href))}else{log.push("ERR "+e.message+" line "+e.lineno+":"+e.colno)}show()},true);
+window.addEventListener("unhandledrejection",function(e){log.push("REJ "+(e.reason&&e.reason.message||e.reason));show()});
+window.addEventListener("load",function(){show();setInterval(show,700)});window.addEventListener("scroll",function(){if(box)show()},{passive:true})})()}
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prisma Fibra</title>
+<meta name="description" content="Internet de fibra óptica para casa, com Wi-Fi 6 e instalação em até 48 horas. Template de demonstração.">
+<meta property="og:title" content="Prisma Fibra · a casa inteira na velocidade da luz">
+<meta property="og:image" content="img/fibra.jpg">
+<meta name="claude:search" content="Website template for a fictional fiber internet provider called Prisma Fibra. The hero is a live WebGL field of glowing optical fibers with light pulses that bend around the cursor and, as you scroll, gather into a single point of light; that point opens into full screen circles revealing each room of a house with giant type and counting numbers. Then a word by word line, a plan picker with a big counting speed, a coverage check by postal code, benefits, questions you filter by typing and a closing call to action. Near black and cyan light, thin Geist type, Three.js and GSAP.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305070A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%235EE6F0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direction (build-awwwards-quality-sites + landing-page-design + emil animate + scrolltide)
+   VISUAL THESIS  the product is light: the page is dark and every highlight is light travelling through glass fiber
+   HERO FOCAL     a live WebGL field of optical fibers, pulses running along them, bending away from the cursor
+   MOTION STORY   scroll gathers every fiber into one point of light; that point opens, circle by circle, into the rooms of a house
+   TYPE           Geist 200/300 at very large sizes for statements, 400/500 for text; numbers in tabular figures
+   COLOUR         #05070A night, #0D1218 panels, #EEF3F5 text, #8D99A4 mist, #5EE6F0 fiber light (fibers, dots, signals), #EEF3F5 ice for actions, #F2B266 amber for prices and figures
+   SCROLL ENGINE  Lenis on fine pointers only, wired to ScrollTrigger; native scroll on touch; scenes stay put with CSS sticky
+   THREE.JS       one canvas, one job (the fibers); DPR capped, paused offscreen, poster image when WebGL or motion is off
+   ASSETS         photos generated with AI for this template; icons from Solar via Iconify; no fake customers or logos */
+:root{
+  color-scheme:dark;
+  --bg:#05070A;--bg-2:#0A0E13;--panel:#0D1218;--panel-2:#121922;--ink:#EEF3F5;--mist:#8D99A4;--mist-2:#56616C;--line:rgb(238 243 245/.08);--line-2:rgb(238 243 245/.18);
+  --light:#EEF3F5;--glow:rgb(238 243 245/.22);--fiber:#5EE6F0;--fglow:rgb(94 230 240/.35);--amber:#F2B266;--aglow:rgb(242 178 102/.28);
+  --s25:2px;--s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;--s900:96px;
+  --base:cubic-bezier(0.22,1,0.36,1);--ease-out:cubic-bezier(0.23,1,0.32,1);
+  --gl:max(var(--s300),5vw,env(safe-area-inset-left,0px));--gr:max(var(--s300),5vw,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;font-weight:500}
+button,input{font-family:inherit}
+.wrap{padding-left:var(--gl);padding-right:var(--gr)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+dialog:not([open]){display:none}
+
+.display-0{font-size:96px;line-height:1;font-weight:500;letter-spacing:-.055em}
+.display-1{font-size:72px;line-height:1;font-weight:500;letter-spacing:-.05em}
+.heading-1{font-size:60px;line-height:1;font-weight:500;letter-spacing:-.045em}
+.heading-2{font-size:48px;line-height:1;font-weight:500;letter-spacing:-.04em}
+.heading-6{font-size:20px;line-height:28px;font-weight:500;letter-spacing:-.01em}
+.title-2{font-size:18px;line-height:28px;font-weight:400}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:500}
+.button-sm{font-size:14px;line-height:20px;font-weight:500}
+.caption-3{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+.mist{color:var(--mist)}
+.lit{color:var(--light)}
+
+/* split headings: words rise out of a mask when the heading enters */
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.sw>span{display:inline-block;padding-right:.04em}
+.js .split .sw>span{transform:translateY(115%);transition:transform 1100ms var(--base);transition-delay:calc(var(--i)*55ms)}
+.js .split.in .sw>span{transform:none}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s75);min-height:44px;padding:var(--s75) var(--s200);border:0;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;isolation:isolate;transition:background-color 300ms var(--base),color 300ms var(--base),box-shadow 400ms var(--base),transform 160ms var(--ease-out)}
+.btn svg{width:18px;height:18px;transition:transform 400ms var(--base)}
+.btn-l{background:var(--light);color:#05070A}
+.btn-l::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255/.7) 50%,transparent 70%);transform:translateX(-120%);transition:transform 900ms var(--base)}
+.btn-g{background:rgb(238 243 245/.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+@media(hover:hover) and (pointer:fine){.btn-l:hover{box-shadow:0 0 40px 0 var(--glow)}.btn-l:hover::after{transform:translateX(120%)}.btn-g:hover{background:rgb(238 243 245/.1)}.btn:hover svg{transform:translateX(3px)}}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.skip{position:fixed;left:var(--s200);top:var(--s200);z-index:100;transform:translateY(-200%);visibility:hidden;background:var(--ink);color:var(--bg);padding:var(--s75) var(--s100);border-radius:999px}
+.skip:focus{transform:none;visibility:visible}
+
+/* header: logo, a glass rail of links with a sliding light, actions */
+.nav{position:fixed;left:var(--gl);right:var(--gr);top:calc(var(--s400) + env(safe-area-inset-top,0px));z-index:50;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--s300);transition:transform 700ms var(--base)}
+.nav.hide{transform:translateY(calc(-100% - 40px))}
+.glass{background:rgb(12 16 22/.55);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 0 0 1px rgb(238 243 245/.09),0 8px 32px -12px rgb(0 0 0/.6)}
+.logo{justify-self:start;display:flex;align-items:center;gap:var(--s100);padding:var(--s75) var(--s200) var(--s75) var(--s100);border-radius:999px;transition:background-color 500ms var(--base),box-shadow 500ms var(--base)}
+.nav:not(.solid) .logo{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mark{width:28px;height:28px;flex:none;overflow:visible}
+.mark .beam{animation:beam 3.2s var(--base) infinite}
+@keyframes beam{0%,100%{opacity:1}50%{opacity:.45}}
+.word{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.1em}
+.word small{margin-left:var(--s50);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.links{position:relative;display:flex;padding:var(--s50);border-radius:999px}
+.links a{position:relative;z-index:1;padding:var(--s75) var(--s200);border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--mist);transition:color 300ms var(--base)}
+.links a:hover,.links a[aria-current=true]{color:var(--ink)}
+.ind{position:absolute;left:0;top:var(--s50);bottom:var(--s50);width:0;border-radius:999px;background:rgb(238 243 245/.08);box-shadow:inset 0 0 0 1px rgb(238 243 245/.08);opacity:0;transition:transform 500ms var(--base),width 500ms var(--base),opacity 300ms var(--base)}
+.ind::after{content:"";position:absolute;left:30%;right:30%;bottom:-1px;height:1px;background:var(--fiber);box-shadow:0 0 8px 1px var(--fiber)}
+.nav-r{justify-self:end;display:flex;align-items:center;gap:var(--s50);padding:var(--s50);border-radius:999px;transition:background-color 500ms var(--base),box-shadow 500ms var(--base)}
+.nav:not(.solid) .nav-r{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.acc{display:inline-flex;align-items:center;gap:var(--s75);min-height:40px;padding:var(--s75) var(--s200);border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--mist);transition:color 300ms var(--base),background-color 300ms var(--base)}
+.acc svg{width:18px;height:18px}
+.acc:hover{color:var(--ink);background:rgb(238 243 245/.06)}
+.nav-r .btn{min-height:40px}
+.burger{display:none;position:relative;width:44px;height:44px;border:0;border-radius:999px;background:rgb(238 243 245/.06);box-shadow:inset 0 0 0 1px var(--line-2);cursor:pointer}
+.burger span{position:absolute;left:14px;right:14px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform 500ms var(--base)}
+.burger span:first-child{transform:translateY(-3px)}.burger span:last-child{transform:translateY(3px)}
+.burger[aria-expanded=true] span:first-child{transform:rotate(45deg)}.burger[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:calc(var(--s500) + env(safe-area-inset-bottom,0px));background:rgb(5 7 10/.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:opacity 400ms var(--base),visibility 0s 400ms}
+.menu.open{opacity:1;visibility:visible;transition:opacity 400ms var(--base)}
+.menu nav{display:grid}
+.menu nav a{display:flex;justify-content:space-between;align-items:center;padding:var(--s200) 0;border-bottom:1px solid var(--line);font-size:36px;line-height:40px;font-weight:500;letter-spacing:-.04em;opacity:0;transform:translateY(24px);transition:opacity 500ms var(--base),transform 500ms var(--base)}
+.menu nav a svg{width:24px;height:24px;color:var(--mist)}
+.menu.open nav a{opacity:1;transform:none;transition-delay:calc(var(--i)*60ms + 80ms)}
+.menu .mfoot{display:grid;gap:var(--s200)}
+.menu .mfoot .btn{width:100%}
+/* hero: a live field of fibers; scroll gathers it into one point */
+.stk{position:relative}
+.stage{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero{background:var(--bg);isolation:isolate}
+#fibers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.poster{position:absolute;inset:0;z-index:-2;background:url(img/fibra.jpg) 70% 50%/cover no-repeat;opacity:0;transition:opacity 600ms}
+.no-gl .poster{opacity:.7}
+.shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 22% 78%,rgb(5 7 10/.8),transparent 70%)}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(136px + env(safe-area-inset-top,0px));padding-bottom:var(--s700)}
+.pill{display:inline-flex;align-items:center;gap:var(--s75);padding:var(--s50) var(--s100) var(--s50) var(--s75);border-radius:999px;background:rgb(238 243 245/.05);box-shadow:inset 0 0 0 1px var(--line-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);align-self:flex-start}
+.pill i{width:6px;height:6px;border-radius:999px;background:var(--fiber);box-shadow:0 0 8px var(--fiber)}
+.hero h1{margin-top:var(--s300);max-width:880px}
+.hero h1 em{font-style:normal;color:#7D8893}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s500);flex-wrap:wrap;margin-top:var(--s400)}
+.hero .sub{max-width:420px}
+.cep{display:flex;align-items:center;gap:var(--s75);padding:var(--s75) var(--s75) var(--s75) var(--s200);width:min(100%,440px);border-radius:999px;background:rgb(13 18 24/.72);box-shadow:inset 0 0 0 1px var(--line-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow 300ms var(--base)}
+.cep:focus-within{box-shadow:inset 0 0 0 1px rgb(238 243 245/.45),0 0 40px -8px var(--glow)}
+.cep svg{width:20px;height:20px;color:var(--mist);flex:none}
+.cep .btn svg{color:currentColor}
+.cep input{flex:1;min-width:0;height:44px;border:0;background:transparent;color:var(--ink);font-size:16px;outline:none}
+.cep input::placeholder{color:var(--mist-2)}
+.cepmsg{min-height:20px;margin-top:var(--s100);padding-left:var(--s200)}
+.cepmsg.ok{color:var(--light)}
+.hint{position:absolute;left:50%;bottom:var(--s300);transform:translateX(-50%);display:flex;align-items:center;gap:var(--s100);color:var(--mist-2)}
+.hint i{position:relative;display:block;width:1px;height:28px;background:var(--line-2);overflow:hidden}
+.hint i::after{content:"";position:absolute;left:0;top:0;width:1px;height:10px;background:var(--fiber);animation:drip 2s var(--ease-out) infinite}
+@keyframes drip{from{transform:translateY(-10px)}to{transform:translateY(30px)}}
+
+/* rooms: the point of light opens into each room */
+#roomStk{margin-top:-100vh;margin-top:-100svh;z-index:2}
+.rooms{background:var(--bg)}
+.room{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);-webkit-clip-path:circle(0% at 50% 50%)}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(0 0 0/.88) 0%,rgb(0 0 0/.2) 55%,rgb(0 0 0/.35) 100%)}
+.rtext{position:absolute;left:var(--gl);right:var(--gr);bottom:var(--s700);z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s400);pointer-events:none}
+.rtext .k{display:flex;gap:var(--s200);align-items:center;color:var(--fiber)}
+.rtext .k i{display:block;width:40px;height:1px;background:var(--fiber);box-shadow:0 0 8px var(--fiber)}
+.rtext h2{margin-top:var(--s200)}
+.rtext p{margin-top:var(--s200);max-width:420px;color:rgb(238 243 245/.8)}
+.metric{text-align:right}
+.metric b{display:block;font-size:96px;line-height:.9;font-weight:400;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--amber);text-shadow:0 0 50px var(--aglow)}
+.metric span{display:block;margin-top:var(--s100);color:var(--mist)}
+.rt{opacity:0;transform:translateY(30px);transition:opacity 600ms var(--base),transform 900ms var(--base)}
+.rt.on{opacity:1;transform:none}
+.dotp{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:999px;background:#fff;box-shadow:0 0 24px 8px var(--fiber),0 0 80px 20px rgb(94 230 240/.4);z-index:4;pointer-events:none}
+.rprog{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);display:grid;gap:var(--s100);z-index:5}
+.rprog i{display:block;width:2px;height:40px;border-radius:2px;background:rgb(238 243 245/.15);overflow:hidden}
+.rprog i b{display:block;width:100%;height:100%;background:var(--fiber);transform:scaleY(0);transform-origin:top;box-shadow:0 0 8px var(--fiber)}
+
+/* tagline */
+.tagline{padding-top:var(--s900);padding-bottom:var(--s900);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s400)}
+.tagline p{max-width:1000px;font-size:48px;line-height:1.05;font-weight:500;letter-spacing:-.04em}
+.tw{color:rgb(238 243 245/.14);transition:color 600ms var(--base),text-shadow 600ms var(--base)}
+.tw.on{color:var(--ink)}.tw.hi.on{color:var(--fiber);text-shadow:0 0 30px var(--fglow)}
+
+/* plans */
+.plans{padding-top:var(--s900);padding-bottom:var(--s900)}
+.plans-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s400);flex-wrap:wrap}
+.plans-head p{max-width:400px}
+.dial{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s300);margin-top:var(--s600)}
+.big{position:relative;padding:var(--s500);border-radius:32px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s400);min-height:460px}
+.big::before{content:"";position:absolute;right:-20%;top:-30%;width:80%;aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgb(242 178 102/.12),transparent)}
+.speed{display:flex;align-items:baseline;gap:var(--s200)}
+.speed b{color:var(--amber);font-size:160px;line-height:.85;font-weight:400;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.speed span{font-size:30px;line-height:36px;font-weight:500;color:var(--mist)}
+.seg{position:relative;display:inline-flex;align-self:flex-start;gap:var(--s50);padding:var(--s50);border-radius:999px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{all:unset;white-space:nowrap;cursor:pointer;position:relative;z-index:1;padding:var(--s75) var(--s300);border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--mist);transition:color 300ms var(--base)}
+.seg button[aria-pressed=true]{color:#03181B}
+.seg .thumb{position:absolute;top:var(--s50);bottom:var(--s50);left:0;width:0;border-radius:999px;background:var(--light);box-shadow:0 0 24px var(--glow);transition:transform 500ms var(--base),width 500ms var(--base)}
+.seg button:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+.big .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s300);flex-wrap:wrap}
+.price b{color:var(--amber);font-size:48px;line-height:1;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.price .tag{display:inline-block;margin-left:var(--s100);padding:var(--s25) var(--s100);border-radius:999px;background:rgb(242 178 102/.12);color:var(--amber);vertical-align:middle}
+.cang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s300)}
+.cang>div{padding:var(--s300);border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s200)}
+.cang svg{width:24px;height:24px;color:var(--light)}
+.cang b{color:var(--amber);display:block;font-size:48px;line-height:1;font-weight:400;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cang .caption-5{display:block;margin-top:var(--s75)}
+.incl{display:flex;gap:var(--s300);flex-wrap:wrap;margin-top:var(--s300);color:var(--mist)}
+.incl span{display:flex;align-items:center;gap:var(--s75)}
+.incl svg{width:18px;height:18px;color:var(--light)}
+.buymsg{min-height:20px;margin-top:var(--s100)}
+
+/* coverage */
+.cover{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s600);align-items:center;padding-top:var(--s900);padding-bottom:var(--s900);background:var(--bg-2)}
+.cover figure{position:relative;margin:0;border-radius:32px;overflow:hidden;aspect-ratio:4/3}
+.cover figure img{width:100%;height:115%;object-fit:cover}
+.cover figure span{position:absolute;left:var(--s300);bottom:var(--s300);display:flex;align-items:center;gap:var(--s75);padding:var(--s75) var(--s200);border-radius:999px;background:rgb(5 7 10/.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cover figure span svg{width:18px;height:18px;color:var(--light)}
+.cover .txt p{margin-top:var(--s200);max-width:440px}
+.cover .cep{margin-top:var(--s400)}
+.result{margin-top:var(--s200);min-height:96px}
+.res{display:flex;gap:var(--s200);align-items:flex-start;padding:var(--s300);border-radius:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);animation:rin 500ms var(--ease-out)}
+.res svg{width:24px;height:24px;flex:none;margin-top:2px}
+.res .btn svg{width:18px;height:18px;margin:0}
+.res.ok>svg{color:var(--light)}
+.res.no>svg{color:var(--mist)}
+.res p{margin-top:var(--s50)}
+@keyframes rin{from{opacity:0;transform:translateY(8px)}}
+
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s200);padding-top:var(--s800);padding-bottom:var(--s800)}
+.ben article{padding:var(--s300);border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow 500ms var(--base),transform 500ms var(--base),opacity 900ms var(--base)}
+@media(hover:hover) and (pointer:fine){.ben article:hover{box-shadow:inset 0 0 0 1px rgb(238 243 245/.22);transform:translateY(-4px)}}
+.ben svg{width:26px;height:26px;color:var(--light)}
+.ben h3{margin-top:var(--s300)}
+.ben p{margin-top:var(--s75)}
+
+/* questions you filter by typing */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s600);padding-top:var(--s900);padding-bottom:var(--s900);border-top:1px solid var(--line)}
+.faq-head p{margin-top:var(--s200)}
+.search{display:flex;align-items:center;gap:var(--s100);padding:0 var(--s200);border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-2);transition:box-shadow 300ms var(--base)}
+.search:focus-within{box-shadow:inset 0 0 0 1px rgb(238 243 245/.45),0 0 40px -10px var(--glow)}
+.search svg{width:20px;height:20px;color:var(--mist);flex:none}
+.search input{flex:1;height:56px;border:0;background:transparent;color:var(--ink);font-size:16px;outline:none}
+.search input::placeholder{color:var(--mist-2)}
+.qcount{margin-top:var(--s100)}
+.qlist{list-style:none;margin:var(--s200) 0 0;padding:0}
+.q{border-bottom:1px solid var(--line)}
+.q button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s300);padding:var(--s300) 0}
+.q button:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+.q .pl{position:relative;width:14px;height:14px;flex:none}
+.q .pl::before,.q .pl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--mist);transition:transform 400ms var(--base),background-color 400ms var(--base)}
+.q .pl::after{transform:rotate(90deg)}
+.q.open .pl::after{transform:rotate(0)}.q.open .pl::before,.q.open .pl::after{background:var(--light)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 500ms var(--base)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding-bottom:var(--s300);max-width:640px}
+.q mark{background:rgb(242 178 102/.22);color:var(--ink);border-radius:3px;padding:0 2px}
+.q[hidden],.none[hidden]{display:none}
+.none{padding:var(--s400) 0;color:var(--mist)}
+
+/* closing: one clear next step and the ways to reach a person */
+.close{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s700);align-items:end;padding-top:var(--s900);padding-bottom:var(--s900);border-top:1px solid var(--line)}
+.close h2{margin-top:var(--s200);max-width:680px}
+.close .lead{margin-top:var(--s300);max-width:480px}
+.close .cta{display:flex;gap:var(--s100);flex-wrap:wrap;margin-top:var(--s500)}
+.contacts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.contacts li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s200);align-items:center;padding:var(--s300) 0;border-bottom:1px solid var(--line)}
+.contacts .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.contacts .ico svg{width:20px;height:20px;color:var(--light)}
+.contacts b{display:block;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* footer: a fiber line with light running through it, columns, and the name set large */
+.foot{position:relative;background:var(--bg-2);overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+.fline{position:relative;height:1px;background:var(--line);overflow:hidden}
+.fline::after{content:"";position:absolute;top:0;left:0;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--fiber),transparent);box-shadow:0 0 12px var(--fiber);animation:run 5s var(--base) infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.fgrid{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:var(--s500);padding-top:var(--s800);padding-bottom:var(--s700)}
+.fbrand .logo{padding:0}
+.fbrand p{margin-top:var(--s200);max-width:300px}
+.status{display:inline-flex;align-items:center;gap:var(--s75);margin-top:var(--s300);padding:var(--s50) var(--s100) var(--s50) var(--s75);border-radius:999px;background:rgb(94 230 240/.08);color:var(--fiber)}
+.status i{width:6px;height:6px;border-radius:999px;background:var(--fiber);box-shadow:0 0 8px var(--fiber)}
+.fcol h3{color:var(--ink)}
+.fcol ul{list-style:none;margin:var(--s200) 0 0;padding:0;display:grid;gap:var(--s100)}
+.fcol a,.fcol button{background:none;border:0;padding:0;font:inherit;color:var(--mist);cursor:pointer;text-align:left;transition:color 300ms var(--base)}
+.fcol a:hover,.fcol button:hover{color:var(--ink)}
+.giant{display:block;width:100%;height:auto;margin-bottom:calc(-1 * var(--s700));padding-left:var(--gl);padding-right:var(--gr)}
+.giant text{font-family:"Geist",system-ui,sans-serif;font-weight:500}
+.fbot{position:relative;display:flex;justify-content:space-between;gap:var(--s300);flex-wrap:wrap;padding-top:var(--s300);padding-bottom:var(--s300);border-top:1px solid var(--line);color:var(--mist);background:var(--bg-2)}
+.fbot a{color:var(--ink);transition:color 300ms var(--base)}
+.fbot a:hover{color:var(--light)}
+dialog{max-width:min(520px,92vw);border:0;border-radius:24px;padding:var(--s400);background:var(--panel-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+dialog p{margin-top:var(--s100)}
+dialog form{margin-top:var(--s300)}
+
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 900ms var(--base),transform 900ms var(--base)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:1100px){.acc span{display:none}.display-0{font-size:72px}.display-1{font-size:60px}.metric b{font-size:72px}.speed b{font-size:128px}.ben{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+  .display-0{font-size:48px;line-height:1}.display-1{font-size:48px}.heading-1{font-size:36px}.heading-2{font-size:36px}
+  .nav{grid-template-columns:minmax(0,1fr) auto;top:calc(var(--s300) + env(safe-area-inset-top,0px))}.links,.acc{display:none}.burger{display:block}.nav-r .btn{display:none}.nav .logo{padding-left:var(--s75)}
+  .hero-in{padding-bottom:var(--s500)}
+  .shade{background:linear-gradient(0deg,rgb(5 7 10/.92) 25%,transparent 75%)}
+  .hero-row{margin-top:var(--s300);gap:var(--s200)}
+  .hint{display:none}
+  .rtext{grid-template-columns:1fr;bottom:var(--s500);gap:var(--s200)}
+  .metric{text-align:left}.metric b{font-size:60px}
+  .rprog{top:calc(88px + env(safe-area-inset-top,0px));transform:none;grid-auto-flow:column}
+  .rprog i{width:32px;height:2px}.rprog i b{transform:scaleX(0);transform-origin:left}
+  .tagline{grid-template-columns:1fr;gap:var(--s200);padding-top:var(--s700);padding-bottom:var(--s700)}
+  .tagline p{font-size:30px;line-height:36px}
+  .plans,.cover,.faq{padding-top:var(--s700);padding-bottom:var(--s700)}
+  .dial{grid-template-columns:1fr;margin-top:var(--s400)}
+  .big{padding:var(--s300);min-height:380px;border-radius:28px}
+  .speed b{font-size:96px}
+  .speed span{font-size:20px;line-height:28px}
+  .cang b{font-size:36px}
+  .cover,.faq{grid-template-columns:1fr;gap:var(--s400)}
+  .ben{padding-top:var(--s600);padding-bottom:var(--s600)}
+  .close{grid-template-columns:1fr;gap:var(--s500);padding-top:var(--s700);padding-bottom:var(--s700)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s400);padding-top:var(--s600)}
+  .fbrand{grid-column:1/-1}
+  .giant{margin-bottom:calc(-1 * var(--s400))}
+}
+@media(max-width:480px){.ben{grid-template-columns:1fr}.cang{gap:var(--s100)}.cang>div{padding:var(--s200)}.cep .btn span{display:none}.seg button{padding:var(--s75) var(--s200)}.speed b{font-size:72px}}
+@media(prefers-reduced-motion:reduce){
+  .js .rv,.js .split .sw>span,.rt{opacity:1;transform:none;transition:none}
+  .tw{color:var(--ink)}.tw.hi{color:var(--fiber)}
+  .mark .beam,.hint i::after,.fline::after{animation:none}
+  .menu nav a{transform:none}
+}
+</style>
+
+<a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav" id="nav">
+  <a class="logo glass" href="#inicio" aria-label="Prisma Fibra, início"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5L28 26H4Z" fill="none" stroke="#EEF3F5" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 18.5L9.8 16" stroke="#EEF3F5" stroke-width="1.6" stroke-linecap="round"/><path d="M9.8 16L21.8 15" stroke="#EEF3F5" stroke-width="1.2" opacity=".35"/><path class="beam" d="M21.8 15L31.5 10.5" stroke="#5EE6F0" stroke-width="2" stroke-linecap="round"/><path d="M22.4 16.2L31.5 17" stroke="#5EE6F0" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span class="word">PRISMA</span></a>
+  <nav class="links glass" id="links" aria-label="Seções"><i class="ind" id="ind" aria-hidden="true"></i><a href="#casa">A casa</a><a href="#planos">Planos</a><a href="#cobertura">Cobertura</a><a href="#duvidas">Dúvidas</a></nav>
+  <div class="nav-r glass"><a class="acc" href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="9" r="3"/><circle cx="12" cy="12" r="10"/><path d="M17.9696 20C17.8105 17.1085 16.9252 15 12.0004 15C7.0757 15 6.1904 17.1085 6.03125 20"/></g></svg><span>Área do cliente</span></a><a class="btn btn-l button-sm" href="#planos">Assinar</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button></div>
+</header>
+<div class="menu wrap" id="menu" aria-hidden="true">
+  <nav aria-label="Menu"><a href="#casa" style="--i:0">A casa<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a><a href="#planos" style="--i:1">Planos<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a><a href="#cobertura" style="--i:2">Cobertura<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a><a href="#duvidas" style="--i:3">Dúvidas<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a><a href="#contato" style="--i:4">Contato<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></svg></a></nav>
+  <div class="mfoot"><a class="btn btn-l button-md" href="#planos">Assinar um plano <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a><p class="caption-5 mist">WhatsApp 24 horas · (71) 5555-0142</p></div>
+</div>
+
+<main id="inicio">
+  <div class="stk" id="heroStk">
+    <section class="stage hero" aria-labelledby="hTitle">
+      <div class="poster" aria-hidden="true"></div>
+      <canvas id="fibers" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="hero-in wrap" id="heroIn">
+        <span class="pill caption-5 rv"><i aria-hidden="true"></i>Fibra óptica até dentro de casa</span>
+        <h1 class="display-0 split" id="hTitle">A casa inteira<br> <em>na velocidade da luz.</em></h1>
+        <div class="hero-row">
+          <p class="title-2 mist sub rv">Internet de fibra com Wi-Fi 6 incluso, instalação em até 48 horas e suporte de gente, 24 horas por dia.</p>
+          <div class="rv">
+            <form class="cep" id="cepHero" novalidate><label class="sr" for="cep1">CEP</label><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg><input id="cep1" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9"><button class="btn btn-l button-sm" type="submit"><span>Ver se chega aí</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></button></form>
+            <p class="cepmsg body-6 mist" id="cepMsg1" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <div class="hint caption-5" aria-hidden="true">Role para seguir a luz<i></i></div>
+    </section>
+  </div>
+
+  <div id="conteudo"></div>
+  <div class="stk" id="roomStk">
+    <section class="stage rooms" id="casa" aria-label="A luz em cada cômodo">
+      <div class="room" id="room0"><img src="img/sala.jpg" alt="Casal no sofá vendo um filme numa TV grande, à noite" width="1344" height="653"></div>
+      <div class="room" id="room1"><img src="img/escritorio.jpg" alt="Escritório em casa ao entardecer, com uma chamada de vídeo no notebook" width="1344" height="768"></div>
+      <div class="room" id="room2"><img src="img/games.jpg" alt="Jovem jogando no quarto com fone e luz rosa e azul" width="1344" height="660"></div>
+      <i class="dotp" id="dotp" aria-hidden="true"></i>
+      <div class="rprog" id="rprog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="rtext" aria-live="polite">
+        <div class="rt" id="rtA"><span class="k caption-3"><i></i><span id="rKick">01 · Sala</span></span><h2 class="display-1" id="rTitle">Quatro telas em 4K.</h2><p class="body-3" id="rDesc">O filme, o jogo e a série de cada um, ao mesmo tempo, sem a imagem travar.</p></div>
+        <div class="metric rt" id="rtB"><b id="rNum">4</b><span class="caption-3" id="rUnit">TVs 4K ao mesmo tempo</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="tagline wrap" aria-label="O que a fibra muda">
+    <span class="caption-3 mist rv">Por que fibra</span>
+    <p id="tagline">Não é sobre a velocidade do anúncio. É a luz chegando inteira, do poste até o último cômodo da casa.</p>
+  </section>
+
+  <section class="plans wrap" id="planos" aria-labelledby="pTitle">
+    <div class="plans-head">
+      <div><span class="caption-3 lit">Planos</span><h2 class="heading-1 split" id="pTitle" style="margin-top:var(--s200)">Escolha pela sua casa, não pelo número.</h2></div>
+      <p class="body-3 mist rv">Troque o plano e veja o que ele aguenta na prática. Roteador Wi-Fi 6 e instalação estão incluídos em todos.</p>
+    </div>
+    <div class="dial">
+      <div class="big rv">
+        <div class="seg" id="seg" role="group" aria-label="Plano"><i class="thumb" id="thumb" aria-hidden="true"></i></div>
+        <div class="speed" aria-live="polite"><b id="spd">700</b><span id="spdU">Mega</span></div>
+        <div class="bot">
+          <div class="price"><b id="price">R$ 119,90</b><span class="body-6 mist"> por mês</span><span class="tag caption-5" id="ptag">Mais escolhido</span></div>
+          <div><button class="btn btn-l button-md" id="buyBtn" type="button">Assinar este plano <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></button><p class="buymsg body-6 lit" id="buyMsg" role="status"></p></div>
+        </div>
+      </div>
+      <div class="cang rv" id="cang"></div>
+    </div>
+    <div class="incl caption-5"><span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6 19H18C19.8856 19 20.8284 19 21.4142 18.4142C22 17.8284 22 16.8856 22 15C22 13.1144 22 12.1716 21.4142 11.5858C20.8284 11 19.8856 11 18 11H6C4.11438 11 3.17157 11 2.58579 11.5858C2 12.1716 2 13.1144 2 15C2 16.8856 2 17.8284 2.58579 18.4142C3.17157 19 4.11438 19 6 19Z"/><path d="M7 11L3 4"/><path d="M17 11L21 4"/><path d="M14 15L18 15"/><path d="M17.1673 5.39702C16.3414 3.40286 14.3763 2 12.0836 2C9.79092 2 7.82586 3.40286 7 5.39702"/><path d="M14.9646 6.65811C14.6007 5.41107 13.4489 4.5 12.0844 4.5C10.7198 4.5 9.568 5.41107 9.2041 6.65811"/><path stroke-linejoin="round" d="M12 7H12.0001"/><path stroke-linejoin="round" d="M9 15H9.0001"/><path stroke-linejoin="round" d="M6 15H6.0001"/></g></svg>Wi-Fi 6 incluso</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg>Instalação grátis</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g></svg>Sem fidelidade</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 17V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12V17"/><path d="M22 15.5V17.5"/><path d="M2 15.5V17.5"/><path d="M5.89227 20.8275C6.73944 20.9945 7.16302 21.078 7.47564 20.9021C7.591 20.8372 7.69296 20.7493 7.77572 20.6434C8 20.3565 8 19.9078 8 19.0104V13.8446C8 13.0802 8 12.698 7.82526 12.4323C7.73733 12.2985 7.62061 12.188 7.4844 12.1095C7.21371 11.9535 6.84812 11.9896 6.11694 12.0617C4.88487 12.1831 4.26884 12.2439 3.82737 12.5764C3.60394 12.7448 3.41638 12.9593 3.27646 13.2067C3 13.6955 3 14.3395 3 15.6276V17.1933C3 18.4685 3 19.1061 3.28198 19.5986C3.38752 19.7829 3.51981 19.9491 3.67416 20.0913C4.08652 20.4714 4.68844 20.5901 5.89227 20.8275Z"/><path d="M18.1077 20.8275C17.2606 20.9945 16.837 21.078 16.5244 20.9021C16.409 20.8372 16.307 20.7493 16.2243 20.6434C16 20.3565 16 19.9078 16 19.0104V13.8446C16 13.0802 16 12.698 16.1747 12.4323C16.2627 12.2985 16.3794 12.188 16.5156 12.1095C16.7863 11.9535 17.1519 11.9896 17.8831 12.0617C19.1151 12.1831 19.7312 12.2439 20.1726 12.5764C20.3961 12.7448 20.5836 12.9593 20.7235 13.2067C21 13.6955 21 14.3395 21 15.6276V17.1933C21 18.4685 21 19.1061 20.718 19.5986C20.6125 19.7829 20.4802 19.9491 20.3258 20.0913C19.9135 20.4714 19.3116 20.5901 18.1077 20.8275Z"/></g></svg>Suporte 24 horas</span></div>
+  </section>
+
+  <section class="cover wrap" id="cobertura" aria-labelledby="vTitle">
+    <figure class="rv"><img id="tecImg" src="img/tecnico.jpg" alt="Técnico instalando um roteador branco na parede de um apartamento" width="1344" height="768" loading="lazy"><span class="caption-5"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></svg>Instalação em até 48 horas</span></figure>
+    <div class="txt">
+      <span class="caption-3 lit">Cobertura</span>
+      <h2 class="heading-1 split" id="vTitle" style="margin-top:var(--s200)">A fibra já passa na sua rua?</h2>
+      <p class="body-3 mist rv">Digite o CEP e a resposta sai na hora. Se ainda não chegamos, avisamos quando a rede chegar.</p>
+      <form class="cep" id="cepCover" novalidate><label class="sr" for="cep2">CEP</label><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg><input id="cep2" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><button class="btn btn-l button-sm" type="submit"><span>Consultar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></button></form>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="ben wrap" aria-label="O que vem junto">
+    <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6 19H18C19.8856 19 20.8284 19 21.4142 18.4142C22 17.8284 22 16.8856 22 15C22 13.1144 22 12.1716 21.4142 11.5858C20.8284 11 19.8856 11 18 11H6C4.11438 11 3.17157 11 2.58579 11.5858C2 12.1716 2 13.1144 2 15C2 16.8856 2 17.8284 2.58579 18.4142C3.17157 19 4.11438 19 6 19Z"/><path d="M7 11L3 4"/><path d="M17 11L21 4"/><path d="M14 15L18 15"/><path d="M17.1673 5.39702C16.3414 3.40286 14.3763 2 12.0836 2C9.79092 2 7.82586 3.40286 7 5.39702"/><path d="M14.9646 6.65811C14.6007 5.41107 13.4489 4.5 12.0844 4.5C10.7198 4.5 9.568 5.41107 9.2041 6.65811"/><path stroke-linejoin="round" d="M12 7H12.0001"/><path stroke-linejoin="round" d="M9 15H9.0001"/><path stroke-linejoin="round" d="M6 15H6.0001"/></g></svg><h3 class="heading-6">Wi-Fi 6 incluso</h3><p class="body-6 mist">Roteador novo em todos os planos, sem taxa de locação.</p></article>
+    <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></svg><h3 class="heading-6">Instalação em 48 h</h3><p class="body-6 mist">Você escolhe o dia e o período, e o técnico avisa quando sai.</p></article>
+    <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 17V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12V17"/><path d="M22 15.5V17.5"/><path d="M2 15.5V17.5"/><path d="M5.89227 20.8275C6.73944 20.9945 7.16302 21.078 7.47564 20.9021C7.591 20.8372 7.69296 20.7493 7.77572 20.6434C8 20.3565 8 19.9078 8 19.0104V13.8446C8 13.0802 8 12.698 7.82526 12.4323C7.73733 12.2985 7.62061 12.188 7.4844 12.1095C7.21371 11.9535 6.84812 11.9896 6.11694 12.0617C4.88487 12.1831 4.26884 12.2439 3.82737 12.5764C3.60394 12.7448 3.41638 12.9593 3.27646 13.2067C3 13.6955 3 14.3395 3 15.6276V17.1933C3 18.4685 3 19.1061 3.28198 19.5986C3.38752 19.7829 3.51981 19.9491 3.67416 20.0913C4.08652 20.4714 4.68844 20.5901 5.89227 20.8275Z"/><path d="M18.1077 20.8275C17.2606 20.9945 16.837 21.078 16.5244 20.9021C16.409 20.8372 16.307 20.7493 16.2243 20.6434C16 20.3565 16 19.9078 16 19.0104V13.8446C16 13.0802 16 12.698 16.1747 12.4323C16.2627 12.2985 16.3794 12.188 16.5156 12.1095C16.7863 11.9535 17.1519 11.9896 17.8831 12.0617C19.1151 12.1831 19.7312 12.2439 20.1726 12.5764C20.3961 12.7448 20.5836 12.9593 20.7235 13.2067C21 13.6955 21 14.3395 21 15.6276V17.1933C21 18.4685 21 19.1061 20.718 19.5986C20.6125 19.7829 20.4802 19.9491 20.3258 20.0913C19.9135 20.4714 19.3116 20.5901 18.1077 20.8275Z"/></g></svg><h3 class="heading-6">Suporte 24 horas</h3><p class="body-6 mist">Atendimento por pessoas, no WhatsApp ou no telefone.</p></article>
+    <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g></svg><h3 class="heading-6">Sem fidelidade</h3><p class="body-6 mist">Cancele quando quiser, sem multa e sem ligação de retenção.</p></article>
+  </section>
+
+  <section class="faq wrap" id="duvidas" aria-labelledby="qTitle">
+    <div class="faq-head"><span class="caption-3 lit">Dúvidas</span><h2 class="heading-2 split" id="qTitle" style="margin-top:var(--s200)">Pergunte com as suas palavras.</h2><p class="body-3 mist rv">Digite o que quer saber e a lista se filtra enquanto você escreve.</p></div>
+    <div>
+      <label class="search"><span class="sr">Buscar nas dúvidas</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="SVGcfiNQVot"><g fill="none" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5" stroke="gray"/><path stroke="#fff" stroke-linecap="round" d="M18.5 18.5L22 22"/></g></mask></defs><path fill="currentColor" d="M0 0h24v24H0z" mask="url(#SVGcfiNQVot)"/></svg><input id="qIn" type="search" placeholder="Ex.: instalação, roteador, cancelar" autocomplete="off"></label>
+      <p class="qcount caption-5 mist" id="qCount" aria-live="polite"></p>
+      <ul class="qlist" id="qList"></ul>
+    </div>
+  </section>
+
+  <section class="close wrap" id="contato" aria-labelledby="fTitle">
+    <div>
+      <span class="caption-3 lit">Contato</span>
+      <h2 class="heading-1 split" id="fTitle">Sua casa conectada em até 48 horas.</h2>
+      <p class="lead body-3 mist rv">Consulte o CEP, escolha o plano e marque o dia da instalação. Sem taxa de adesão e sem fidelidade.</p>
+      <div class="cta rv"><a class="btn btn-l button-md" href="#planos">Ver planos <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a><a class="btn btn-g button-md" href="#cobertura">Consultar meu CEP</a></div>
+    </div>
+    <ul class="contacts rv">
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12C22 17.5228 17.5228 22 12 22C10.4003 22 8.88837 21.6244 7.54753 20.9565C7.19121 20.7791 6.78393 20.72 6.39939 20.8229L4.17335 21.4185C3.20701 21.677 2.32295 20.793 2.58151 19.8267L3.17712 17.6006C3.28001 17.2161 3.22094 16.8088 3.04346 16.4525C2.37562 15.1116 2 13.5997 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path stroke-linejoin="round" d="M8 12H8.009M11.991 12H12M15.991 12H16"/></g></svg></span><span><span class="caption-5 mist">WhatsApp, 24 horas</span><b class="title-2">(71) 5555-0142</b></span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.5 2.00006C13.5 2.00006 15.8335 2.21219 18.8033 5.18204C21.7731 8.15189 21.9853 10.4853 21.9853 10.4853"/><path d="M14.207 5.53564C14.207 5.53564 15.197 5.81849 16.6819 7.30341C18.1668 8.78834 18.4497 9.77829 18.4497 9.77829"/><path d="M19.0011 20.254C18.6399 20.6343 18.1917 20.9122 17.6763 20.9631C16.0468 21.1239 12.0621 20.9462 7.81536 16.4752C3.81072 12.259 3.09304 8.64546 3.00289 6.96594C2.96765 6.30945 3.25823 5.71766 3.69185 5.26114L5.26145 3.60864C6.13596 2.68795 7.61028 2.8305 8.37326 3.90961L9.63424 5.6931C10.2507 6.56497 10.1841 7.75924 9.47752 8.50311L9.1907 8.80507C9.1907 8.80507 8.10812 9.94484 11.0631 13.0559C14.0181 16.167 15.1007 15.0272 15.1007 15.0272L15.5562 14.5477C16.1858 13.8848 17.1672 13.7486 17.9728 14.2123L19.8833 15.312C21.1102 16.0182 21.3806 17.7489 20.4217 18.7584L19.0011 20.254Z"/></g></svg></span><span><span class="caption-5 mist">Central de vendas</span><b class="title-2">0800 555 0199</b></span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 22L2 22"/><path d="M21 22V6C21 4.11438 21 3.17157 20.4143 2.58579C19.8285 2 18.8857 2 17 2H15C13.1144 2 12.1716 2 11.5858 2.58579C11.1143 3.05733 11.0223 3.76022 11.0044 5"/><path d="M15 22V9C15 7.11438 15 6.17157 14.4142 5.58579C13.8284 5 12.8856 5 11 5H7C5.11438 5 4.17157 5 3.58579 5.58579C3 6.17157 3 7.11438 3 9V22"/><path d="M9 22V19"/><path d="M6 8H12"/><path d="M6 11H12"/><path d="M6 14H12"/></g></svg></span><span><span class="caption-5 mist">Empresas e condomínios</span><b class="title-2">empresas@prismafibra.exemplo</b></span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="fline" aria-hidden="true"></div>
+  <div class="fgrid wrap">
+    <div class="fbrand">
+      <a class="logo" href="#inicio" aria-label="Prisma Fibra, início"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5L28 26H4Z" fill="none" stroke="#EEF3F5" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 18.5L9.8 16" stroke="#EEF3F5" stroke-width="1.6" stroke-linecap="round"/><path d="M9.8 16L21.8 15" stroke="#EEF3F5" stroke-width="1.2" opacity=".35"/><path class="beam" d="M21.8 15L31.5 10.5" stroke="#5EE6F0" stroke-width="2" stroke-linecap="round"/><path d="M22.4 16.2L31.5 17" stroke="#5EE6F0" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg><span class="word">PRISMA</span></a>
+      <p class="body-6 mist">Internet de fibra óptica para casas, apartamentos e pequenas empresas.</p>
+      <span class="status caption-5"><i aria-hidden="true"></i>Rede operando normalmente</span>
+    </div>
+    <nav class="fcol" aria-labelledby="fc1"><h3 class="title-3" id="fc1">Planos</h3><ul class="body-6"><li><a href="#planos" data-p="0">500 Mega</a></li><li><a href="#planos" data-p="1">700 Mega</a></li><li><a href="#planos" data-p="2">1 Giga</a></li><li><a href="#cobertura">Cobertura</a></li></ul></nav>
+    <nav class="fcol" aria-labelledby="fc2"><h3 class="title-3" id="fc2">Suporte</h3><ul class="body-6"><li><a href="#duvidas">Dúvidas frequentes</a></li><li><a href="#contato">Falar com a gente</a></li><li><a href="#casa">O que a fibra aguenta</a></li></ul></nav>
+    <nav class="fcol" aria-labelledby="fc3"><h3 class="title-3" id="fc3">Legal</h3><ul class="body-6"><li><button type="button" data-d="priv">Privacidade</button></li><li><button type="button" data-d="terms">Termos de uso</button></li><li><a href="#inicio">Voltar ao topo</a></li></ul></nav>
+  </div>
+  <svg class="giant" viewBox="0 0 1000 250" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F5" stop-opacity=".22"/><stop offset=".85" stop-color="#EEF3F5" stop-opacity="0"/></linearGradient></defs><text x="500" y="240" text-anchor="middle" font-size="260" letter-spacing="10" fill="url(#gg)">PRISMA</text></svg>
+  <div class="fbot wrap caption-5"><span>© 2026 Prisma Fibra. Template de demonstração: marca, planos, preços, contatos e cobertura fictícios. Fotos geradas com IA.</span><a href="/">Design e código por Matheus Galvain</a></div>
+</footer>
+<dialog id="priv"><h2 class="heading-6">Privacidade</h2><p class="body-6 mist">Template de demonstração. O CEP que você digita não é enviado nem guardado.</p><form method="dialog"><button class="btn btn-g button-sm">Fechar</button></form></dialog>
+<dialog id="terms"><h2 class="heading-6">Termos</h2><p class="body-6 mist">Planos, preços, prazos e cobertura são exemplos de um template.</p><form method="dialog"><button class="btn btn-g button-sm">Fechar</button></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+(()=>{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,touch=matchMedia("(pointer:coarse)").matches;
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const brl=n=>"R$ "+n.toFixed(2).replace(".",",");
+document.documentElement.classList.add("js");
+let lenis=null;
+
+/* split headings into masked words; the heading keeps its full text as its accessible name */
+document.querySelectorAll(".split").forEach(h=>{
+  h.setAttribute("aria-label",h.textContent.replace(/\s+/g," ").trim());let i=0;
+  const walk=node=>[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.append(" ");return}
+      const o=document.createElement("span");o.className="sw";o.setAttribute("aria-hidden","true");const s=document.createElement("span");s.textContent=w;s.style.setProperty("--i",i++);o.append(s);frag.append(o)});n.replaceWith(frag)}
+    else if(n.nodeType===1)walk(n)});
+  walk(h);
+});
+
+/* ---------- the fibers: one WebGL canvas, one job ---------- */
+const canvas=$("fibers"),heroSec=canvas.parentElement;
+const fib={conv:0};
+const startFibers=()=>{
+  if(!window.THREE){heroSec.classList.add("no-gl");return}
+  let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){heroSec.classList.add("no-gl");return}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,touch?1.25:1.5));R.setClearColor(0x000000,0);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,100);cam.position.set(0,0,9);
+  const N=touch?120:220,SEG=110,V=N*SEG*2,pos=new Float32Array(V*3),uu=new Float32Array(V),seed=new Float32Array(V*4);
+  let k=0;
+  for(let l=0;l<N;l++){
+    // each fiber: height, depth, phase and pulse speed
+    const sy=Math.random()*2-1,sz=Math.random()*2-1,ph=Math.random()*6.283,sp=.05+Math.random()*.11;
+    for(let s=0;s<SEG;s++)for(let e=0;e<2;e++){uu[k]=(s+e)/SEG;seed[k*4]=sy;seed[k*4+1]=sz;seed[k*4+2]=ph;seed[k*4+3]=sp;k++}
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("u",new THREE.BufferAttribute(uu,1));g.setAttribute("seed",new THREE.BufferAttribute(seed,4));
+  const U={uTime:{value:0},uMouse:{value:new THREE.Vector2(9,9)},uConv:{value:0},uAspect:{value:1}};
+  const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:`attribute float u;attribute vec4 seed;uniform float uTime,uConv,uAspect;uniform vec2 uMouse;varying float vU;varying vec4 vS;varying float vZ;varying float vM;
+    void main(){
+      float w=max(uAspect*4.2,4.6);
+      float x=mix(-w*1.1,w*1.1,u);
+      float gather=clamp(smoothstep(.2,1.0,u)*.6+uConv*1.1,0.,1.);
+      float spread=mix(1.0,.04,gather);
+      float wave=sin(u*4.0+seed.z+uTime*.35)*.42+sin(u*9.0-seed.z*1.7+uTime*.6)*.12;
+      float mob=step(uAspect,1.0);
+      float y=((seed.x*3.0+.6)*mix(1.,.6,mob)+mob*1.3)*spread+wave*spread;
+      float z=seed.y*3.0*spread;
+      x=mix(x,0.0,smoothstep(0.,1.,uConv)*.94);
+      vec2 d=vec2(x,y)-uMouse;float m=exp(-dot(d,d)*.5);
+      y+=d.y/(abs(d.y)+.35)*m*1.1*(1.0-uConv);
+      vU=u;vS=seed;vZ=z;vM=step(uAspect,1.0);
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(x,y,z,1.0);
+    }`,
+    fragmentShader:`uniform float uTime,uConv;varying float vU;varying vec4 vS;varying float vZ;varying float vM;
+    void main(){
+      float p=fract(vU*1.3-uTime*vS.w-vS.z);
+      float pulse=smoothstep(0.0,.025,p)*smoothstep(.14,.025,p);
+      float depth=smoothstep(-3.0,2.5,vZ);
+      vec3 base=vec3(.10,.50,.58);vec3 hot=vec3(.8,1.,1.);
+      float a=(.06+.14*depth)+pulse*(.6+.4*depth);
+      a*=smoothstep(0.,.1,vU)*(1.0+vM*.7);
+      a+=uConv*uConv*.3;
+      gl_FragColor=vec4(mix(base,hot,pulse),a);
+    }`});
+  scene.add(new THREE.LineSegments(g,mat));
+  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.uAspect.value=w/h;if(reduce)draw(4)};
+  // pointer, in world units on the z=0 plane, eased toward the target
+  let mx=9,my=9,tx=9,ty=9,hasPtr=false;
+  const toWorld=(cx,cy)=>{const r=canvas.getBoundingClientRect(),nx=((cx-r.left)/r.width)*2-1,ny=-(((cy-r.top)/r.height)*2-1),hh=Math.tan(cam.fov*Math.PI/360)*cam.position.z;return[nx*hh*cam.aspect,ny*hh]};
+  heroSec.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;hasPtr=true;[tx,ty]=toWorld(e.clientX,e.clientY)},{passive:true});
+  heroSec.addEventListener("pointerleave",()=>{hasPtr=false});
+  const draw=t=>{U.uTime.value=t;
+    if(!hasPtr){tx=Math.sin(t*.35)*3.2;ty=Math.cos(t*.27)*1.4}
+    mx+=(tx-mx)*.07;my+=(ty-my)*.07;U.uMouse.value.set(mx,my);U.uConv.value=fib.conv;R.render(scene,cam)};
+  let vis=true,raf=0;const t0=performance.now();
+  const loop=()=>{raf=0;if(!vis||document.hidden)return;draw((performance.now()-t0)/1000);raf=requestAnimationFrame(loop)};
+  const wake=()=>{if(!raf&&!reduce&&vis&&!document.hidden)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;wake()}).observe(heroSec);
+  document.addEventListener("visibilitychange",wake);
+  new ResizeObserver(size).observe(canvas);size();
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();heroSec.classList.add("no-gl")});
+  fib.redraw=()=>{if(reduce)draw(4)};
+  if(reduce)draw(4);else wake();
+};
+startFibers();
+
+/* ---------- the rooms: one point of light opens into each room ---------- */
+const ROOMS=[
+ {k:"01 · Sala",t:"Quatro telas em 4K.",d:"O filme, o jogo e a série de cada um, ao mesmo tempo, sem a imagem travar.",n:4,u:"TVs 4K ao mesmo tempo"},
+ {k:"02 · Escritório",t:"Reunião sem congelar.",d:"Upload de até metade do plano para chamadas de vídeo e arquivos pesados.",n:350,u:"Mega de upload"},
+ {k:"03 · Quarto",t:"Ping de quem joga sério.",d:"Latência baixa no jogo online e o jogo novo baixado antes do jantar.",n:4,u:"ms de ping médio"}];
+const roomStage=$("casa"),rooms=[0,1,2].map(i=>$("room"+i)),rImgs=rooms.map(r=>r.querySelector("img")),bars=[...$("rprog").querySelectorAll("b")],dotp=$("dotp");
+const small=()=>innerWidth<=900;
+let curRoom=-1,swapT=0;
+const setRoomText=i=>{if(i===curRoom)return;const first=curRoom<0;curRoom=i;const A=$("rtA"),B=$("rtB");
+  if(i<0){A.classList.remove("on");B.classList.remove("on");return}
+  const r=ROOMS[i];A.classList.remove("on");B.classList.remove("on");clearTimeout(swapT);
+  swapT=setTimeout(()=>{$("rKick").textContent=r.k;$("rTitle").textContent=r.t;$("rDesc").textContent=r.d;$("rUnit").textContent=r.u;A.classList.add("on");B.classList.add("on");
+    if(window.gsap&&!reduce){const o={v:0};gsap.to(o,{v:r.n,duration:1.2,ease:"expo.out",onUpdate:()=>{$("rNum").textContent=Math.round(o.v)}})}else $("rNum").textContent=r.n},first?0:260)};
+const driveRooms=p=>{
+  // three slots; in each, the circle opens over the first 55% and the photo settles
+  const slot=p*3;roomStage.style.visibility=p>0?"visible":"hidden";
+  rooms.forEach((el,i)=>{const t=clamp((slot-i)/.55),e=1-Math.pow(1-t,3),c=`circle(${(e*75).toFixed(2)}% at 50% 50%)`;
+    el.style.clipPath=c;el.style.webkitClipPath=c;
+    rImgs[i].style.transform=`scale(${(1.15-.15*e).toFixed(4)})`;el.style.zIndex=String(i+1)});
+  bars.forEach((b,i)=>{const v=clamp(slot-i).toFixed(3);b.style.transform=small()?`scaleX(${v})`:`scaleY(${v})`});
+  dotp.style.opacity=String(clamp(1-slot/.2));
+  setRoomText(slot>.2?Math.min(2,Math.floor(slot)):-1);
+};
+driveRooms(0);
+
+/* ---------- plans ---------- */
+const PLANS=[
+ {mb:500,price:99.9,tag:"",tv:2,dl:30,up:250,dev:20},
+ {mb:700,price:119.9,tag:"Mais escolhido",tv:4,dl:21,up:350,dev:28},
+ {mb:1000,price:149.9,tag:"Para quem joga",tv:6,dl:15,up:500,dev:40}];
+let pi=1;const seg=$("seg"),thumb=$("thumb");
+seg.insertAdjacentHTML("beforeend",PLANS.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pi}">${p.mb>=1000?"1 Giga":p.mb+" Mega"}</button>`).join(""));
+const segBtns=[...seg.querySelectorAll("button")];
+const placeThumb=()=>{const b=segBtns[pi];thumb.style.width=b.offsetWidth+"px";thumb.style.transform=`translateX(${b.offsetLeft}px)`};
+const ICONS={tv:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M16 6L8 6C5.17157 6 3.75736 6 2.87868 6.87868C2 7.75736 2 9.17157 2 12L2 16C2 18.8284 2 20.2426 2.87868 21.1213C3.75736 22 5.17157 22 8 22L16 22C18.8284 22 20.2426 22 21.1213 21.1213C22 20.2426 22 18.8284 22 16V12C22 9.17157 22 7.75736 21.1213 6.87868C20.2426 6 18.8284 6 16 6Z"/><path d="M9 2L12 5.5L15 2"/><path d="M16 6V22"/><path stroke-linejoin="round" d="M19 12H19.0001"/><path stroke-linejoin="round" d="M19 16H19.0001"/></g></svg>',gm:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10.6669 5.13443L10.165 4.77922C9.44862 4.27225 8.59264 4 7.71504 4H7.10257C6.69838 4 6.29009 4.02549 5.90915 4.16059C3.52645 5.00566 1.88749 8.09504 2.00604 15.1026C2.02992 16.5145 2.3603 18.075 3.63423 18.6842C4.03121 18.8741 4.49667 19 5.02671 19C5.66273 19 6.1678 18.8187 6.55763 18.5632C7.47153 17.9642 8.14122 16.9639 9.11125 16.4609C9.69519 16.1581 10.3434 16 11.0011 16H12.9989C13.6566 16 14.3048 16.1581 14.8888 16.4609C15.8588 16.9639 16.5285 17.9642 17.4424 18.5632C17.8322 18.8187 18.3373 19 18.9733 19C19.5033 19 19.9688 18.8741 20.3658 18.6842C21.6397 18.075 21.9701 16.5145 21.994 15.1026C22.1125 8.09503 20.4735 5.00566 18.0908 4.16059C17.7099 4.02549 17.3016 4 16.8974 4H16.2849C15.4074 4 14.5514 4.27225 13.8351 4.77922L13.3332 5.13441C12.9434 5.41029 12.4776 5.55844 12 5.55844C11.5225 5.55844 11.0567 5.41029 10.6669 5.13443Z"/><path d="M7.5 9V10.5M7.5 10.5V12M7.5 10.5L6 10.5M7.5 10.5L9 10.5"/><path stroke-linejoin="round" d="M15.25 10.25H15.2501"/><path stroke-linejoin="round" d="M16.75 11.75H16.7501"/><path stroke-linejoin="round" d="M18.25 10.25H18.2501"/><path stroke-linejoin="round" d="M16.75 8.75H16.7501"/></g></svg>',up:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.6471 15.5357H4.35294M19.6471 15.5357V8C19.6471 6.11438 19.6471 5.17157 19.0613 4.58579C18.4755 4 17.5327 4 15.6471 4H8.35294C6.46732 4 5.52451 4 4.93873 4.58579C4.35294 5.17157 4.35294 6.11438 4.35294 8V15.5357M19.6471 15.5357L21.3911 17.3358C21.4356 17.3818 21.4579 17.4048 21.4787 17.4276C21.7998 17.7802 21.9843 18.2358 21.999 18.7124C22 18.7433 22 18.7753 22 18.8393C22 18.9885 22 19.0631 21.996 19.1261C21.9325 20.1314 21.1314 20.9325 20.1261 20.996C20.0631 21 19.9885 21 19.8393 21H4.16068C4.01148 21 3.93688 21 3.87388 20.996C2.86865 20.9325 2.06749 20.1314 2.00398 19.1261C2 19.0631 2 18.9885 2 18.8393C2 18.7753 2 18.7433 2.00096 18.7124C2.01569 18.2358 2.20022 17.7802 2.52127 17.4276C2.54208 17.4048 2.56438 17.3818 2.60888 17.3358L4.35294 15.5357"/><path d="M9.5 18.5H14.5"/><path stroke-linejoin="round" d="M12 6.75H12.0001"/></g></svg>',wf:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6 19H18C19.8856 19 20.8284 19 21.4142 18.4142C22 17.8284 22 16.8856 22 15C22 13.1144 22 12.1716 21.4142 11.5858C20.8284 11 19.8856 11 18 11H6C4.11438 11 3.17157 11 2.58579 11.5858C2 12.1716 2 13.1144 2 15C2 16.8856 2 17.8284 2.58579 18.4142C3.17157 19 4.11438 19 6 19Z"/><path d="M7 11L3 4"/><path d="M17 11L21 4"/><path d="M14 15L18 15"/><path d="M17.1673 5.39702C16.3414 3.40286 14.3763 2 12.0836 2C9.79092 2 7.82586 3.40286 7 5.39702"/><path d="M14.9646 6.65811C14.6007 5.41107 13.4489 4.5 12.0844 4.5C10.7198 4.5 9.568 5.41107 9.2041 6.65811"/><path stroke-linejoin="round" d="M12 7H12.0001"/><path stroke-linejoin="round" d="M9 15H9.0001"/><path stroke-linejoin="round" d="M6 15H6.0001"/></g></svg>'};
+const sp={v:700};
+const renderPlan=anim=>{const p=PLANS[pi],giga=p.mb>=1000;segBtns.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===pi)));placeThumb();
+  $("spdU").textContent=giga?"Giga":"Mega";$("price").textContent=brl(p.price);$("ptag").textContent=p.tag;$("ptag").hidden=!p.tag;
+  const target=giga?1000:p.mb,show=v=>giga&&v>=999.5?"1":String(Math.round(v));
+  if(anim&&window.gsap&&!reduce)gsap.to(sp,{v:target,duration:.9,ease:"expo.out",overwrite:true,onUpdate:()=>{$("spd").textContent=show(sp.v)}});else{sp.v=target;$("spd").textContent=show(target)}
+  $("cang").innerHTML=[[ICONS.tv,p.tv,"TVs em 4K ao mesmo tempo"],[ICONS.gm,p.dl+" min","para baixar um jogo de 100 GB"],[ICONS.up,p.up,"Mega de upload"],[ICONS.wf,p.dev,"aparelhos conectados juntos"]].map(c=>`<div>${c[0]}<span><b>${c[1]}</b><span class="caption-5 mist">${c[2]}</span></span></div>`).join("");
+  $("buyMsg").textContent=""};
+seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.i;if(n===pi)return;pi=n;renderPlan(true)});
+addEventListener("resize",placeThumb);
+$("buyBtn").onclick=()=>{const b=$("buyBtn");b.disabled=true;$("buyMsg").textContent="Separando um horário de instalação…";
+  setTimeout(()=>{b.disabled=false;$("buyMsg").textContent=`Plano ${segBtns[pi].textContent} escolhido. Demonstração: nenhum pedido foi feito.`},700)};
+renderPlan(false);if(document.fonts)document.fonts.ready.then(placeThumb);
+
+/* ---------- coverage by CEP (a made-up rule so the demo answers both ways) ---------- */
+const mask=inp=>inp.addEventListener("input",()=>{const v=inp.value.replace(/\D/g,"").slice(0,8);inp.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v});
+mask($("cep1"));mask($("cep2"));
+const check=v=>{const n=v.replace(/\D/g,"");if(n.length<8)return null;return +n[4]%3!==0};
+$("cepHero").addEventListener("submit",e=>{e.preventDefault();const v=$("cep1").value,ok=check(v),m=$("cepMsg1");
+  m.className="cepmsg body-6 "+(ok?"ok":"mist");
+  m.textContent=ok===null?"Digite os 8 números do CEP.":ok?`Boa notícia: a fibra já passa no ${v}.`:`Ainda não chegamos ao ${v}. Veja abaixo como ser avisado.`});
+const res=$("result");
+$("cepCover").addEventListener("submit",e=>{e.preventDefault();const v=$("cep2").value,ok=check(v);
+  if(ok===null){res.innerHTML=`<div class="res no"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5"/></g></svg><div><b class="title-3">Faltam números</b><p class="body-6 mist">O CEP tem 8 números, como 40140-110.</p></div></div>`;return}
+  res.innerHTML=ok?`<div class="res ok"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></svg><div><b class="title-3">A fibra já passa no ${v}</b><p class="body-6 mist">Dá para instalar a partir de amanhã. Escolha o plano e o horário.</p><a class="btn btn-l button-sm" href="#planos" style="margin-top:var(--s200)">Ver planos <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg></a></div></div>`
+  :`<div class="res no"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg><div><b class="title-3">Ainda não chegamos ao ${v}</b><p class="body-6 mist">A rede está crescendo. Deixe o CEP e avisamos quando chegar, sem compromisso.</p><button class="btn btn-g button-sm" type="button" id="notify" style="margin-top:var(--s200)">Quero ser avisado</button></div></div>`;
+  const n=$("notify");if(n)n.onclick=()=>{n.textContent="Combinado. Demonstração: nada foi enviado.";n.disabled=true}});
+
+/* ---------- questions you filter by typing ---------- */
+const FAQ=[
+ ["Quanto tempo leva a instalação?","Até 48 horas depois da assinatura, no dia e período que você escolher. O técnico avisa pelo WhatsApp quando sai."],
+ ["O roteador é cobrado à parte?","Não. O roteador Wi-Fi 6 vem em todos os planos, sem taxa de locação, e é trocado de graça se der defeito."],
+ ["Tem fidelidade ou multa para cancelar?","Não tem. Você cancela quando quiser pelo WhatsApp, sem multa e sem ligação de retenção."],
+ ["A velocidade é a mesma no Wi-Fi?","No cabo, sim. No Wi-Fi depende da distância e do aparelho; por isso os planos maiores vêm com pontos extras para a casa toda."],
+ ["Posso mudar de plano depois?","Pode subir ou descer de plano a qualquer momento, e a diferença entra proporcional na próxima fatura."],
+ ["Como funciona o suporte?","Pessoas de verdade, 24 horas, pelo WhatsApp ou telefone. Se precisar de visita técnica, ela é gratuita."],
+ ["Vocês atendem empresas?","Sim, com IP fixo, link dedicado e contrato com garantia de velocidade. Fale com o time comercial."],
+ ["Como pago a mensalidade?","Boleto, Pix ou débito automático, com vencimento no dia que você escolher."]];
+const qList=$("qList"),qIn=$("qIn"),norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+qList.innerHTML=FAQ.map(([q,a],i)=>`<li class="q" data-q="${esc(norm(q+" "+a))}"><button type="button" aria-expanded="false" aria-controls="qa${i}"><span class="title-2" data-t="${esc(q)}">${q}</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="qa${i}"><div><p class="body-3 mist">${a}</p></div></div></li>`).join("")+`<li class="none body-3" hidden></li>`;
+const qs=[...qList.querySelectorAll(".q")],none=qList.querySelector(".none");
+const filter=()=>{const raw=qIn.value.trim(),t=norm(raw);let n=0;
+  qs.forEach(li=>{const show=!t||li.dataset.q.includes(t);li.hidden=!show;if(show)n++;
+    const s=li.querySelector("[data-t]"),txt=s.dataset.t,ix=t?norm(txt).indexOf(t):-1;
+    if(show&&ix>=0)s.innerHTML=esc(txt.slice(0,ix))+"<mark>"+esc(txt.slice(ix,ix+t.length))+"</mark>"+esc(txt.slice(ix+t.length));else s.textContent=txt});
+  $("qCount").textContent=t?(n?`${n} ${n>1?"respostas":"resposta"} para "${raw}"`:""):`${FAQ.length} perguntas frequentes`;
+  none.hidden=!!n;none.textContent=n?"":`Nada sobre "${raw}" por aqui. Fale com a gente no WhatsApp, 24 horas.`};
+qIn.addEventListener("input",filter);filter();
+qList.addEventListener("click",e=>{const b=e.target.closest(".q button");if(!b)return;const li=b.parentElement,on=!li.classList.contains("open");li.classList.toggle("open",on);b.setAttribute("aria-expanded",String(on))});
+
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const dl=$(b.dataset.d);try{dl.showModal()}catch(e){dl.setAttribute("open","")}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".rv,.split").forEach(el=>{if(!el.closest(".hero"))io.observe(el)});
+const nav=$("nav"),navLinks=[...document.querySelectorAll(".links a")];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+e.target.id)))}),{rootMargin:"-45% 0px -50% 0px"});
+["casa","planos","cobertura","duvidas"].forEach(id=>secIO.observe($(id)));
+/* header: a soft light slides under the link you point at, and rests on the section you are in */
+const linksEl=$("links"),ind=$("ind");
+const moveInd=a=>{if(!a){ind.style.opacity="0";return}ind.style.width=a.offsetWidth+"px";ind.style.transform=`translateX(${a.offsetLeft}px)`;ind.style.opacity="1"};
+const restInd=()=>moveInd(navLinks.find(a=>a.getAttribute("aria-current")==="true"));
+navLinks.forEach(a=>{a.addEventListener("mouseenter",()=>moveInd(a));a.addEventListener("focus",()=>moveInd(a))});
+linksEl.addEventListener("mouseleave",restInd);
+new MutationObserver(restInd).observe(linksEl,{subtree:true,attributes:true,attributeFilter:["aria-current"]});
+/* mobile menu */
+const menu=$("menu"),burger=$("burger");
+const setMenu=on=>{menu.classList.toggle("open",on);menu.setAttribute("aria-hidden",String(!on));burger.setAttribute("aria-expanded",String(on));burger.setAttribute("aria-label",on?"Fechar menu":"Abrir menu");document.body.style.overflow=on?"hidden":"";if(on)nav.classList.remove("hide")};
+burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
+/* footer plan links pick that plan */
+document.querySelectorAll("[data-p]").forEach(a=>a.addEventListener("click",()=>{const n=+a.dataset.p;if(n!==pi){pi=n;renderPlan(true)}}));
+
+/* tagline: words light up one by one */
+const tg=$("tagline");tg.setAttribute("aria-label",tg.textContent.trim());
+tg.innerHTML=tg.textContent.trim().split(/\s+/).map(w=>`<span class="tw${/luz|inteira/.test(w)?" hi":""}" aria-hidden="true">${w}</span>`).join(" ");
+const tws=[...tg.children];
+
+/* ---------- scroll ---------- */
+const heroStk=$("heroStk"),roomStk=$("roomStk"),heroIn=$("heroIn");
+const sizeStk=()=>{const H=innerHeight;heroStk.style.height=(H*(small()?1.6:1.8))+"px";roomStk.style.height=(H*(small()?3.6:4.2))+"px"};
+const hasGsap=!!(window.gsap&&window.ScrollTrigger);
+const heroIntro=()=>{$("hTitle").classList.add("in");document.querySelectorAll(".hero .rv").forEach((el,i)=>setTimeout(()=>el.classList.add("in"),500+i*140))};
+if(reduce||!hasGsap){
+  tws.forEach(w=>w.classList.add("on"));document.querySelectorAll(".rv,.split").forEach(el=>el.classList.add("in"));
+  if(reduce){heroStk.style.height="";roomStk.style.height="";roomStk.style.marginTop="0";driveRooms(1/3*.99)}
+  else{sizeStk();const onS=()=>{const r=roomStk.getBoundingClientRect();driveRooms(clamp(-r.top/(roomStk.offsetHeight-innerHeight)))};addEventListener("scroll",onS,{passive:true});onS()}
+  addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+}else{
+  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.085,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  let lw=innerWidth;sizeStk();addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;sizeStk();ScrollTrigger.refresh()}});
+  // hero intro: the fibers fade up, the title rises word by word, the rest follows
+  gsap.from(canvas,{opacity:0,duration:2.2,ease:"power2.out"});
+  gsap.from(nav,{y:-20,opacity:0,duration:1,delay:.4,ease:"expo.out"});
+  heroIntro();
+  // hero scroll: every fiber gathers into one point while the words leave
+  ScrollTrigger.create({trigger:heroStk,start:"top top",end:"bottom bottom",scrub:true,onUpdate:s=>{const p=s.progress;fib.conv=p;
+    heroIn.style.opacity=String(1-clamp(p/.45));heroIn.style.transform=`translateY(${(-p*60).toFixed(1)}px)`}});
+  ScrollTrigger.create({trigger:roomStk,start:"top top",end:"bottom bottom",scrub:true,onUpdate:s=>driveRooms(s.progress)});
+  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("solid",y>40);nav.classList.toggle("hide",s.direction===1&&y>innerHeight*1.2)}});
+  ScrollTrigger.create({trigger:"#tagline",start:"top 80%",end:"bottom 50%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
+  gsap.fromTo("#tecImg",{yPercent:-10},{yPercent:0,ease:"none",scrollTrigger:{trigger:"#cobertura",start:"top bottom",end:"bottom top",scrub:true}});
+  addEventListener("load",()=>{sizeStk();ScrollTrigger.refresh()});
+  if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
+})();
+</script>
