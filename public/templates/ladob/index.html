@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mustard);outline-of
 .open.off i{background:var(--cream-3);box-shadow:none}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s400);align-items:center;padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:var(--s700);overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s400);align-items:center;padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:var(--s700);overflow:hidden}
 .hero h1{margin-top:var(--s300);font-size:160px;letter-spacing:-.065em}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .hero h1 .ln>span{display:inline-block;padding:0 .1em .06em 0}
@@ -108,7 +108,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mustard);outline-of
 .tw.on{color:var(--bg)}.tw.hi.on{color:var(--orange)}
 
 /* the crate */
-.crate{position:relative;height:100svh;overflow:hidden;background:var(--bg-2);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--s500);padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:var(--s400)}
+.crate{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg-2);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--s500);padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:var(--s400)}
 .info{position:relative;max-width:440px}
 .info .n{display:flex;align-items:baseline;gap:var(--s100)}
 .info .n b{font-size:60px;line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--mustard);font-variant-numeric:tabular-nums}
@@ -121,7 +121,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mustard);outline-of
 .buyrow .price{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .sw{transition:opacity 260ms var(--base),transform 400ms var(--base)}
 .sw.out{opacity:0;transform:translateY(10px)}
-.bin{position:relative;justify-self:center;width:min(100%,560px,60svh);aspect-ratio:1/1.08;perspective:1200px;perspective-origin:50% 20%}
+.bin{position:relative;justify-self:center;width:min(100%,560px,60vh);width:min(100%,560px,60svh);aspect-ratio:1/1.08;perspective:1200px;perspective-origin:50% 20%}
 .lp{position:absolute;left:6%;right:6%;bottom:14%;aspect-ratio:1;border-radius:3px;overflow:hidden;transform-origin:50% 100%;box-shadow:0 -2px 0 rgb(255 255 255/.06),0 20px 40px rgb(0 0 0/.5);will-change:transform}
 .lp img{width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lp{background:#C9B48F}
@@ -210,7 +210,7 @@ dialog form{margin-top:var(--s300)}
   .deck{order:-1;width:min(100%,440px)}
   .where{margin-top:var(--s400)}
   .crate{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:var(--s200);padding-top:calc(80px + env(safe-area-inset-top,0px));padding-bottom:var(--s600)}
-  .bin{width:min(78vw,40svh);order:-1}
+  .bin{width:min(78vw,40vh);width:min(78vw,40svh);order:-1}
   .info{max-width:none}
   .info .n b{font-size:36px}
   .info h3{margin-top:var(--s100);font-size:24px;line-height:32px}
@@ -237,6 +237,12 @@ dialog form{margin-top:var(--s300)}
   .logo .mini,.side .rec.spin,.tr.on .eq i{animation:none}
   .arm,.sw{transition:none}
 }
+
+/* ios-steady */
+.stk{position:relative}
+.stk>*{position:-webkit-sticky;position:sticky;top:0}
+dialog:not([open]){display:none}
+@supports not (overflow:clip){body{overflow-x:hidden}}
 </style>
 
 <a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
@@ -432,6 +438,7 @@ if(reduce||!hasGsap){
   if(!reduce&&!hasGsap){/* plain scroll fallback for the crate */addEventListener("scroll",()=>{const r=$("caixote").getBoundingClientRect();dig(Math.max(0,Math.min(4,-r.top/innerHeight*4)))},{passive:true})}
 }else{
   gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  const stick=(sel,extra)=>{const el=typeof sel==="string"?document.querySelector(sel):sel,w=document.createElement("div");w.className="stk";el.parentNode.insertBefore(w,el);w.appendChild(el);let lw=innerWidth;const set=()=>{w.style.height=(el.offsetHeight+extra())+"px"};set();addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;set();ScrollTrigger.refresh()}});return w};
   if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.09,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   const small=innerWidth<=900;
   // hero: the sleeve drops in, then the record slides out of it, then the title rises
@@ -445,7 +452,7 @@ if(reduce||!hasGsap){
     document.querySelector(".hero").addEventListener("pointermove",e=>{dx((e.clientX/innerWidth-.5)*10);dy((e.clientY/innerHeight-.5)*-8)})}
   gsap.to("#deck",{yPercent:-10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   // the crate: scroll flips through the records
-  ScrollTrigger.create({trigger:"#caixote",start:"top top",end:()=>"+="+innerHeight*(small?2.6:3.4),pin:true,scrub:.6,anticipatePin:1,onUpdate:s=>dig(s.progress*(LPS.length-1))});
+  ScrollTrigger.create({trigger:stick("#caixote",()=>innerHeight*(small?2.6:3.4)),start:"top top",end:"bottom bottom",scrub:.6,onUpdate:s=>dig(s.progress*(LPS.length-1))});
   ScrollTrigger.create({trigger:"#tagline",start:"top 80%",end:"bottom 50%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
   document.querySelectorAll(".dn figure img").forEach(im=>gsap.fromTo(im,{yPercent:-8},{yPercent:0,ease:"none",scrollTrigger:{trigger:im.parentElement,start:"top bottom",end:"bottom top",scrub:true}}));
   const nav=$("nav");ScrollTrigger.create({start:0,end:"max",onUpdate:s=>nav.classList.toggle("hide",s.direction===1&&s.scroll()>innerHeight)});

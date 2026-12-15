@@ -83,7 +83,7 @@ h1,h2,h3{text-wrap:balance}
 .sheet.open a{transform:none;opacity:1}
 
 /* hero: a ruled sheet */
-.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s300);min-height:100svh;padding-top:calc(128px + env(safe-area-inset-top,0px));padding-bottom:var(--s600);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s300);min-height:100vh;min-height:100svh;padding-top:calc(128px + env(safe-area-inset-top,0px));padding-bottom:var(--s600);border-bottom:1px solid var(--line)}
 .hero-text{grid-column:1/7;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s600)}
 .hero h1{max-width:680px}
 .hero .sub{max-width:520px;margin-top:var(--s300)}
@@ -101,14 +101,14 @@ h1,h2,h3{text-wrap:balance}
 .tick.br{right:-6px;bottom:-6px;border-right-width:1px;border-bottom-width:1px}
 
 /* the drawing: pinned */
-.draw{position:relative;height:100svh;overflow:hidden;background:#1B2F48;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:var(--s300);padding-top:var(--s800);padding-bottom:var(--s400)}
+.draw{position:relative;height:100vh;height:100svh;overflow:hidden;background:#1B2F48;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:var(--s300);padding-top:var(--s800);padding-bottom:var(--s400)}
 .draw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s300);flex-wrap:wrap}
 .draw-head h2{max-width:560px}
 .steps-mini{display:flex;gap:var(--s300);color:rgb(255 255 255/.4)}
 .steps-mini span{display:flex;align-items:center;gap:var(--s75);transition:color 500ms var(--base)}
 .steps-mini span::before{content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:999px;transition:background-color 500ms var(--base)}
 .steps-mini span.on{color:#fff}.steps-mini span.on::before{background:#fff}
-.board{position:relative;width:100%;max-height:68svh;aspect-ratio:1344/768;margin:0 auto;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.14)}
+.board{position:relative;width:100%;max-height:68vh;max-height:68svh;aspect-ratio:1344/768;margin:0 auto;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.14)}
 .board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .board .built{clip-path:inset(0 100% 0 0);will-change:clip-path}
 .board .scan{position:absolute;top:0;bottom:0;left:0;width:1px;background:#fff;box-shadow:0 0 0 1px rgb(255 255 255/.2);opacity:0}
@@ -219,7 +219,7 @@ dialog form{margin-top:var(--s300)}
   .hero-fig{min-height:0;aspect-ratio:4/3}
   .hero-fig figcaption{position:static;margin-top:var(--s75)}
   .facts b{font-size:24px;line-height:32px}
-  .draw{height:auto;min-height:100svh;padding-top:var(--s800)}
+  .draw{height:auto;min-height:100vh;min-height:100svh;padding-top:var(--s800)}
   .steps-mini{gap:var(--s200)}
   .board-cap{left:var(--s75);bottom:var(--s75);gap:var(--s200);padding:var(--s75) var(--s100)}
   .dims text{font-size:10px}
@@ -244,6 +244,12 @@ dialog form{margin-top:var(--s300)}
   .tagline .tw{color:var(--ink)}
   .sheet a{transform:none}
 }
+
+/* ios-steady */
+.stk{position:relative}
+.stk>*{position:-webkit-sticky;position:sticky;top:0}
+dialog:not([open]){display:none}
+@supports not (overflow:clip){body{overflow-x:hidden}}
 </style>
 
 <a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
@@ -445,6 +451,7 @@ if(reduce||!hasGsap){
 }else{
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
+  const stick=(sel,extra)=>{const el=typeof sel==="string"?document.querySelector(sel):sel,w=document.createElement("div");w.className="stk";el.parentNode.insertBefore(w,el);w.appendChild(el);let lw=innerWidth;const set=()=>{w.style.height=(el.offsetHeight+extra())+"px"};set();addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;set();ScrollTrigger.refresh()}});return w};
   const small=innerWidth<=900;
   if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.1,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   // hero intro: the photo is revealed like a sheet sliding out, the headline rises
@@ -457,7 +464,7 @@ if(reduce||!hasGsap){
   gsap.to("#heroImg",{yPercent:8,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   // pinned drawing
   drawState(0);
-  ScrollTrigger.create({trigger:"#desenho",start:"top top",end:()=>"+="+innerHeight*(small?1.4:2.2),pin:true,scrub:small?true:.6,anticipatePin:1,onUpdate:s=>drawState(s.progress)});
+  ScrollTrigger.create({trigger:stick("#desenho",()=>innerHeight*(small?1.4:2.2)),start:"top top",end:"bottom bottom",scrub:small?true:.6,onUpdate:s=>drawState(s.progress)});
   // manifesto
   ScrollTrigger.create({trigger:"#tagline",start:"top 85%",end:"bottom 45%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
   // material photo drifts slower than the page

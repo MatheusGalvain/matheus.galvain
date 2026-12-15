@@ -87,7 +87,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sea);outline-offset
 .hero h1 .ln>span{display:inline-block}
 .hero-top p{max-width:360px;padding-bottom:var(--s75)}
 .hero-pic{position:relative;margin-top:var(--s500)}
-.hero-pic .ph{border-radius:28px;overflow:hidden;height:min(58svh,600px);min-height:320px}
+.hero-pic .ph{border-radius:28px;overflow:hidden;height:min(58vh,600px);height:min(58svh,600px);min-height:320px}
 .hero-pic .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .hero-pic .lbl{position:absolute;left:var(--s300);top:var(--s300);display:flex;gap:var(--s75);align-items:center;padding:var(--s50) var(--s100);border-radius:999px;background:rgb(255 252 246/.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hero-pic .lbl svg{width:16px;height:16px}
@@ -115,7 +115,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sea);outline-offset
 .tw.on{color:var(--ink)}
 
 /* the map: pinned, the route draws itself */
-.route{position:relative;height:100svh;overflow:hidden;background:var(--ink);color:var(--paper)}
+.route{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink);color:var(--paper)}
 .route .tex{position:absolute;inset:0;background:url(img/mapa.jpg) 62% 40%/cover;opacity:.16;mix-blend-mode:luminosity}
 .route-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s400);padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:var(--s500)}
 .route-text{align-self:center;max-width:360px}
@@ -239,7 +239,7 @@ dialog form{margin-top:var(--s300)}
   .hero{padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:var(--s500)}
   .hero-top{grid-template-columns:1fr;gap:var(--s200)}
   .hero-pic{margin-top:var(--s300)}
-  .hero-pic .ph{height:44svh;min-height:240px;border-radius:20px}
+  .hero-pic .ph{height:44vh;height:44svh;min-height:240px;border-radius:20px}
   .pass{position:relative;right:auto;bottom:auto;width:auto;margin:calc(-1*var(--s700)) var(--s200) 0;grid-template-columns:1fr;--hole:var(--paper)}
   .pass-b{border-left:0;border-top:2px dashed var(--line-2);flex-direction:row;align-items:center}
   .pass-b::before,.pass-b::after{top:-13px;left:auto;bottom:auto}
@@ -276,6 +276,12 @@ dialog form{margin-top:var(--s300)}
   .pc{transition:none}
   .post{transition:opacity 200ms linear}
 }
+
+/* ios-steady */
+.stk{position:relative}
+.stk>*{position:-webkit-sticky;position:sticky;top:0}
+dialog:not([open]){display:none}
+@supports not (overflow:clip){body{overflow-x:hidden}}
 </style>
 
 <a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
@@ -497,9 +503,10 @@ if(reduce||!hasGsap){
   addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
 }else{
   gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  const stick=(sel,extra)=>{const el=typeof sel==="string"?document.querySelector(sel):sel,w=document.createElement("div");w.className="stk";el.parentNode.insertBefore(w,el);w.appendChild(el);let lw=innerWidth;const set=()=>{w.style.height=(el.offsetHeight+extra())+"px"};set();addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;set();ScrollTrigger.refresh()}});return w};
   if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.09,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   const small=innerWidth<=900;
-  ScrollTrigger.create({trigger:"#mapa",start:"top top",end:()=>"+="+innerHeight*(small?2.4:3),pin:true,scrub:true,anticipatePin:1,onUpdate:s=>drive(s.progress),onToggle:s=>nav.classList.toggle("onmap",s.isActive)});
+  ScrollTrigger.create({trigger:stick("#mapa",()=>innerHeight*(small?2.4:3)),start:"top top",end:"bottom bottom",scrub:true,onUpdate:s=>drive(s.progress),onToggle:s=>nav.classList.toggle("onmap",s.isActive)});
   ScrollTrigger.create({start:40,end:"max",onToggle:s=>nav.classList.toggle("solid",s.isActive)});
   ScrollTrigger.create({trigger:"#tagline",start:"top 80%",end:"bottom 45%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
   gsap.fromTo(".hero .ph img",{scale:1.12},{scale:1,duration:1.8,ease:"expo.out",delay:.1});

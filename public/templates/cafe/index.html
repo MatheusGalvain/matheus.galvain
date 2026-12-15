@@ -92,7 +92,7 @@ h1,h2,h3{text-wrap:balance}
 .sheet .btn{margin-top:var(--s300);align-self:flex-start}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(128px + env(safe-area-inset-top,0px));padding-bottom:var(--s600);overflow:hidden;background:var(--black)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(128px + env(safe-area-inset-top,0px));padding-bottom:var(--s600);overflow:hidden;background:var(--black)}
 .hero-media{position:absolute;inset:0}
 .hero-media{will-change:transform}
 .hm-par{position:absolute;inset:-16px;will-change:transform}
@@ -133,7 +133,7 @@ h1,h2,h3{text-wrap:balance}
 .versus .head{grid-column:1/-1;max-width:680px;margin-bottom:var(--s400)}
 
 /* roast: pinned */
-.roast{position:relative;height:100svh;overflow:hidden;background:var(--black)}
+.roast{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--black)}
 .roast-in{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s600);align-items:center;padding-top:var(--s900);padding-bottom:var(--s600)}
 .stages{list-style:none;margin:var(--s400) 0 0;padding:0}
 .stages li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:var(--s50) var(--s200);padding:var(--s100) 0;border-top:1px solid var(--line);color:var(--faint);transition:color 500ms var(--base)}
@@ -143,7 +143,7 @@ h1,h2,h3{text-wrap:balance}
 .stages li.on{color:var(--paper)}.stages li.on b{color:var(--crema)}
 .stages li.on small{opacity:1;transform:none;height:auto}
 .stages li.done{color:var(--muted)}
-.beans{position:relative;height:min(76svh,720px);border-radius:16px;overflow:hidden;background:#0b0805}
+.beans{position:relative;height:min(76vh,720px);height:min(76svh,720px);border-radius:16px;overflow:hidden;background:#0b0805}
 .beans canvas{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .gauge{position:absolute;left:var(--s200);right:var(--s200);bottom:var(--s200);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--s300);padding:var(--s200);border-radius:8px;background:rgb(0 0 0/.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .temp{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -159,7 +159,7 @@ h1,h2,h3{text-wrap:balance}
 .tagline .tw.on{color:var(--paper)}
 
 /* origins: sideways */
-.origins{position:relative;height:100svh;overflow:hidden;background:var(--sage);color:var(--ink);display:flex;align-items:center}
+.origins{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--sage);color:var(--ink);display:flex;align-items:center}
 .track{display:flex;gap:var(--s400);padding-left:var(--gutter);padding-right:var(--gutter);will-change:transform}
 .o-intro{flex:none;width:min(400px,78vw);align-self:center}
 .o-intro .muted{color:var(--muted-l)}
@@ -262,7 +262,7 @@ dialog form{margin-top:var(--s300)}
   .roast-in{grid-template-columns:1fr;align-content:start;gap:var(--s200);padding-top:var(--s800);padding-bottom:var(--s300)}
   .roast-in .lead{display:none}
   .stages{margin-top:var(--s200)}.stages li{padding:var(--s75) 0;grid-template-columns:72px minmax(0,1fr)}.stages small{display:none}
-  .beans{height:44svh}
+  .beans{height:44vh;height:44svh}
   .gauge{gap:var(--s200);padding:var(--s100)}.curve{height:48px}
   .farm{grid-template-columns:1fr;gap:var(--s200);width:78vw}.farm figure{aspect-ratio:4/3}
   .steps3,.pgrid{grid-template-columns:1fr}
@@ -308,6 +308,15 @@ dialog form{margin-top:var(--s300)}
   .sheet a{transform:none}
   .tagline .tw{color:var(--paper)}
 }
+
+/* ios-steady */
+.stk{position:relative}
+.stk>*{position:-webkit-sticky;position:sticky;top:0}
+dialog:not([open]){display:none}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+.plan.is-on{border-color:var(--crema);background:rgb(214 164 95/.08)}
+.plan.is-on .check{background:var(--crema);border-color:var(--crema);color:var(--ink)}
+.plan.is-on .check svg{opacity:1;transform:none}
 </style>
 
 <a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
@@ -584,6 +593,7 @@ if(reduce||!hasGsap){
   // phones and tablets keep native touch scrolling (smooth-scroll on touch breaks iOS momentum); the address bar resize must not re-measure every pin
   const touch=matchMedia("(pointer:coarse)").matches,small=innerWidth<=900;
   ScrollTrigger.config({ignoreMobileResize:true});
+  const stick=(sel,extra)=>{const el=typeof sel==="string"?document.querySelector(sel):sel,w=document.createElement("div");w.className="stk";el.parentNode.insertBefore(w,el);w.appendChild(el);let lw=innerWidth;const set=()=>{w.style.height=(el.offsetHeight+extra())+"px"};set();addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;set();ScrollTrigger.refresh()}});return w};
   if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.1,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   // hero intro: the photo settles, the headline rises word by word, then the copy
   const tl=gsap.timeline({defaults:{ease:"expo.out"}});
@@ -595,14 +605,14 @@ if(reduce||!hasGsap){
   if(matchMedia("(hover:hover) and (pointer:fine)").matches){const par=$("heroPar"),xT=gsap.quickTo(par,"x",{duration:1.2,ease:"expo.out"}),yT=gsap.quickTo(par,"y",{duration:1.2,ease:"expo.out"});
     document.querySelector(".hero").addEventListener("pointermove",e=>{xT((e.clientX/innerWidth-.5)*-16);yT((e.clientY/innerHeight-.5)*-12)},{passive:true})}
   // the roast: pinned, scrubbed
-  ScrollTrigger.create({trigger:"#torra",start:"top top",end:()=>"+="+innerHeight*(small?1.5:2.6),pin:true,scrub:small?true:.6,anticipatePin:1,
+  ScrollTrigger.create({trigger:stick("#torra",()=>innerHeight*(small?1.5:2.6)),start:"top top",end:"bottom bottom",scrub:small?true:.6,
     onUpdate:self=>{const p=clamp((self.progress-.04)/.92);state.p=p;drawRoast(p);roastUI(p);cv.style.transform=`scale(${1+p*.06})`}});
   // tagline: words activate as they cross a line at 62% of the screen
   ScrollTrigger.create({trigger:"#tagline",start:"top 85%",end:"bottom 45%",onUpdate:self=>{const n=Math.round(self.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
   // origins: vertical scroll moves the track sideways
   if(!small){
   const track=$("track"),dist=()=>Math.max(0,track.scrollWidth-innerWidth);
-  gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#origens",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.6,invalidateOnRefresh:true,
+  gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:stick("#origens",()=>dist()),start:"top top",end:"bottom bottom",scrub:.6,invalidateOnRefresh:true,
     onUpdate:self=>gsap.set("#oBar",{scaleX:self.progress})}});
   gsap.utils.toArray(".farm img").forEach(img=>gsap.fromTo(img,{scale:1.16},{scale:1,ease:"none",scrollTrigger:{trigger:"#origens",start:"top top",end:()=>"+="+dist(),scrub:true}}));
   }
@@ -611,3 +621,5 @@ if(reduce||!hasGsap){
 }
 }
 </script>
+
+<script>{const sync=()=>document.querySelectorAll(".plan").forEach(p=>p.classList.toggle("is-on",!!p.querySelector("input:checked")));document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest(".plan"))sync()});sync()}</script>

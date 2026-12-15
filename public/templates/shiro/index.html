@@ -101,7 +101,7 @@ h1,h2,h3{text-wrap:balance;font-weight:300}
 .sheet.open a{transform:none;opacity:1}
 
 /* hero: a noren curtain parts on the dim room, the name of the evening rises line by line */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--black)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--black)}
 .hero-media{position:absolute;inset:-3%}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5}
 .hero-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 48%,transparent 0%,rgb(0 0 0/.55) 100%)}
@@ -135,13 +135,13 @@ h1,h2,h3{text-wrap:balance;font-weight:300}
 .intro .num b{display:block;font-size:48px;line-height:1;font-weight:300;letter-spacing:-.02em}
 
 /* the menu: pinned */
-.menu{position:relative;height:100svh;overflow:hidden;background:var(--black);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);align-items:center;gap:var(--s400);padding-top:var(--s800);padding-bottom:var(--s400)}
+.menu{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--black);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);align-items:center;gap:var(--s400);padding-top:var(--s800);padding-bottom:var(--s400)}
 .mindex{list-style:none;margin:var(--s300) 0 0;padding:0;display:grid;gap:var(--s100)}
 .mindex li{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:baseline;color:var(--grey-2);transition:color 500ms var(--base)}
 .mindex li b{font-weight:400;font-variant-numeric:tabular-nums}
 .mindex li.on{color:var(--paper)}.mindex li.on b{color:var(--shu)}
 .mindex li.done{color:var(--grey)}
-.stage{position:relative;justify-self:center;width:min(100%,64svh,600px);aspect-ratio:1}
+.stage{position:relative;justify-self:center;width:min(100%,64vh,600px);width:min(100%,64svh,600px);aspect-ratio:1}
 .plate{position:absolute;inset:6%;opacity:0;transform:rotate(-24deg) scale(.92);transition:opacity 700ms var(--ease-out),transform 1100ms var(--base);-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
 .plate.on{opacity:1;transform:none}
 .plate.past{opacity:0;transform:rotate(18deg) scale(1.04)}
@@ -241,7 +241,7 @@ dialog form{margin-top:var(--s300)}
   .intro,.tagline,.exp,.book,.faq{padding-top:var(--s700);padding-bottom:var(--s700)}
   .intro .num{gap:var(--s400)}.intro .num b{font-size:36px}
   .menu{grid-template-columns:1fr;grid-template-rows:auto;align-content:center;justify-items:center;text-align:center;gap:var(--s200);padding-top:var(--s800)}
-  .stage{width:min(76vw,44svh)}
+  .stage{width:min(76vw,44vh);width:min(76vw,44svh)}
   .course-n{font-size:48px}
   .mnote{max-width:360px}.mnote .pair{justify-content:center}
   .exp{grid-template-columns:1fr;gap:var(--s500)}
@@ -260,6 +260,12 @@ dialog form{margin-top:var(--s300)}
   .noren,.live i::after,.cue i::after{display:none}
   .js .ln>span{transform:none;transition:none}
 }
+
+/* ios-steady */
+.stk{position:relative}
+.stk>*{position:-webkit-sticky;position:sticky;top:0}
+dialog:not([open]){display:none}
+@supports not (overflow:clip){body{overflow-x:hidden}}
 </style>
 
 <a class="skip button-sm" href="#conteudo">Pular para o conteúdo</a>
@@ -462,6 +468,7 @@ if(reduce||!hasGsap){
   document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));$("ringFg").style.strokeDashoffset="0";
 }else{
   gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  const stick=(sel,extra)=>{const el=typeof sel==="string"?document.querySelector(sel):sel,w=document.createElement("div");w.className="stk";el.parentNode.insertBefore(w,el);w.appendChild(el);let lw=innerWidth;const set=()=>{w.style.height=(el.offsetHeight+extra())+"px"};set();addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;set();ScrollTrigger.refresh()}});return w};
   const small=innerWidth<=900;
   if(window.Lenis&&!touch){lenis=new Lenis({autoRaf:false,lerp:.085,anchors:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   // hero: curtain parts (CSS), the room comes into focus, the name rises, the rest follows
@@ -477,7 +484,7 @@ if(reduce||!hasGsap){
   const nav=$("nav");
   ScrollTrigger.create({start:0,end:"max",onUpdate:st=>{const y=st.scroll();nav.classList.toggle("scrolled",y>40);nav.classList.toggle("hide",st.direction===1&&y>innerHeight*.8&&!sheet.classList.contains("open"))}});
   // the menu is served
-  ScrollTrigger.create({trigger:"#menu",start:"top top",end:()=>"+="+innerHeight*(small?2:3.2),pin:true,scrub:true,anticipatePin:1,
+  ScrollTrigger.create({trigger:stick("#menu",()=>innerHeight*(small?2:3.2)),start:"top top",end:"bottom bottom",scrub:true,
     onUpdate:s=>{const p=s.progress;serve(Math.min(4,Math.floor(p*5*0.999)));$("ringFg").style.strokeDashoffset=String(1-p)}});
   ScrollTrigger.create({trigger:"#tagline",start:"top 85%",end:"bottom 40%",onUpdate:s=>{const n=Math.round(s.progress*tws.length);tws.forEach((w,i)=>w.classList.toggle("on",i<n))}});
   addEventListener("load",()=>ScrollTrigger.refresh());
